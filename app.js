@@ -435,7 +435,7 @@ function render() {
 
 function renderBinderSelect() {
   $('#binderSelect').innerHTML = state.binders
-    .map(b => `<option value="${b.id}" ${b.id === state.active ? 'selected' : ''}>${esc(b.name)} (${b.pages.length}頁)</option>`)
+    .map(b => `<option value="${b.id}" ${b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`)
     .join('');
 }
 
