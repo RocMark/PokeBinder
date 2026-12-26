@@ -259,3 +259,12 @@ sv8af-eev-092,sv8a,092,,zh-TW,ball,wanted,月亮伊布,wantPool
 sv8af-eev-002,sv8a,002,,zh-TW,ball,wanted,葉伊布,wantPool
 sv8af-eev-040,sv8a,040,,zh-TW,ball,wanted,冰伊布,wantPool
 sv8af-eev-068,sv8a,068,,zh-TW,ball,wanted,仙子伊布,wantPool
+# --- 普卡卡池 ---
+n-xy05ts-10012,xy05ts,cid:10012,,ja,,wanted,,normalPool
+n-s12-10063,s12,cid:10063,,ja,,wanted,,normalPool
+n-s07d-10034,s07d,cid:10034,,ja,,wanted,,normalPool
+n-sv10-10078,sv10,cid:10078,,ja,,wanted,,normalPool
+n-s01w-10040,s01w,cid:10040,,ja,,wanted,,normalPool
+n-s04-10075,s04,cid:10075,,ja,,wanted,,normalPool
+n-xy07-10061,xy07,cid:10061,,ja,,wanted,,normalPool
+n-bw03pd-10045,bw03pd,cid:10045,,ja,,wanted,,normalPool

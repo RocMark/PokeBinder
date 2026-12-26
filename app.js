@@ -28,6 +28,7 @@ const DEFAULT_POOLS = [
   { id: 'arPool', name: 'AR 卡池' },
   { id: 'highValue', name: '高價卡池' },
   { id: 'wantPool', name: '想要的卡池' },
+  { id: 'normalPool', name: '普卡卡池' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
@@ -643,6 +644,7 @@ function render() {
   renderLabelBar();
   renderSpread();
   renderPool();
+  renderStash();
   renderPending();
   save();
 }
@@ -1769,6 +1771,57 @@ window.addEventListener('keydown', ev => {
   });
 })();
 
+
+/* ---------- 暫存區：先把卡放旁邊，翻到別頁再拖出去 ---------- */
+const STASH_KEY = 'pkmn-stash';
+let stash = JSON.parse(localStorage.getItem(STASH_KEY) || '[]');
+function saveStash() { localStorage.setItem(STASH_KEY, JSON.stringify(stash)); }
+
+function renderStash() {
+  stash = stash.filter(c => state.cards[c]);          // 卡被刪掉就不留
+  const grid = $('#stashGrid');
+  $('#stashCount').textContent = stash.length;
+  $('#stash').classList.toggle('empty', !stash.length);
+  grid.innerHTML = '';
+  stash.forEach(code => grid.appendChild(cardEl(code, { from: 'stash' })));
+}
+
+function stashAdd(code) {
+  if (!stash.includes(code)) stash.push(code);
+  saveStash();
+}
+function stashRemove(code) {
+  stash = stash.filter(c => c !== code);
+  saveStash();
+}
+
+(() => {
+  const box = $('#stash');
+  box.addEventListener('dragover', ev => { ev.preventDefault(); box.classList.add('drag-over'); });
+  box.addEventListener('dragleave', () => box.classList.remove('drag-over'));
+  box.addEventListener('drop', ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    box.classList.remove('drag-over');
+    const d = parsePayload(ev);
+    if (!d) return;
+    if (d.from === 'slot') {                           // 從卡冊格子收進暫存區
+      const p = findPage(d.pageId);
+      if (p) p.slots[d.idx] = null;
+    }
+    stashAdd(d.code);
+    render();
+    toast('已放進暫存區');
+  });
+  $('#btnClearStash').onclick = () => {
+    if (!stash.length) return;
+    stash = [];
+    saveStash();
+    render();
+    toast('暫存區已清空');
+  };
+})();
+
 /* ---------- drag & drop ---------- */
 function wireSlot(slot) {
   slot.addEventListener('dragover', ev => { ev.preventDefault(); slot.classList.add('drag-over'); });
@@ -1812,6 +1865,7 @@ function dropIntoSlot(data, pageId, idx) {
     src.slots[data.idx] = occupant;        // 交換
     target.slots[idx] = data.code;
   } else {
+    if (data.from === 'stash') stashRemove(data.code);
     // 從卡池放入。同一本卡冊內不重複：原本已經放在別格的話，先清掉那一格
     const b = binder();
     b.pages.forEach(p => p.slots.forEach((c, i) => {
@@ -2231,7 +2285,7 @@ function parseCardLine(line) {
   if (!numbers.length) numbers.push('');
   const setDisp = zhTW ? `${setTok.toUpperCase()} F` : setTok.toUpperCase();
 
-  const wanted = $('#addAsWanted').checked;   // 預設勾起＝想要
+  const wanted = true;              // 新增的卡預設標「想要」
   return numbers.map(num => ({
     status: wanted ? 'wanted' : 'owned',
     code: `${setTok}${zhTW ? '-f' : ''}${num ? '-' + num : ''}`.toLowerCase(),
@@ -2246,23 +2300,6 @@ function parseCardLine(line) {
   }));
 }
 
-$('#btnAddCodes').onclick = () => {
-  const lines = $('#codeInput').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-  let added = 0, dup = 0;
-  lines.forEach(line => {
-    (parseCardLine(line) || []).forEach(c => {
-      if (!c.code) return;
-      if (state.cards[c.code]) { dup++; return; }
-      state.cards[c.code] = { ...c, addedAt: Date.now(), pool: curPool === 'all' ? 'main' : curPool };
-      pending.add(c.code);
-      added++;
-    });
-  });
-  $('#codeInput').value = '';
-  savePending();
-  render();
-  toast(`新增 ${added} 張${dup ? `，重複略過 ${dup}` : ''}`);
-};
 
 /* 搜尋框 = 新增框：查不到就按 Enter 直接建卡（圖片之後跑 fetch-cards.mjs 補） */
 const searchBox = $('#poolSearch');

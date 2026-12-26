@@ -116,14 +116,16 @@
       <div id="activeFilters" class="chips active-filters"></div>
     </div>
 
-    <details class="adder">
-      <summary>批次新增（多張）</summary>
-      <p class="hint">一行一張：<code>sv11W F 014 ball</code>。代碼含 <code>F</code> 自動標成繁中版。</p>
-      <textarea id="codeInput" rows="3" placeholder="sv11W F 014&#10;sm9a 021"></textarea>
-      <label class="wantchk"><input type="checkbox" id="addAsWanted" checked> 加進想要清單（未入手）</label>
-      <button id="btnAddCodes" class="btn primary wide">加入卡池</button>
-    </details>
     <div id="pending" class="pending" hidden></div>
+
+    <div id="stash" class="stash">
+      <div class="stash-head">
+        <span>暫存區 <span id="stashCount" class="count">0</span></span>
+        <button id="btnClearStash" class="btn ghost tiny">清空</button>
+      </div>
+      <div id="stashGrid" class="grid"></div>
+      <p class="hint stash-hint">把卡拖到這裡先放著，翻到別頁再拖出去</p>
+    </div>
 
     <div id="pool" class="pool"></div>
     <p class="hint drop-hint">把卡片拖回這裡＝從頁面移除</p>

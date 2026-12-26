@@ -150,8 +150,24 @@ body.resizing{cursor:col-resize;user-select:none}
 .hint code{background:var(--panel-2);padding:1px 4px;border-radius:4px}
 .drop-hint{text-align:center;border:1px dashed var(--line);border-radius:6px;padding:6px;margin:0}
 
+/* ---------- 暫存區 ---------- */
+.stash{
+  flex:0 0 auto;border:1px dashed #3a4658;border-radius:8px;
+  background:rgba(79,163,255,.05);padding:6px 7px;
+}
+.stash.drag-over{border-color:var(--accent-2);background:rgba(255,203,5,.1)}
+.stash-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  color:var(--muted);font-size:11px;margin-bottom:5px;
+}
+.stash .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stash .card{aspect-ratio:var(--card-ratio);height:auto}
+.stash-hint{margin:5px 0 0;text-align:center}
+.stash.empty .grid{display:none}
+.stash.empty{opacity:.75}
+
 .pool{
-  flex:1 1 0;min-height:200px;overflow-y:auto;
+  flex:1 1 0;min-height:160px;overflow-y:auto;
   display:flex;flex-direction:column;gap:8px;
   padding:4px;border-radius:var(--radius);
   background:#161a21;border:1px solid var(--line);
