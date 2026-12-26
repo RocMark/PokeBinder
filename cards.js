@@ -1,4 +1,4 @@
-// 由 fetch-cards.mjs 產生
+// 由 fetch-cards.mjs / enrich-names.mjs 產生
 window.CARD_DB = {
   "m2a-ar-psyduck": {
     "name": "コダック",
@@ -3717,5 +3717,194 @@ window.CARD_DB = {
     "nameJa": "ヘラクロス",
     "nameZhAuto": "赫拉克羅斯",
     "typeAuto": "grass"
+  },
+  "eev-sv8a-125": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "伊布",
+    "pool": "main",
+    "name": "イーブイ",
+    "set": "sv08a",
+    "number": "125/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-125.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10309.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10309",
+    "nameEn": "Eevee",
+    "nameJa": "イーブイ",
+    "nameZhAuto": "伊布",
+    "typeAuto": "colorless"
+  },
+  "eev-sv8a-030": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "水伊布",
+    "pool": "main",
+    "name": "シャワーズ(R仕様)",
+    "set": "sv08a",
+    "number": "030/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-030.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10072.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10072",
+    "nameEn": "Vaporeon",
+    "nameJa": "シャワーズ",
+    "nameZhAuto": "水伊布",
+    "typeAuto": "water"
+  },
+  "eev-sv8a-051": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "雷伊布",
+    "pool": "main",
+    "name": "サンダース(R仕様)",
+    "set": "sv08a",
+    "number": "051/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-051.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10123.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10123",
+    "nameEn": "Jolteon",
+    "nameJa": "サンダース",
+    "nameZhAuto": "雷伊布",
+    "typeAuto": "lightning"
+  },
+  "eev-sv8a-021": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "火伊布",
+    "pool": "main",
+    "name": "ブースター(R仕様)",
+    "set": "sv08a",
+    "number": "021/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-021.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10051.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10051",
+    "nameEn": "Flareon",
+    "nameJa": "ブースター",
+    "nameZhAuto": "火伊布",
+    "typeAuto": "fire"
+  },
+  "eev-sv8a-062": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "太陽伊布",
+    "pool": "main",
+    "name": "エーフィ",
+    "set": "sv08a",
+    "number": "062/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-062.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10150.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10150",
+    "nameEn": "Espeon",
+    "nameJa": "エーフィ",
+    "nameZhAuto": "太陽伊布",
+    "typeAuto": "psychic"
+  },
+  "eev-sv8a-092": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "月亮伊布",
+    "pool": "main",
+    "name": "ブラッキー",
+    "set": "sv08a",
+    "number": "092/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-092.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10228.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10228",
+    "nameEn": "Umbreon",
+    "nameJa": "ブラッキー",
+    "nameZhAuto": "月亮伊布",
+    "typeAuto": "darkness"
+  },
+  "eev-sv8a-002": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "葉伊布",
+    "pool": "main",
+    "name": "リーフィア",
+    "set": "sv08a",
+    "number": "002/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-002.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10004.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10004",
+    "nameEn": "Leafeon",
+    "nameJa": "リーフィア",
+    "nameZhAuto": "葉伊布",
+    "typeAuto": "grass"
+  },
+  "eev-sv8a-040": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "冰伊布",
+    "pool": "main",
+    "name": "グレイシア",
+    "set": "sv08a",
+    "number": "040/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-040.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10098.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10098",
+    "nameEn": "Glaceon",
+    "nameJa": "グレイシア",
+    "nameZhAuto": "冰伊布",
+    "typeAuto": "water"
+  },
+  "eev-sv8a-068": {
+    "setDisp": "SV8A",
+    "lang": "ja",
+    "labels": [
+      "ball"
+    ],
+    "status": "owned",
+    "zh": "仙子伊布",
+    "pool": "main",
+    "name": "ニンフィア",
+    "set": "sv08a",
+    "number": "068/187",
+    "rarity": "-",
+    "img": "images/eev-sv8a-068.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08a/10166.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08a/10166",
+    "nameEn": "Sylveon",
+    "nameJa": "ニンフィア",
+    "nameZhAuto": "仙子伊布",
+    "typeAuto": "psychic"
   }
 };

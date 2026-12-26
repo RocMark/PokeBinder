@@ -203,10 +203,23 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-label{color:var(--muted);font-size:12px;white-space:nowrap}
 .page-jump{
-  min-width:190px;max-width:260px;font-size:12px;padding:5px 6px;
-  color:var(--accent-2);
+  min-width:190px;max-width:280px;font-size:12px;padding:6px 8px;
+  color:var(--accent-2);justify-content:space-between;
 }
-.page-jump option{color:var(--text)}
+.pj-panel{min-width:260px;max-width:320px;max-height:60vh;padding:6px}
+.pj-row{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 7px;border-radius:6px;cursor:pointer;font-size:12px;
+  border:1px solid transparent;
+}
+.pj-row:hover{background:var(--panel)}
+.pj-row.cur{border-color:var(--accent-2);color:var(--accent-2)}
+.pj-row.dragging{opacity:.4}
+.pj-row.drop-to{border-color:#5fbf6a;background:rgba(95,191,106,.12)}
+.pj-grip{color:var(--muted);cursor:grab;font-size:13px;line-height:1}
+.pj-grip:active{cursor:grabbing}
+.pj-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-n{color:var(--muted);font-size:11px}
 .divider{width:1px;height:20px;background:var(--line);margin:0 6px}
 
 .spread{
@@ -463,8 +476,9 @@ body.resizing{cursor:col-resize;user-select:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 卡池分頁 ---------- */
-.pool-pick{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.pool-pick{display:flex;align-items:center;gap:4px;margin-bottom:6px}
 .pool-pick select{flex:1;min-width:0;font-size:12px;padding:5px 6px}
+.pick-lbl{flex:0 0 auto;color:var(--muted);font-size:11px;width:26px}
 .tabs{display:flex;gap:4px;margin-bottom:8px}
 .tab{
   flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);

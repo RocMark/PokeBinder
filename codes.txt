@@ -219,3 +219,13 @@ ar-sv01v-10082,sv01v,cid:10082,,ja,,wanted,,arPool
 ar-s12a-10264,s12a,cid:10264,,ja,,wanted,,arPool
 ar-s12a-10269,s12a,cid:10269,,ja,,wanted,,arPool
 ar-sv02d-10072,sv02d,cid:10072,,ja,,wanted,,arPool
+# --- 伊布球閃 9 張（SV8a /187，球閃）---
+eev-sv8a-125,sv8a,125,,ja,ball,owned,伊布,main
+eev-sv8a-030,sv8a,030,,ja,ball,owned,水伊布,main
+eev-sv8a-051,sv8a,051,,ja,ball,owned,雷伊布,main
+eev-sv8a-021,sv8a,021,,ja,ball,owned,火伊布,main
+eev-sv8a-062,sv8a,062,,ja,ball,owned,太陽伊布,main
+eev-sv8a-092,sv8a,092,,ja,ball,owned,月亮伊布,main
+eev-sv8a-002,sv8a,002,,ja,ball,owned,葉伊布,main
+eev-sv8a-040,sv8a,040,,ja,ball,owned,冰伊布,main
+eev-sv8a-068,sv8a,068,,ja,ball,owned,仙子伊布,main

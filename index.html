@@ -74,6 +74,11 @@
   <aside class="pool-panel">
     <div class="pool-head">
       <div class="pool-pick">
+        <label class="pick-lbl">卡冊</label>
+        <select id="binderSelectSide" title="切換目前編輯的卡冊"></select>
+      </div>
+      <div class="pool-pick">
+        <label class="pick-lbl">卡池</label>
         <select id="poolSelect" title="這份清單要看哪個卡池"></select>
         <button id="btnNewPool" class="btn ghost tiny" title="新增卡池">＋</button>
         <button id="btnRenamePool" class="btn ghost tiny" title="重新命名這個卡池">✎</button>
@@ -131,7 +136,10 @@
 
   <section class="stage">
     <div class="pager">
-      <select id="pageJump" class="page-jump" title="跳到指定卡頁"></select>
+      <span id="pageJump" class="dd pj" title="點選跳頁；拖曳 ⠿ 可調整卡頁順序">
+        <button id="pjBtn" class="dd-btn page-jump">—<i>▾</i></button>
+        <div id="pjPanel" class="dd-panel pj-panel"></div>
+      </span>
       <span id="pageLabel" class="page-label">—</span>
 
       <span class="divider"></span>

@@ -430,7 +430,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "シャワーズ(R仕様)",
       "zh": "",
       "notFound": false,
@@ -2361,7 +2361,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "マーイーカ",
       "zh": "好啦魷",
       "pool": "group",
@@ -2377,7 +2377,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "オニドリル",
       "zh": "大嘴雀",
       "pool": "group",
@@ -2393,7 +2393,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "レアコイル",
       "zh": "三合一磁怪",
       "pool": "group",
@@ -2409,7 +2409,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "エイパム",
       "zh": "長尾怪手",
       "pool": "group",
@@ -2425,7 +2425,7 @@
       "rarity": "U",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "デリバード",
       "zh": "信使鳥",
       "pool": "group",
@@ -2441,7 +2441,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "ドーミラー",
       "zh": "銅鏡怪",
       "pool": "group",
@@ -2457,7 +2457,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "コリンク",
       "zh": "小貓怪",
       "pool": "group",
@@ -2473,7 +2473,7 @@
       "rarity": "C",
       "lang": "ja",
       "labels": [],
-      "status": "owned",
+      "status": "wanted",
       "ja": "モトトカゲ",
       "zh": "摩托蜥",
       "pool": "group",
@@ -3178,6 +3178,168 @@
       "addedAt": 1798307077192,
       "notFound": false,
       "reason": ""
+    },
+    "eev-sv8a-125": {
+      "code": "eev-sv8a-125",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "125",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "イーブイ",
+      "zh": "伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-030": {
+      "code": "eev-sv8a-030",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "030",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "シャワーズ(R仕様)",
+      "zh": "水伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-051": {
+      "code": "eev-sv8a-051",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "051",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "サンダース(R仕様)",
+      "zh": "雷伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-021": {
+      "code": "eev-sv8a-021",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "021",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "ブースター(R仕様)",
+      "zh": "火伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-062": {
+      "code": "eev-sv8a-062",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "062",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "エーフィ",
+      "zh": "太陽伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-092": {
+      "code": "eev-sv8a-092",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "092",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "ブラッキー",
+      "zh": "月亮伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-002": {
+      "code": "eev-sv8a-002",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "002",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "リーフィア",
+      "zh": "葉伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-040": {
+      "code": "eev-sv8a-040",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "040",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "グレイシア",
+      "zh": "冰伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
+    },
+    "eev-sv8a-068": {
+      "code": "eev-sv8a-068",
+      "set": "SV8A",
+      "srcVer": "sv08a",
+      "number": "068",
+      "rarity": "-",
+      "lang": "ja",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "ニンフィア",
+      "zh": "仙子伊布",
+      "pool": "main",
+      "addedAt": 1798307754926,
+      "notFound": false,
+      "reason": ""
     }
   },
   "labels": [
@@ -3435,27 +3597,27 @@
       "pages": [
         {
           "id": "hjzcy5w",
-          "name": "第 1 頁",
+          "name": "Top Wanted",
           "slots": [
-            "w-sv02a-10482",
-            "w-sv11w-10290",
-            "w-sv06a-10076",
-            "w-sv11w-10252",
-            "w-m06a-10104",
-            "w-sv11b-10254",
             "w-sv11b-10241",
-            "w-m02a-10441",
-            "w-m03-10085"
+            "w-sv02a-10482",
+            "w-sv11b-10254",
+            null,
+            null,
+            null,
+            "w-m03-10085",
+            null,
+            null
           ]
         },
         {
           "id": "625ilig",
           "name": "第 2 頁",
           "slots": [
-            null,
-            null,
-            null,
-            null,
+            "w-sv06a-10076",
+            "w-sv11w-10290",
+            "w-m06a-10104",
+            "w-m02a-10441",
             null,
             null,
             null,
@@ -4157,7 +4319,7 @@
       "id": "1bmu1bu",
       "name": "組圖卡冊",
       "layout": "3x3",
-      "cursor": 6,
+      "cursor": 4,
       "pages": [
         {
           "id": "hwj4b3t",
@@ -4172,6 +4334,21 @@
             "sv9-004",
             "sv9a-013",
             null
+          ]
+        },
+        {
+          "id": "v4jzzt5",
+          "name": "Saboteri 9缺1",
+          "slots": [
+            "m7-051",
+            "m1l-053",
+            "m1s-028",
+            "m2-066",
+            "m4-018",
+            "m5-061",
+            null,
+            "m3-025",
+            "m6-053"
           ]
         },
         {
@@ -4267,21 +4444,6 @@
         {
           "id": "0sym9gi",
           "name": "第 8 頁",
-          "slots": [
-            "m7-051",
-            "m4-018",
-            "m1l-053",
-            "m2-066",
-            "m5-061",
-            "m1s-028",
-            null,
-            "m6-053",
-            "m3-025"
-          ]
-        },
-        {
-          "id": "v4jzzt5",
-          "name": "Saboteri 9缺1",
           "slots": [
             "m7-051",
             "m1l-053",
@@ -4460,7 +4622,7 @@
           ]
         }
       ],
-      "zoom": 1.2
+      "zoom": 1
     },
     {
       "id": "yt8lue4",
@@ -5081,9 +5243,9 @@
       "zoom": 1
     }
   ],
-  "active": "1bmu1bu",
+  "active": "xf9nkrz",
   "lang": "zh-TW",
-  "zoom": 1.2,
+  "zoom": 1,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -5160,5 +5322,6 @@
   "seededOoyama2": true,
   "seededOoyamaOrder": true,
   "seededArPool": true,
-  "seededSaboteri": true
+  "seededSaboteri": true,
+  "seededSv8aWanted": true
 }

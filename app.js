@@ -284,6 +284,14 @@ function seedStarterPages(s) {
   return s;
 }
 
+/* 一次性：SV8a F 030（水伊布繁中）改標想要 */
+function seedSv8aWanted(s) {
+  if (s.seededSv8aWanted) return s;
+  s.seededSv8aWanted = true;
+  if (s.cards['sv8a-f-030']) s.cards['sv8a-f-030'].status = 'wanted';
+  return s;
+}
+
 /* 一次性：Saboteri 9 缺 1 —— 歸組圖卡池，並在組圖卡冊開一頁（左下第 9 張未出，留空） */
 function seedSaboteri(s) {
   if (s.seededSaboteri) return s;
@@ -440,14 +448,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  }))))))))))));
+  })))))))))))));
 }
 function load() {
   try {
@@ -485,7 +493,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))))))));
+    return seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();
@@ -686,7 +694,7 @@ function renderFilterSummary() {
   const colors = { label: id => (labelOf(id) || {}).color || '#8e99ab',
                    type: id => (typeOf(id) || {}).color || '#8e99ab',
                    rarity: id => rarityColor(id) };
-  document.querySelectorAll('.dd').forEach(dd => {
+  document.querySelectorAll('.dd[data-facet]').forEach(dd => {
     const f = dd.dataset.facet;
     const n = filters[f].size;
     const badge = dd.querySelector('.dd-n');
@@ -801,7 +809,8 @@ let galleryMode = localStorage.getItem('pkmn-gallery') === '1';
 function renderGallery() {
   const codes = filteredPoolCodes();
   $('#pageLabel').textContent = `${codes.length} 張`;
-  $('#pageJump').innerHTML = '<option>卡池瀏覽中</option>';
+  $('#pjBtn').innerHTML = '卡池瀏覽中<i>▾</i>';
+  $('#pjPanel').innerHTML = '';
 
   spread.innerHTML = '';
   const wrap = el('div', 'gallery');
@@ -828,17 +837,7 @@ function renderSpread() {
   $('#pageLabel').textContent = total ? `/ 共 ${total} 頁` : '尚無頁面';
 
   // 卡頁下拉：顯示目前跨頁的名稱，可直接跳頁
-  const jump = $('#pageJump');
-  jump.innerHTML = b.pages.map((p, i) => {
-    const nm = p.name && !/^第 \d+ 頁$/.test(p.name) ? `　${p.name}` : '';
-    return `<option value="${i}">第 ${i + 1} 頁${esc(nm)}</option>`;
-  }).join('');
-  jump.value = String(b.cursor);
-  jump.onchange = e => {
-    const i = +e.target.value;
-    b.cursor = pageStep() === 2 ? i - (i % 2) : i;
-    render();
-  };
+  renderPageJump(b);
 
   spread.innerHTML = '';
   if (!total) {
@@ -956,6 +955,67 @@ function zoomToFit() {
   const baseW = r.width / z, baseH = r.height / z;
   if (!baseW || !baseH) return;
   setZoom(Math.min((spread.clientWidth - 48) / baseW, (spread.clientHeight - 48) / baseH));
+}
+
+/* 卡頁下拉：點一列跳頁，拖 ⠿ 可調整整本的卡頁順序 */
+const pageLabelOf = (p, i) => {
+  const nm = p.name && !/^第 \d+ 頁$/.test(p.name) ? `　${p.name}` : '';
+  return `第 ${i + 1} 頁${nm}`;
+};
+function renderPageJump(b) {
+  const btn = $('#pjBtn'), panel = $('#pjPanel');
+  const cur = b.pages[b.cursor];
+  btn.innerHTML = `${esc(cur ? pageLabelOf(cur, b.cursor) : '—')}<i>▾</i>`;
+
+  panel.innerHTML = '';
+  b.pages.forEach((p, i) => {
+    const row = el('div', 'pj-row' + (i === b.cursor ? ' cur' : ''));
+    row.draggable = true;
+    row.dataset.i = i;
+    row.innerHTML =
+      `<span class="pj-grip" title="拖曳調整順序">⠿</span>` +
+      `<span class="pj-name">${esc(pageLabelOf(p, i))}</span>` +
+      `<span class="pj-n">${p.slots.filter(Boolean).length}/${p.slots.length}</span>`;
+
+    row.onclick = ev => {
+      if (ev.target.closest('.pj-grip')) return;
+      b.cursor = pageStep() === 2 ? i - (i % 2) : i;
+      document.body.classList.remove('nav-open');
+      $('#pageJump').classList.remove('open');
+      render();
+    };
+    row.addEventListener('dragstart', ev => {
+      ev.dataTransfer.effectAllowed = 'move';
+      ev.dataTransfer.setData('text/plain', 'page:' + i);
+      row.classList.add('dragging');
+    });
+    row.addEventListener('dragend', () => row.classList.remove('dragging'));
+    row.addEventListener('dragover', ev => {
+      if (!/^page:/.test(ev.dataTransfer.types.includes('text/plain') ? 'page:' : '')) { /* 仍允許 */ }
+      ev.preventDefault();
+      row.classList.add('drop-to');
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('drop-to'));
+    row.addEventListener('drop', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      row.classList.remove('drop-to');
+      const raw = ev.dataTransfer.getData('text/plain') || '';
+      if (!raw.startsWith('page:')) return;
+      const from = +raw.slice(5);
+      const to = i;
+      if (from === to) return;
+      const [moved] = b.pages.splice(from, 1);
+      b.pages.splice(to, 0, moved);
+      b.cursor = pageStep() === 2 ? to - (to % 2) : to;
+      render();
+      toast(`已把「${pageLabelOf(moved, to)}」移到第 ${to + 1} 頁`);
+    });
+    panel.appendChild(row);
+  });
+  // 捲到目前這頁
+  const curRow = panel.querySelector('.pj-row.cur');
+  if (curRow) curRow.scrollIntoView({ block: 'nearest' });
 }
 
 function ringsEl() {
@@ -1153,6 +1213,17 @@ function renderPool() {
     t.classList.toggle('on', t.dataset.tab === poolTab));
 
   if (!state.pools.some(p => p.id === curPool) && curPool !== 'all') curPool = 'all';
+
+  // 側邊欄的卡冊選單（跟 topbar 連動）
+  const bsel = $('#binderSelectSide');
+  bsel.innerHTML = state.binders
+    .map(b => `<option value="${b.id}" ${b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
+  bsel.onchange = e => {
+    state.active = e.target.value;
+    if (galleryMode) { galleryMode = false; localStorage.setItem('pkmn-gallery', '0'); applyGalleryMode(); }
+    render();
+    requestAnimationFrame(fitIfUnset);
+  };
 
   // 側邊欄的卡池選單（只換左側清單，不會切到卡池瀏覽）
   const psel = $('#poolSelect');
