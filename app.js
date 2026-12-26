@@ -2452,13 +2452,47 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-applyPreviewMode();
-applyGalleryMode();
-applyLayoutMode();
-render();
-// 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
-requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
-window.addEventListener('load', () => setTimeout(fitIfUnset, 80));
-// 載入穩定後才開始自動寫檔
-setTimeout(() => { allowSync = true; }, 1200);
+/* ---------- 與 repo 快照（data/binder.json）對齊 ----------
+ * 本機是唯一真相源：改完推上 git，線上第一次開啟的人就會吃到同一份排版。
+ * 這台瀏覽器已經有資料時不會動它，要強制同步請按選單的「⟳ 從快照重載」。*/
+async function fetchSnapshot() {
+  const res = await fetch('data/binder.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  if (!d || !Array.isArray(d.binders)) throw new Error('快照格式不對');
+  return d;
+}
+$('#btnReloadSnapshot').onclick = async () => {
+  if (!/^https?:$/.test(location.protocol))
+    return alert('用 file:// 開啟時讀不到快照，請改用 node server.cjs 或線上網址。');
+  if (!confirm('用 repo 裡的 data/binder.json 覆蓋這台瀏覽器的資料？\n（本機未推上去的改動會不見）')) return;
+  try {
+    const d = await fetchSnapshot();
+    localStorage.setItem(LS_KEY, JSON.stringify(d));
+    location.reload();
+  } catch (e) {
+    alert('讀不到快照：' + e.message);
+  }
+};
+
+(async () => {
+  // 第一次開啟（這台瀏覽器還沒有資料）就直接套用 repo 的快照
+  if (!localStorage.getItem(LS_KEY) && /^https?:$/.test(location.protocol)) {
+    try {
+      const d = await fetchSnapshot();
+      localStorage.setItem(LS_KEY, JSON.stringify(d));
+      state = load();
+    } catch { /* 沒有快照就用預設種子 */ }
+  }
+
+  applyPreviewMode();
+  applyGalleryMode();
+  applyLayoutMode();
+  render();
+  // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
+  requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
+  window.addEventListener('load', () => setTimeout(fitIfUnset, 80));
+  // 載入穩定後才開始自動寫檔
+  setTimeout(() => { allowSync = true; }, 1200);
+})();
 })();
