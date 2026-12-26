@@ -568,11 +568,7 @@ function renderBinderSelect() {
   renderCtx();
 }
 
-function renderPagerCtl() {
-  const b = binder();
-  document.querySelectorAll('.lay-ctl .lay').forEach(x =>
-    x.classList.toggle('on', x.dataset.layout === b.layout));
-}
+function renderPagerCtl() { /* 尺寸切換已移除；新卡冊建立時決定 2x2 或 3x3 */ }
 
 function renderLabelBar() {
   // 標籤
@@ -1601,9 +1597,6 @@ function changeBinderLayout(layout) {
   if (dropped) toast(`整本改成 ${layout}，擠出 ${dropped} 張已退回卡池`);
   render();
 }
-document.querySelectorAll('.lay-ctl .lay').forEach(btn => {
-  btn.onclick = () => changeBinderLayout(btn.dataset.layout);
-});
 /* ---------- 整頁剪貼：這裡複製，切到別本卡冊再貼上 ---------- */
 const CLIP_KEY = 'pkmn-page-clip';
 let pageClip = JSON.parse(localStorage.getItem(CLIP_KEY) || 'null');
