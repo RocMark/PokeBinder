@@ -4,3 +4,4 @@ node_modules/
 *.log
 server.log
 data/binder.prev.json
+.cache/pw-cardrush/

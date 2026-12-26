@@ -2364,7 +2364,7 @@
       "status": "owned",
       "ja": "マーイーカ",
       "zh": "好啦魷",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2380,7 +2380,7 @@
       "status": "owned",
       "ja": "オニドリル",
       "zh": "大嘴雀",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2396,7 +2396,7 @@
       "status": "owned",
       "ja": "レアコイル",
       "zh": "三合一磁怪",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2412,7 +2412,7 @@
       "status": "owned",
       "ja": "エイパム",
       "zh": "長尾怪手",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2428,7 +2428,7 @@
       "status": "owned",
       "ja": "デリバード",
       "zh": "信使鳥",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2444,7 +2444,7 @@
       "status": "owned",
       "ja": "ドーミラー",
       "zh": "銅鏡怪",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2460,7 +2460,7 @@
       "status": "owned",
       "ja": "コリンク",
       "zh": "小貓怪",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2476,7 +2476,7 @@
       "status": "owned",
       "ja": "モトトカゲ",
       "zh": "摩托蜥",
-      "pool": "main",
+      "pool": "group",
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
@@ -2950,7 +2950,7 @@
       "status": "wanted",
       "ja": "デデンネ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -2966,7 +2966,7 @@
       "status": "wanted",
       "ja": "ロケット団のミミッキュ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -2982,7 +2982,7 @@
       "status": "wanted",
       "ja": "ヤナップ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -2998,7 +2998,7 @@
       "status": "wanted",
       "ja": "シャンデラ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -3014,7 +3014,7 @@
       "status": "wanted",
       "ja": "アローラナッシー",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -3030,7 +3030,7 @@
       "status": "wanted",
       "ja": "バオッキー",
       "zh": "",
-      "pool": "main",
+      "pool": "oyama",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -3046,7 +3046,7 @@
       "status": "wanted",
       "ja": "ヤブクロン",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -4157,7 +4157,7 @@
       "id": "1bmu1bu",
       "name": "組圖卡冊",
       "layout": "3x3",
-      "cursor": 0,
+      "cursor": 6,
       "pages": [
         {
           "id": "hwj4b3t",
@@ -4268,30 +4268,30 @@
           "id": "0sym9gi",
           "name": "第 8 頁",
           "slots": [
+            "m7-051",
+            "m4-018",
+            "m1l-053",
+            "m2-066",
+            "m5-061",
+            "m1s-028",
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            "m6-053",
+            "m3-025"
           ]
         },
         {
           "id": "v4jzzt5",
-          "name": "第 9 頁",
+          "name": "Saboteri 9缺1",
           "slots": [
+            "m7-051",
+            "m1l-053",
+            "m1s-028",
+            "m2-066",
+            "m4-018",
+            "m5-061",
             null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
+            "m3-025",
+            "m6-053"
           ]
         },
         {
@@ -4460,7 +4460,7 @@
           ]
         }
       ],
-      "zoom": 0.99
+      "zoom": 1.2
     },
     {
       "id": "yt8lue4",
@@ -4769,7 +4769,7 @@
           ]
         }
       ],
-      "zoom": 1
+      "zoom": 1.2
     },
     {
       "id": "dvjnfok",
@@ -5083,7 +5083,7 @@
   ],
   "active": "1bmu1bu",
   "lang": "zh-TW",
-  "zoom": 0.99,
+  "zoom": 1.2,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -5159,5 +5159,6 @@
   "seededStarters": true,
   "seededOoyama2": true,
   "seededOoyamaOrder": true,
-  "seededArPool": true
+  "seededArPool": true,
+  "seededSaboteri": true
 }

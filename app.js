@@ -19,6 +19,7 @@ const OOYAMA_ORDER = [
   'oy-cp5-005', 'oy-xy11-001', 'oy-xy9-039',
 ];
 
+const SABOTERI = ['m7-051', 'm1l-053', 'm1s-028', 'm2-066', 'm4-018', 'm5-061', 'm3-025', 'm6-053'];
 const DEFAULT_POOLS = [
   { id: 'main',  name: '主卡池' },
   { id: 'group', name: '組圖' },
@@ -283,6 +284,29 @@ function seedStarterPages(s) {
   return s;
 }
 
+/* 一次性：Saboteri 9 缺 1 —— 歸組圖卡池，並在組圖卡冊開一頁（左下第 9 張未出，留空） */
+function seedSaboteri(s) {
+  if (s.seededSaboteri) return s;
+  s.seededSaboteri = true;
+  const codes = SABOTERI.filter(c => s.cards[c]);
+  if (!codes.length) return s;
+  codes.forEach(c => s.cards[c].pool = 'group');
+
+  const b = s.binders.find(x => x.name === '組圖卡冊');
+  if (!b) return s;
+  if (b.pages.some(p => p.name === 'Saboteri 9缺1')) return s;
+
+  let page = b.pages.find(p => p.slots.every(v => !v));
+  if (!page) { page = newPage(b.layout, 'Saboteri 9缺1'); b.pages.push(page); }
+  page.name = 'Saboteri 9缺1';
+  const n = slotCount(b.layout);
+  page.slots = new Array(n).fill(null);
+  // 左下（index 6）留空，其餘依序擺
+  const order = [0, 1, 2, 3, 4, 5, 7, 8];
+  codes.slice(0, order.length).forEach((c, i) => page.slots[order[i]] = c);
+  return s;
+}
+
 /* 一次性：把 cards.js 指定為 AR 卡池的卡歸位 */
 function seedArPool(s) {
   if (s.seededArPool) return s;
@@ -416,14 +440,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  })))))))))));
+  }))))))))))));
 }
 function load() {
   try {
@@ -461,7 +485,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))))));
+    return seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();

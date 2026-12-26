@@ -165,14 +165,14 @@ sv1a-081,sv1a,081,AR,ja,,owned,潤水鴨,group
 sv1a-082,sv1a,082,AR,ja,,owned,湧躍鴨,group
 sv1a-098,sv1a,098,SAR,ja,,owned,狂歡浪舞鴨ex,group
 # --- 各 set 一張（Mega 系列）---
-m7-051,m7,051,,ja,,owned,好啦魷,main
-m1l-053,m1l,053,,ja,,owned,大嘴雀,main
-m1s-028,m1s,028,,ja,,owned,三合一磁怪,main
-m2-066,m2,066,,ja,,owned,長尾怪手,main
-m4-018,m4,018,,ja,,owned,信使鳥,main
-m5-061,m5,061,,ja,,owned,銅鏡怪,main
-m3-025,m3,025,,ja,,owned,小貓怪,main
-m6-053,m6,053,,ja,,owned,摩托蜥,main
+m7-051,m7,051,,ja,,owned,好啦魷,group
+m1l-053,m1l,053,,ja,,owned,大嘴雀,group
+m1s-028,m1s,028,,ja,,owned,三合一磁怪,group
+m2-066,m2,066,,ja,,owned,長尾怪手,group
+m4-018,m4,018,,ja,,owned,信使鳥,group
+m5-061,m5,061,,ja,,owned,銅鏡怪,group
+m3-025,m3,025,,ja,,owned,小貓怪,group
+m6-053,m6,053,,ja,,owned,摩托蜥,group
 # --- 大山 OOYAMA 卡表 28 張（大山卡池，全部 wanted）---
 oy-m6a-037,m6a,037,,ja,,wanted,,oyama
 oy-sm9-099,sm9,099,,ja,,wanted,,oyama
