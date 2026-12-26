@@ -398,7 +398,9 @@ function save() {
 /* 若是透過 server.cjs 開的（http://localhost…），改動自動寫回 data/binder.json，
  * 讓唯讀頁 view.html 與 git 裡的快照跟著更新。用 file:// 開則略過。*/
 let syncTimer = null, syncWarned = false;
+let allowSync = false;          // 開頁的第一次 render 不寫檔，避免覆蓋掉硬碟上的資料
 function syncToFile() {
+  if (!allowSync) return;
   if (!/^https?:$/.test(location.protocol)) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
@@ -2100,4 +2102,6 @@ render();
 // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
 requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
 window.addEventListener('load', () => setTimeout(fitIfUnset, 80));
+// 載入穩定後才開始自動寫檔
+setTimeout(() => { allowSync = true; }, 1200);
 })();

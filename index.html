@@ -15,6 +15,11 @@
   </div>
 
   <select id="binderSelect" class="binder-top" title="選擇卡冊"></select>
+  <span class="mode-switch">
+    <button id="btnPreviewMode" class="btn" title="切換預覽模式（Esc 離開）">👁 預覽</button>
+    <button id="btnGallery" class="btn" title="卡池瀏覽：把目前卡池的卡全部攤開">🗂 卡池</button>
+    <a id="lnkView" class="btn" href="view.html" title="開啟唯讀瀏覽頁">🔗 唯讀</a>
+  </span>
   <span id="syncBadge" class="sync-badge" hidden></span>
 
   <div class="spacer"></div>
@@ -122,10 +127,6 @@
 
   <section class="stage">
     <div class="pager">
-      <button id="btnPreviewMode" class="btn" title="切換預覽模式（Esc 離開）">👁 預覽</button>
-      <button id="btnGallery" class="btn" title="卡池瀏覽：把目前卡池的卡全部攤開">🗂 卡池瀏覽</button>
-      <a id="lnkView" class="btn" href="view.html" title="開啟唯讀瀏覽頁（讀 data/binder.json 快照）">🔗 唯讀頁</a>
-
       <select id="pageJump" class="page-jump" title="跳到指定卡頁"></select>
       <span id="pageLabel" class="page-label">—</span>
 
