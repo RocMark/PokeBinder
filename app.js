@@ -108,7 +108,8 @@ function facetPass(facet, values) {
   if (inc.length && !inc.some(k => values.includes(k))) return false;
   return true;
 }
-let poolTab = 'all';          // all | owned | wanted
+let poolTab = 'all';          // all | owned | wanted | recent
+const RECENT_LIMIT = 40;      // 「最近」分頁最多列幾張
 /* 放進本冊的卡預設從卡池隱藏；按「已放入」可以把它們叫回來 */
 let showPlaced = localStorage.getItem('pkmn-show-placed') === '1';
 let groupBy = 'none';         // none | set | label | status | lang | rarity
@@ -144,6 +145,7 @@ function mergeDB(cards, deleted = [], removedLabels = []) {
         status: d.status === 'wanted' ? 'wanted' : 'owned',
         ja: d.name || '',
         zh: d.zh || '',
+        addedAt: Date.now(),
         notFound: !!d.notFound,
         reason: d.reason || '',
       };
@@ -724,6 +726,7 @@ function renderPool() {
     all: every.length,
     owned: every.filter(c => state.cards[c].status !== 'wanted').length,
     wanted: every.filter(c => state.cards[c].status === 'wanted').length,
+    recent: Math.min(RECENT_LIMIT, every.length),
   };
   document.querySelectorAll('#poolTabs .count').forEach(s => s.textContent = cnt[s.dataset.c]);
   document.querySelectorAll('#poolTabs .tab').forEach(t =>
@@ -748,8 +751,17 @@ function renderPool() {
       return inB.some(b => b.id === bfv);
     });
   }
-  if (poolTab !== 'all')
+  if (poolTab === 'owned' || poolTab === 'wanted')
     codes = codes.filter(c => (state.cards[c].status === 'wanted') === (poolTab === 'wanted'));
+  if (poolTab === 'recent') {
+    // 有時間戳的照時間排；舊卡沒有時間戳，用加進卡池的先後順序倒著補
+    const order = Object.keys(state.cards);
+    const rank = c => order.indexOf(c);
+    codes = codes.slice().sort((a, b) => {
+      const ta = state.cards[a].addedAt || 0, tb = state.cards[b].addedAt || 0;
+      return tb - ta || rank(b) - rank(a);
+    }).slice(0, RECENT_LIMIT);
+  }
   codes = codes.filter(code => {
     const c = card(code);
     return facetPass('label', c.labels || [])
@@ -1084,6 +1096,7 @@ function dupCard(code, suffix) {
   state.cards[newCode] = {
     ...JSON.parse(JSON.stringify(src)),
     code: newCode,
+    addedAt: Date.now(),
     imgFrom: src.imgFrom || code,     // 借用本尊的圖
   };
   return newCode;
@@ -1551,7 +1564,7 @@ $('#btnAddCodes').onclick = () => {
     (parseCardLine(line) || []).forEach(c => {
       if (!c.code) return;
       if (state.cards[c.code]) { dup++; return; }
-      state.cards[c.code] = c;
+      state.cards[c.code] = { ...c, addedAt: Date.now() };
       pending.add(c.code);
       added++;
     });
@@ -1597,7 +1610,7 @@ function addFromQuery(q) {
   let added = 0;
   parsed.forEach(c => {
     if (state.cards[c.code]) return;
-    state.cards[c.code] = c;
+    state.cards[c.code] = { ...c, addedAt: Date.now() };
     pending.add(c.code);
     added++;
   });
