@@ -2,3 +2,5 @@
 fetch.log
 node_modules/
 *.log
+serve.cjs
+server.log

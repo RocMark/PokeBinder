@@ -98,9 +98,15 @@ function renderSpread() {
   if (b.cursor % 2 === 1) b.cursor -= 1;
 
   const left = b.pages[b.cursor], right = b.pages[b.cursor + 1];
-  $('#pageLabel').textContent = total
-    ? `第 ${b.cursor + 1}${right ? '–' + (b.cursor + 2) : ''} 頁 / 共 ${total} 頁` : '尚無頁面';
-  $('#pageName').textContent = [left && left.name, right && right.name].filter(Boolean).join('　／　');
+  $('#pageLabel').textContent = total ? `/ 共 ${total} 頁` : '尚無頁面';
+
+  const jump = $('#pageJump');
+  jump.innerHTML = b.pages.map((p, i) => {
+    const used = p.slots.filter(Boolean).length;
+    return `<option value="${i}">P${i + 1}　${esc(p.name || `第 ${i + 1} 頁`)}　(${used}/${p.slots.length})</option>`;
+  }).join('');
+  jump.value = String(b.cursor);
+  jump.onchange = e => { const i = +e.target.value; b.cursor = i - (i % 2); renderSpread(); };
 
   spread.innerHTML = '';
   const body = el('div', 'binder-body');

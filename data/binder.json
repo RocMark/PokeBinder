@@ -15,7 +15,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "m5-ar-slowbro": {
       "status": "owned",
@@ -32,7 +33,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-089": {
       "status": "owned",
@@ -49,7 +51,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m2f-081": {
       "status": "owned",
@@ -66,7 +69,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sm9a-021": {
       "status": "owned",
@@ -81,7 +85,8 @@
       "labels": [],
       "notFound": false,
       "reason": "",
-      "binder": "cavqtpx"
+      "binder": "cavqtpx",
+      "pool": "main"
     },
     "m2f-015": {
       "status": "owned",
@@ -96,7 +101,8 @@
       "labels": [],
       "notFound": false,
       "reason": "",
-      "binder": "cavqtpx"
+      "binder": "cavqtpx",
+      "pool": "main"
     },
     "sv4k-001": {
       "status": "owned",
@@ -111,7 +117,8 @@
       "labels": [],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "sv11w-f-014": {
       "status": "owned",
@@ -128,7 +135,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "sv11b-f-005": {
       "status": "owned",
@@ -140,10 +148,13 @@
       "lang": "zh-TW",
       "ja": "ヤナッキー",
       "zh": "",
-      "labels": [],
+      "labels": [
+        "ball"
+      ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "sv11w-f-015": {
       "status": "owned",
@@ -160,7 +171,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "sv11w-f-060": {
       "status": "owned",
@@ -177,7 +189,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "sv11w-f-061": {
       "status": "owned",
@@ -194,7 +207,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": "nyyxlli"
+      "binder": "nyyxlli",
+      "pool": "main"
     },
     "s10b-f-020": {
       "status": "owned",
@@ -211,7 +225,8 @@
       ],
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s8-f-014": {
       "code": "s8-f-014",
@@ -226,7 +241,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s9a-f-069": {
       "code": "s9a-f-069",
@@ -241,7 +257,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-061": {
       "code": "m6a-061",
@@ -256,7 +273,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m2a-f-020": {
       "code": "m2a-f-020",
@@ -271,7 +289,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv10-078": {
       "code": "sv10-078",
@@ -286,7 +305,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-120": {
       "code": "m6a-120",
@@ -301,7 +321,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-117": {
       "code": "m6a-117",
@@ -316,7 +337,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-080": {
       "code": "m6a-080",
@@ -331,7 +353,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s4a-f-109": {
       "code": "s4a-f-109",
@@ -346,7 +369,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m7-f-089": {
       "code": "m7-f-089",
@@ -361,7 +385,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv10-f-109": {
       "code": "sv10-f-109",
@@ -376,7 +401,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s11a-f-073": {
       "code": "s11a-f-073",
@@ -391,7 +417,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv8a-f-030": {
       "code": "sv8a-f-030",
@@ -400,13 +427,16 @@
       "number": "030",
       "rarity": "-",
       "lang": "zh-TW",
-      "labels": [],
+      "labels": [
+        "ball"
+      ],
       "status": "owned",
       "ja": "シャワーズ(R仕様)",
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv2d-f-075": {
       "code": "sv2d-f-075",
@@ -421,7 +451,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv8a-087": {
       "code": "sv8a-087",
@@ -436,7 +467,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-092": {
       "code": "m4-092",
@@ -451,7 +483,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-059": {
       "code": "m4-059",
@@ -466,7 +499,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv2d-052": {
       "code": "sv2d-052",
@@ -481,7 +515,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s12a-f-189": {
       "code": "s12a-f-189",
@@ -496,7 +531,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6-f-088": {
       "code": "m6-f-088",
@@ -511,7 +547,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s12a-f-199": {
       "code": "s12a-f-199",
@@ -526,7 +563,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-088": {
       "code": "m4-088",
@@ -541,7 +579,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-029": {
       "code": "m4-029",
@@ -556,7 +595,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-111": {
       "code": "m4-111",
@@ -571,7 +611,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-044": {
       "code": "m6a-044",
@@ -588,7 +629,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-030": {
       "code": "m6a-030",
@@ -605,7 +647,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m7-f-082": {
       "code": "m7-f-082",
@@ -620,7 +663,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6-f-087": {
       "code": "m6-f-087",
@@ -635,7 +679,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "s11a-f-070": {
       "code": "s11a-f-070",
@@ -650,7 +695,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv1s-f-081": {
       "code": "sv1s-f-081",
@@ -665,7 +711,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m5-f-084": {
       "code": "m5-f-084",
@@ -680,7 +727,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv5m-f-072": {
       "code": "sv5m-f-072",
@@ -695,7 +743,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv10-f-100": {
       "code": "sv10-f-100",
@@ -710,7 +759,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m4-085": {
       "code": "m4-085",
@@ -725,7 +775,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv10-101": {
       "code": "sv10-101",
@@ -740,7 +791,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-110": {
       "code": "m6a-110",
@@ -755,7 +807,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m2a-f-198": {
       "code": "m2a-f-198",
@@ -770,7 +823,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "m6a-017": {
       "code": "m6a-017",
@@ -787,7 +841,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-018": {
       "code": "m6a-018",
@@ -804,7 +859,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-019": {
       "code": "m6a-019",
@@ -821,7 +877,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-020": {
       "code": "m6a-020",
@@ -838,7 +895,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-021": {
       "code": "m6a-021",
@@ -855,7 +913,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-022": {
       "code": "m6a-022",
@@ -872,7 +931,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-023": {
       "code": "m6a-023",
@@ -889,7 +949,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-024": {
       "code": "m6a-024",
@@ -906,7 +967,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-025": {
       "code": "m6a-025",
@@ -923,7 +985,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-026": {
       "code": "m6a-026",
@@ -940,7 +1003,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-027": {
       "code": "m6a-027",
@@ -957,7 +1021,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-028": {
       "code": "m6a-028",
@@ -974,7 +1039,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-029": {
       "code": "m6a-029",
@@ -991,7 +1057,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-031": {
       "code": "m6a-031",
@@ -1008,7 +1075,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-032": {
       "code": "m6a-032",
@@ -1025,7 +1093,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-033": {
       "code": "m6a-033",
@@ -1042,7 +1111,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-034": {
       "code": "m6a-034",
@@ -1059,7 +1129,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-035": {
       "code": "m6a-035",
@@ -1076,7 +1147,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-036": {
       "code": "m6a-036",
@@ -1093,7 +1165,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-037": {
       "code": "m6a-037",
@@ -1110,7 +1183,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-038": {
       "code": "m6a-038",
@@ -1127,7 +1201,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-039": {
       "code": "m6a-039",
@@ -1144,7 +1219,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-040": {
       "code": "m6a-040",
@@ -1161,7 +1237,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-041": {
       "code": "m6a-041",
@@ -1178,7 +1255,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-042": {
       "code": "m6a-042",
@@ -1195,7 +1273,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-043": {
       "code": "m6a-043",
@@ -1212,7 +1291,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-045": {
       "code": "m6a-045",
@@ -1229,7 +1309,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-046": {
       "code": "m6a-046",
@@ -1246,22 +1327,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": "n9lagoa"
-    },
-    "svp-173": {
-      "code": "svp-173",
-      "set": "SVPROMO-200",
-      "srcVer": "svpromo-200",
-      "number": "173",
-      "rarity": "PROMO",
-      "lang": "ja",
-      "labels": [],
-      "status": "owned",
-      "ja": "ヨルノズク",
-      "zh": "",
-      "notFound": false,
-      "reason": "",
-      "binder": ""
+      "binder": "n9lagoa",
+      "pool": "p30"
     },
     "m6a-097": {
       "code": "m6a-097",
@@ -1276,7 +1343,8 @@
       "zh": "",
       "notFound": false,
       "reason": "",
-      "binder": ""
+      "binder": "",
+      "pool": "main"
     },
     "sv1v-061": {
       "code": "sv1v-061",
@@ -1292,7 +1360,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv1a-022": {
       "code": "sv1a-022",
@@ -1308,7 +1377,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv2d-030": {
       "code": "sv2d-030",
@@ -1324,7 +1394,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv3-006": {
       "code": "sv3-006",
@@ -1340,7 +1411,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv3-096": {
       "code": "sv3-096",
@@ -1356,7 +1428,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv3a-022": {
       "code": "sv3a-022",
@@ -1372,7 +1445,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv4k-017": {
       "code": "sv4k-017",
@@ -1388,7 +1462,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv4m-054": {
       "code": "sv4m-054",
@@ -1404,7 +1479,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv4a-085": {
       "code": "sv4a-085",
@@ -1420,7 +1496,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "HYOGONOSUKE"
+      "artist": "HYOGONOSUKE",
+      "pool": "group"
     },
     "sv5k-057": {
       "code": "sv5k-057",
@@ -1436,7 +1513,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv5a-014": {
       "code": "sv5a-014",
@@ -1452,7 +1530,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv6-043": {
       "code": "sv6-043",
@@ -1468,7 +1547,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv6a-028": {
       "code": "sv6a-028",
@@ -1484,7 +1564,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv7-038": {
       "code": "sv7-038",
@@ -1500,7 +1581,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv7a-026": {
       "code": "sv7a-026",
@@ -1516,7 +1598,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv7a-031": {
       "code": "sv7a-031",
@@ -1532,7 +1615,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv8-027": {
       "code": "sv8-027",
@@ -1548,7 +1632,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv8-046": {
       "code": "sv8-046",
@@ -1564,7 +1649,8 @@
       "notFound": false,
       "reason": "",
       "binder": "1bmu1bu",
-      "artist": "Teeziro"
+      "artist": "Teeziro",
+      "pool": "group"
     },
     "sv10-084": {
       "code": "sv10-084",
@@ -1579,7 +1665,9 @@
       "zh": "傲骨燕",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group",
+      "artist": "Ayako Ozaki"
     },
     "sv9a-030": {
       "code": "sv9a-030",
@@ -1594,7 +1682,8 @@
       "zh": "泳圈鼬",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "sv10-045": {
       "code": "sv10-045",
@@ -1609,7 +1698,8 @@
       "zh": "猴怪",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "sv9-021": {
       "code": "sv9-021",
@@ -1624,7 +1714,8 @@
       "zh": "蓮葉童子",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "sv9-004": {
       "code": "sv9-004",
@@ -1639,7 +1730,8 @@
       "zh": "派拉斯",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "sv9a-013": {
       "code": "sv9a-013",
@@ -1654,24 +1746,8 @@
       "zh": "小火馬",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
-    },
-    "sv1-044": {
-      "code": "sv1-044",
-      "set": "SV1",
-      "srcVer": "sv01",
-      "number": "044",
-      "rarity": "",
-      "lang": "ja",
-      "labels": [
-        "notFound"
-      ],
-      "status": "owned",
-      "ja": "",
-      "zh": "",
-      "notFound": true,
-      "reason": "set sv1 查無",
-      "binder": ""
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "s8a-vu-025": {
       "code": "s8a-vu-025",
@@ -1688,7 +1764,8 @@
       "zh": "皮卡丘V-UNION 左上",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "s8a-vu-026": {
       "code": "s8a-vu-026",
@@ -1705,7 +1782,8 @@
       "zh": "皮卡丘V-UNION 右上",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "s8a-vu-027": {
       "code": "s8a-vu-027",
@@ -1722,7 +1800,8 @@
       "zh": "皮卡丘V-UNION 左下",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "s8a-vu-028": {
       "code": "s8a-vu-028",
@@ -1739,7 +1818,8 @@
       "zh": "皮卡丘V-UNION 右下",
       "notFound": false,
       "reason": "",
-      "binder": "1bmu1bu"
+      "binder": "1bmu1bu",
+      "pool": "group"
     },
     "sm10a-10040": {
       "code": "sm10a-10040",
@@ -1752,6 +1832,236 @@
       "status": "owned",
       "ja": "ゴンベ",
       "zh": "",
+      "notFound": false,
+      "reason": "",
+      "pool": "main"
+    },
+    "sv08-10116": {
+      "code": "sv08-10116",
+      "set": "SV08",
+      "srcVer": "sv08",
+      "number": "116",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [
+        "collector"
+      ],
+      "status": "owned",
+      "ja": "アローラダグトリオ",
+      "zh": "",
+      "notFound": false,
+      "reason": "",
+      "pool": "main"
+    },
+    "sv7a-f-10072": {
+      "code": "sv7a-f-10072",
+      "set": "SV7A F",
+      "srcVer": "sv07a",
+      "number": "072",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "タタッコ",
+      "zh": "",
+      "notFound": false,
+      "reason": "",
+      "pool": "main"
+    },
+    "sv11w-f-014-c": {
+      "status": "owned",
+      "code": "sv11w-f-014-c",
+      "set": "SV11W F",
+      "srcVer": "sv11w",
+      "number": "014",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "ja": "バオップ",
+      "zh": "",
+      "labels": [],
+      "notFound": false,
+      "reason": "",
+      "binder": "nyyxlli",
+      "imgFrom": "sv11w-f-014",
+      "pool": "main"
+    },
+    "sv4k-001-wanted": {
+      "status": "owned",
+      "code": "sv4k-001-wanted",
+      "set": "SV4K",
+      "srcVer": "sv4k",
+      "number": "001",
+      "rarity": "C",
+      "lang": "ja",
+      "ja": "ヤナップ",
+      "zh": "",
+      "labels": [],
+      "notFound": false,
+      "reason": "",
+      "binder": "nyyxlli",
+      "imgFrom": "sv4k-001",
+      "pool": "main"
+    },
+    "sv4k-001-wanted-2": {
+      "status": "wanted",
+      "code": "sv4k-001-wanted-2",
+      "set": "SV4K",
+      "srcVer": "sv4k",
+      "number": "001",
+      "rarity": "C",
+      "lang": "ja",
+      "ja": "ヤナップ",
+      "zh": "",
+      "labels": [
+        "ball"
+      ],
+      "notFound": false,
+      "reason": "",
+      "binder": "nyyxlli",
+      "imgFrom": "sv4k-001",
+      "pool": "main"
+    },
+    "s12a-201": {
+      "code": "s12a-201",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "201",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "リオル",
+      "zh": "利歐路",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-202": {
+      "code": "s12a-202",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "202",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "チルット",
+      "zh": "青綿鳥",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-203": {
+      "code": "s12a-203",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "203",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ヨマワル",
+      "zh": "夜巡靈",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-204": {
+      "code": "s12a-204",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "204",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ビッパ",
+      "zh": "大牙狸",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-205": {
+      "code": "s12a-205",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "205",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ピカチュウ",
+      "zh": "皮卡丘",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-206": {
+      "code": "s12a-206",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "206",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ナエトル",
+      "zh": "草苗龜",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-207": {
+      "code": "s12a-207",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "207",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "パラス",
+      "zh": "派拉斯",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-208": {
+      "code": "s12a-208",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "208",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ポチエナ",
+      "zh": "土狼犬",
+      "pool": "group",
+      "addedAt": 1798258535277,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-209": {
+      "code": "s12a-209",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "209",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "メリープ",
+      "zh": "咩利羊",
+      "pool": "group",
+      "addedAt": 1798258535277,
       "notFound": false,
       "reason": ""
     }
@@ -1786,18 +2096,23 @@
       "id": "vunion",
       "name": "V-UNION",
       "color": "#ffb703"
+    },
+    {
+      "id": "collector",
+      "name": "收藏家組合",
+      "color": "#e0a3ff"
     }
   ],
   "binders": [
     {
       "id": "xf9nkrz",
-      "name": "當前卡冊",
+      "name": "當前卡冊 (香川呆呆)",
       "layout": "2x2",
-      "cursor": 2,
+      "cursor": 14,
       "pages": [
         {
           "id": "yn40rj6",
-          "name": "第 1 頁",
+          "name": "展示框",
           "slots": [
             "m2a-ar-psyduck",
             "m5-ar-slowbro",
@@ -1812,7 +2127,7 @@
             "sm9a-021",
             "m2f-015",
             "sv4k-001",
-            null
+            "sv11w-f-014-c"
           ]
         },
         {
@@ -1919,8 +2234,8 @@
           "id": "fqg4ux5",
           "name": "第 13 頁",
           "slots": [
-            "m4-029",
             "m4-088",
+            "m4-029",
             "m4-111",
             null
           ]
@@ -1939,9 +2254,9 @@
           "id": "bpohwda",
           "name": "第 15 頁",
           "slots": [
-            null,
+            "sv08-10116",
             "m7-f-082",
-            null,
+            "sv7a-f-10072",
             null
           ]
         },
@@ -1995,18 +2310,19 @@
             null
           ]
         }
-      ]
+      ],
+      "zoom": 1.13
     },
     {
       "id": "nyyxlli",
-      "name": "3x3 卡冊",
+      "name": "佈置用卡冊",
       "pages": [
         {
           "id": "wbl1adl",
           "name": "水系",
           "slots": [
-            "m2a-ar-psyduck",
             null,
+            "m2a-ar-psyduck",
             null,
             null,
             null,
@@ -2020,44 +2336,6 @@
           "id": "wcv0etm",
           "name": "球閃",
           "slots": [
-            "sv11w-f-014",
-            "sv11w-f-015",
-            null,
-            "sv4k-001",
-            "sv11b-f-005",
-            null,
-            "sv11w-f-060",
-            "sv11w-f-061",
-            null
-          ]
-        }
-      ],
-      "cursor": 0,
-      "layout": "3x3"
-    },
-    {
-      "id": "54hi740",
-      "name": "2x2 卡冊",
-      "pages": [
-        {
-          "id": "pro3bqd",
-          "name": "第 1 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "8nfmdoq",
-          "name": "第 2 頁",
-          "slots": [
             null,
             null,
             null,
@@ -2071,7 +2349,8 @@
         }
       ],
       "cursor": 0,
-      "layout": "3x3"
+      "layout": "3x3",
+      "zoom": 1.01
     },
     {
       "id": "n9lagoa",
@@ -2136,250 +2415,11 @@
             null,
             null
           ]
-        },
-        {
-          "id": "c2lcuvw",
-          "name": "第 5 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "hq2ff07",
-          "name": "第 6 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "5rnn80t",
-          "name": "第 7 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "a1q3og9",
-          "name": "第 8 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "8w5ysui",
-          "name": "第 9 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "ah8ffv9",
-          "name": "第 10 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "0id34fg",
-          "name": "第 11 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "uvsx05a",
-          "name": "第 12 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "6mqxidh",
-          "name": "第 13 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "ku4zq56",
-          "name": "第 14 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "rm1r1s3",
-          "name": "第 15 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "2zq6jpj",
-          "name": "第 16 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "hujzghw",
-          "name": "第 17 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "t9fm6bg",
-          "name": "第 18 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "han9l3e",
-          "name": "第 19 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "zz97elp",
-          "name": "第 20 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
         }
       ],
-      "cursor": 2,
-      "layout": "3x3"
+      "cursor": 0,
+      "layout": "3x3",
+      "zoom": 1.1
     },
     {
       "id": "cavqtpx",
@@ -2391,11 +2431,11 @@
           "id": "mrwvzbf",
           "name": "第 1 頁",
           "slots": [
-            "sm9a-021",
+            null,
+            null,
+            null,
+            null,
             "m2f-015",
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -2406,7 +2446,7 @@
           "id": "j3sa3mh",
           "name": "第 2 頁",
           "slots": [
-            null,
+            "sm9a-021",
             null,
             null,
             null,
@@ -2687,7 +2727,8 @@
             null
           ]
         }
-      ]
+      ],
+      "zoom": 1
     },
     {
       "id": "1bmu1bu",
@@ -2696,18 +2737,18 @@
       "cursor": 0,
       "pages": [
         {
-          "id": "ag8ut2f",
-          "name": "Teeziro",
+          "id": "hwj4b3t",
+          "name": "Ayako Ozaki",
           "slots": [
-            "sv7a-026",
-            "sv8-046",
-            "sv6-043",
-            "sv5a-014",
-            "sv7a-031",
-            "sv8-027",
-            "sv6a-028",
-            "sv5k-057",
-            "sv7-038"
+            "sv10-084",
+            "sv9a-030",
+            null,
+            "sv10-045",
+            "sv9-021",
+            null,
+            "sv9-004",
+            "sv9a-013",
+            null
           ]
         },
         {
@@ -2726,21 +2767,6 @@
           ]
         },
         {
-          "id": "hwj4b3t",
-          "name": "Secret Stairway",
-          "slots": [
-            "sv10-084",
-            "sv9a-030",
-            null,
-            "sv10-045",
-            "sv9-021",
-            null,
-            "sv9-004",
-            "sv9a-013",
-            null
-          ]
-        },
-        {
           "id": "0yr1umh",
           "name": "皮卡丘 V-UNION",
           "slots": [
@@ -2756,8 +2782,38 @@
           ]
         },
         {
+          "id": "ag8ut2f",
+          "name": "Teeziro",
+          "slots": [
+            "sv7a-026",
+            "sv8-046",
+            "sv6-043",
+            "sv5a-014",
+            "sv7a-031",
+            "sv8-027",
+            "sv6a-028",
+            "sv5k-057",
+            "sv7-038"
+          ]
+        },
+        {
           "id": "k2zperj",
-          "name": "第 5 頁",
+          "name": "s12a AR",
+          "slots": [
+            "s12a-209",
+            "s12a-208",
+            "s12a-207",
+            "s12a-206",
+            "s12a-205",
+            "s12a-204",
+            "s12a-203",
+            "s12a-202",
+            "s12a-201"
+          ]
+        },
+        {
+          "id": "lem0xrh",
+          "name": "第 7 頁",
           "slots": [
             null,
             null,
@@ -2773,21 +2829,6 @@
         {
           "id": "3zy2ijr",
           "name": "第 6 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "lem0xrh",
-          "name": "第 7 頁",
           "slots": [
             null,
             null,
@@ -2995,12 +3036,322 @@
             null
           ]
         }
-      ]
+      ],
+      "zoom": 1.01
+    },
+    {
+      "id": "yt8lue4",
+      "name": "球閃卡冊",
+      "layout": "3x3",
+      "cursor": 0,
+      "pages": [
+        {
+          "id": "77wqazr",
+          "name": "第 2 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            "sv8a-f-030",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "wwzbons",
+          "name": "第 1 頁",
+          "slots": [
+            "sv11w-f-014",
+            "sv11w-f-015",
+            null,
+            "sv4k-001-wanted-2",
+            "sv11b-f-005",
+            null,
+            "sv11w-f-060",
+            "sv11w-f-061",
+            null
+          ]
+        },
+        {
+          "id": "xow90no",
+          "name": "第 3 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "o12ju0r",
+          "name": "第 4 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "4x9n1vp",
+          "name": "第 5 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "5r9blid",
+          "name": "第 6 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "ntgc3bi",
+          "name": "第 7 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "oa4n706",
+          "name": "第 8 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "wb03j10",
+          "name": "第 9 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "dsxlzhf",
+          "name": "第 10 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "14jlgk5",
+          "name": "第 11 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "owty9xc",
+          "name": "第 12 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "obo8zh8",
+          "name": "第 13 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "mkyztmp",
+          "name": "第 14 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "04vcbp4",
+          "name": "第 15 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "zo28ndq",
+          "name": "第 16 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "07hji63",
+          "name": "第 17 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "j7z57cb",
+          "name": "第 18 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "cwvq71n",
+          "name": "第 19 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "xhsxlva",
+          "name": "第 20 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "zoom": 1
     }
   ],
   "active": "xf9nkrz",
   "lang": "zh-TW",
-  "zoom": 1,
+  "zoom": 1.13,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -3009,8 +3360,31 @@
   "seededArtists2": true,
   "deleted": [
     "sv7-f-072",
-    "as5a-141"
+    "as5a-141",
+    "sv1-044",
+    "svp-173"
   ],
   "groupLabelsGone": true,
-  "liftedCurrent": true
+  "liftedCurrent": true,
+  "removedLabels": [
+    "g2hyogonosuke",
+    "g3teeziro",
+    "secretStairway"
+  ],
+  "groupLabelsGone2": true,
+  "pools": [
+    {
+      "id": "main",
+      "name": "主卡池"
+    },
+    {
+      "id": "group",
+      "name": "組圖"
+    },
+    {
+      "id": "p30",
+      "name": "30th皮卡丘"
+    }
+  ],
+  "seededPools": true
 }
