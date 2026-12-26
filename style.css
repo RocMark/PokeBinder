@@ -431,6 +431,8 @@ body.resizing{cursor:col-resize;user-select:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- 卡池分頁 ---------- */
+.pool-pick{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.pool-pick select{flex:1;min-width:0;font-size:12px;padding:5px 6px}
 .tabs{display:flex;gap:4px;margin-bottom:8px}
 .tab{
   flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);

@@ -48,6 +48,12 @@
 <main>
   <aside class="pool-panel">
     <div class="pool-head">
+      <div class="pool-pick">
+        <select id="poolSelect" title="切換卡池"></select>
+        <button id="btnNewPool" class="btn ghost tiny" title="新增卡池">＋</button>
+        <button id="btnRenamePool" class="btn ghost tiny" title="重新命名這個卡池">✎</button>
+        <button id="btnDeletePool" class="btn ghost tiny danger" title="刪除這個卡池（卡片回主卡池）">🗑</button>
+      </div>
       <div class="tabs" id="poolTabs">
         <button class="tab on" data-tab="all">全部 <span class="count" data-c="all">0</span></button>
         <button class="tab" data-tab="owned">已有 <span class="count" data-c="owned">0</span></button>

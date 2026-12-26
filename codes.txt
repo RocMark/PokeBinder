@@ -134,3 +134,13 @@ s8a-vu-028,s8a,028,RRR,ja,vunion,wanted,皮卡丘V-UNION 右下
 sm10a-10040,sm10a,cid:10040,,ja,,owned,
 sv08-10116,sv08,cid:10116,,ja,collector,owned,
 sv7a-f-10072,sv7a,cid:10072,,zh-TW,,owned,
+# --- S12a AR 9 連組圖 201-209（組圖卡池）---
+s12a-201,s12a,201,AR,ja,,owned,利歐路,group
+s12a-202,s12a,202,AR,ja,,owned,青綿鳥,group
+s12a-203,s12a,203,AR,ja,,owned,夜巡靈,group
+s12a-204,s12a,204,AR,ja,,owned,大牙狸,group
+s12a-205,s12a,205,AR,ja,,owned,皮卡丘,group
+s12a-206,s12a,206,AR,ja,,owned,草苗龜,group
+s12a-207,s12a,207,AR,ja,,owned,派拉斯,group
+s12a-208,s12a,208,AR,ja,,owned,土狼犬,group
+s12a-209,s12a,209,AR,ja,,owned,咩利羊,group

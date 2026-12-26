@@ -1,4 +1,4 @@
-// 由 fetch-cards.mjs 產生
+// 由 fetch-cards.mjs / enrich-names.mjs 產生
 window.CARD_DB = {
   "m2a-ar-psyduck": {
     "name": "コダック",
@@ -18,7 +18,8 @@ window.CARD_DB = {
     "nameEn": "Psyduck",
     "nameJa": "コダック",
     "nameZhAuto": "可達鴨",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "m5-ar-slowbro": {
     "name": "ヤドラン",
@@ -38,7 +39,8 @@ window.CARD_DB = {
     "nameEn": "Slowbro",
     "nameJa": "ヤドラン",
     "nameZhAuto": "呆殼獸",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "m4-089": {
     "name": "ゼルネアス",
@@ -58,7 +60,8 @@ window.CARD_DB = {
     "nameEn": "Xerneas",
     "nameJa": "ゼルネアス",
     "nameZhAuto": "哲爾尼亞斯",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sm9a-021": {
     "name": "ウパー",
@@ -76,7 +79,8 @@ window.CARD_DB = {
     "nameEn": "Wooper",
     "nameJa": "ウパー",
     "nameZhAuto": "烏波",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "m2f-015": {
     "name": "ダルマッカ",
@@ -94,7 +98,8 @@ window.CARD_DB = {
     "nameEn": "Darumaka",
     "nameJa": "ダルマッカ",
     "nameZhAuto": "火紅不倒翁",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv4k-001": {
     "name": "ヤナップ",
@@ -112,7 +117,8 @@ window.CARD_DB = {
     "nameEn": "Pansage",
     "nameJa": "ヤナップ",
     "nameZhAuto": "花椰猴",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "sv11w-f-014": {
     "name": "バオップ",
@@ -132,7 +138,8 @@ window.CARD_DB = {
     "nameEn": "Pansear",
     "nameJa": "バオップ",
     "nameZhAuto": "爆香猴",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv11b-f-005": {
     "name": "ヤナッキー",
@@ -150,7 +157,8 @@ window.CARD_DB = {
     "nameEn": "Simisage",
     "nameJa": "ヤナッキー",
     "nameZhAuto": "花椰猿",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "sv11w-f-015": {
     "name": "バオッキー",
@@ -170,7 +178,8 @@ window.CARD_DB = {
     "nameEn": "Simisear",
     "nameJa": "バオッキー",
     "nameZhAuto": "爆香猿",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv11w-f-060": {
     "name": "モノズ",
@@ -190,7 +199,8 @@ window.CARD_DB = {
     "nameEn": "Deino",
     "nameJa": "モノズ",
     "nameZhAuto": "單首龍",
-    "typeAuto": "darkness"
+    "typeAuto": "darkness",
+    "pool": "main"
   },
   "sv11w-f-061": {
     "name": "ジヘッド",
@@ -210,7 +220,8 @@ window.CARD_DB = {
     "nameEn": "Zweilous",
     "nameJa": "ジヘッド",
     "nameZhAuto": "雙首暴龍",
-    "typeAuto": "darkness"
+    "typeAuto": "darkness",
+    "pool": "main"
   },
   "s10b-f-020": {
     "name": "ヤドラン",
@@ -230,7 +241,8 @@ window.CARD_DB = {
     "nameEn": "Slowbro",
     "nameJa": "ヤドラン",
     "nameZhAuto": "呆殼獸",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "s8-f-014": {
     "setDisp": "S8 F",
@@ -248,7 +260,8 @@ window.CARD_DB = {
     "nameEn": "Chandelure",
     "nameJa": "シャンデラ",
     "nameZhAuto": "水晶燈火靈",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "s9a-f-069": {
     "setDisp": "S9A F",
@@ -266,7 +279,8 @@ window.CARD_DB = {
     "nameEn": "Chandelure",
     "nameJa": "シャンデラ",
     "nameZhAuto": "水晶燈火靈",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "m6a-061": {
     "setDisp": "M6A",
@@ -284,7 +298,8 @@ window.CARD_DB = {
     "nameEn": "Drifloon",
     "nameJa": "フワンテ",
     "nameZhAuto": "飄飄球",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "m2a-f-020": {
     "setDisp": "M2A F",
@@ -302,7 +317,8 @@ window.CARD_DB = {
     "nameEn": "Entei",
     "nameJa": "エンテイ",
     "nameZhAuto": "炎帝",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv10-078": {
     "setDisp": "SV10",
@@ -320,7 +336,8 @@ window.CARD_DB = {
     "nameEn": "Meowth",
     "nameJa": "ニャース",
     "nameZhAuto": "喵喵",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "m6a-120": {
     "setDisp": "M6A",
@@ -338,7 +355,8 @@ window.CARD_DB = {
     "nameEn": "Meowth",
     "nameJa": "ニャース",
     "nameZhAuto": "喵喵",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "m6a-117": {
     "setDisp": "M6A",
@@ -356,7 +374,8 @@ window.CARD_DB = {
     "nameEn": "Meowth",
     "nameJa": "ニャース",
     "nameZhAuto": "喵喵",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "m6a-080": {
     "setDisp": "M6A",
@@ -374,7 +393,8 @@ window.CARD_DB = {
     "nameEn": "Meowth",
     "nameJa": "ニャース",
     "nameZhAuto": "喵喵",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "s4a-f-109": {
     "setDisp": "S4A F",
@@ -392,7 +412,8 @@ window.CARD_DB = {
     "nameEn": "Crobat",
     "nameJa": "クロバット",
     "nameZhAuto": "叉字蝠",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "m7-f-089": {
     "setDisp": "M7 F",
@@ -410,7 +431,8 @@ window.CARD_DB = {
     "nameEn": "Persian",
     "nameJa": "ペルシアン",
     "nameZhAuto": "貓老大",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv10-f-109": {
     "setDisp": "SV10 F",
@@ -428,7 +450,8 @@ window.CARD_DB = {
     "nameEn": "Meowth",
     "nameJa": "ニャース",
     "nameZhAuto": "喵喵",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "s11a-f-073": {
     "setDisp": "S11A F",
@@ -446,7 +469,8 @@ window.CARD_DB = {
     "nameEn": "Smeargle",
     "nameJa": "ドーブル",
     "nameZhAuto": "圖圖犬",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv8a-f-030": {
     "setDisp": "SV8A F",
@@ -464,7 +488,8 @@ window.CARD_DB = {
     "nameEn": "Vaporeon",
     "nameJa": "シャワーズ",
     "nameZhAuto": "水伊布",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv2d-f-075": {
     "setDisp": "SV2D F",
@@ -482,7 +507,8 @@ window.CARD_DB = {
     "nameEn": "Sandygast",
     "nameJa": "スナバァ",
     "nameZhAuto": "沙丘娃",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv8a-087": {
     "setDisp": "SV8A",
@@ -500,7 +526,8 @@ window.CARD_DB = {
     "nameEn": "Slither Wing",
     "nameJa": "チヲハウハネ",
     "nameZhAuto": "爬地翅",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "m4-092": {
     "setDisp": "M4",
@@ -518,7 +545,8 @@ window.CARD_DB = {
     "nameEn": "Metang",
     "nameJa": "メタング",
     "nameZhAuto": "金屬怪",
-    "typeAuto": "metal"
+    "typeAuto": "metal",
+    "pool": "main"
   },
   "m4-059": {
     "setDisp": "M4",
@@ -536,7 +564,8 @@ window.CARD_DB = {
     "nameEn": "Metagross",
     "nameJa": "メタグロス",
     "nameZhAuto": "巨金怪",
-    "typeAuto": "metal"
+    "typeAuto": "metal",
+    "pool": "main"
   },
   "sv2d-052": {
     "setDisp": "SV2D",
@@ -554,7 +583,8 @@ window.CARD_DB = {
     "nameEn": "Tyranitar",
     "nameJa": "バンギラス",
     "nameZhAuto": "班基拉斯",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "s12a-f-189": {
     "setDisp": "S12A F",
@@ -572,7 +602,8 @@ window.CARD_DB = {
     "nameEn": "Solrock",
     "nameJa": "ソルロック",
     "nameZhAuto": "太陽岩",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "m6-f-088": {
     "setDisp": "M6 F",
@@ -590,7 +621,8 @@ window.CARD_DB = {
     "nameEn": "Kecleon",
     "nameJa": "カクレオン",
     "nameZhAuto": "變隱龍",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "s12a-f-199": {
     "setDisp": "S12A F",
@@ -608,7 +640,8 @@ window.CARD_DB = {
     "nameEn": "Miltank",
     "nameJa": "ミルタンク",
     "nameZhAuto": "大奶罐",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "m4-088": {
     "setDisp": "M4",
@@ -626,7 +659,8 @@ window.CARD_DB = {
     "nameEn": "Ampharos",
     "nameJa": "デンリュウ",
     "nameZhAuto": "電龍",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m4-029": {
     "setDisp": "M4",
@@ -644,7 +678,8 @@ window.CARD_DB = {
     "nameEn": "Ampharos",
     "nameJa": "デンリュウ",
     "nameZhAuto": "電龍",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m4-111": {
     "setDisp": "M4",
@@ -658,7 +693,8 @@ window.CARD_DB = {
     "img": "images/m4-111.jpg",
     "source": "https://card.yuyu-tei.jp/poc/front/m04/10111.jpg",
     "page": "https://yuyu-tei.jp/sell/poc/card/m04/10111",
-    "zh": ""
+    "zh": "",
+    "pool": "main"
   },
   "m6a-044": {
     "setDisp": "M6A",
@@ -678,7 +714,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-030": {
     "setDisp": "M6A",
@@ -698,7 +735,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m7-f-082": {
     "setDisp": "M7 F",
@@ -716,7 +754,8 @@ window.CARD_DB = {
     "nameEn": "Buizel",
     "nameJa": "ブイゼル",
     "nameZhAuto": "泳圈鼬",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv7-f-072": {
     "setDisp": "SV7 F",
@@ -734,7 +773,8 @@ window.CARD_DB = {
     "nameEn": "Duraludon",
     "nameJa": "ジュラルドン",
     "nameZhAuto": "鋁鋼龍",
-    "typeAuto": "metal"
+    "typeAuto": "metal",
+    "pool": "main"
   },
   "m6-f-087": {
     "setDisp": "M6 F",
@@ -752,7 +792,8 @@ window.CARD_DB = {
     "nameEn": "Altaria",
     "nameJa": "チルタリス",
     "nameZhAuto": "七夕青鳥",
-    "typeAuto": "dragon"
+    "typeAuto": "dragon",
+    "pool": "main"
   },
   "s11a-f-070": {
     "setDisp": "S11A F",
@@ -770,7 +811,8 @@ window.CARD_DB = {
     "nameEn": "Milotic",
     "nameJa": "ミロカロス",
     "nameZhAuto": "美納斯",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv1s-f-081": {
     "setDisp": "SV1S F",
@@ -788,7 +830,8 @@ window.CARD_DB = {
     "nameEn": "Wiglett",
     "nameJa": "ウミディグダ",
     "nameZhAuto": "海地鼠",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "m5-f-084": {
     "setDisp": "M5 F",
@@ -806,7 +849,8 @@ window.CARD_DB = {
     "nameEn": "Goldeen",
     "nameJa": "トサキント",
     "nameZhAuto": "角金魚",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv5m-f-072": {
     "setDisp": "SV5M F",
@@ -824,7 +868,8 @@ window.CARD_DB = {
     "nameEn": "Shiftry",
     "nameJa": "ダーテング",
     "nameZhAuto": "狡猾天狗",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "sv10-f-100": {
     "setDisp": "SV10 F",
@@ -842,7 +887,8 @@ window.CARD_DB = {
     "nameEn": "Houndoom",
     "nameJa": "ヘルガー",
     "nameZhAuto": "黑魯加",
-    "typeAuto": "darkness"
+    "typeAuto": "darkness",
+    "pool": "main"
   },
   "m4-085": {
     "setDisp": "M4",
@@ -860,7 +906,8 @@ window.CARD_DB = {
     "nameEn": "Fennekin",
     "nameJa": "フォッコ",
     "nameZhAuto": "火狐狸",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv10-101": {
     "setDisp": "SV10",
@@ -878,7 +925,8 @@ window.CARD_DB = {
     "nameEn": "Blaziken",
     "nameJa": "バシャーモ",
     "nameZhAuto": "火焰雞",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "m6a-110": {
     "setDisp": "M6A",
@@ -896,7 +944,8 @@ window.CARD_DB = {
     "nameEn": "Morpeko",
     "nameJa": "モルペコ",
     "nameZhAuto": "莫魯貝可",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m2a-f-198": {
     "setDisp": "M2A F",
@@ -914,7 +963,8 @@ window.CARD_DB = {
     "nameEn": "Numel",
     "nameJa": "ドンメル",
     "nameZhAuto": "呆火駝",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "m6a-017": {
     "setDisp": "M6A",
@@ -934,7 +984,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-018": {
     "setDisp": "M6A",
@@ -954,7 +1005,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-019": {
     "setDisp": "M6A",
@@ -974,7 +1026,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-020": {
     "setDisp": "M6A",
@@ -994,7 +1047,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-021": {
     "setDisp": "M6A",
@@ -1014,7 +1068,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-022": {
     "setDisp": "M6A",
@@ -1034,7 +1089,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-023": {
     "setDisp": "M6A",
@@ -1054,7 +1110,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-024": {
     "setDisp": "M6A",
@@ -1074,7 +1131,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-025": {
     "setDisp": "M6A",
@@ -1094,7 +1152,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-026": {
     "setDisp": "M6A",
@@ -1114,7 +1173,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-027": {
     "setDisp": "M6A",
@@ -1134,7 +1194,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-028": {
     "setDisp": "M6A",
@@ -1154,7 +1215,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-029": {
     "setDisp": "M6A",
@@ -1174,7 +1236,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-031": {
     "setDisp": "M6A",
@@ -1194,7 +1257,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-032": {
     "setDisp": "M6A",
@@ -1214,7 +1278,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-033": {
     "setDisp": "M6A",
@@ -1234,7 +1299,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-034": {
     "setDisp": "M6A",
@@ -1254,7 +1320,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-035": {
     "setDisp": "M6A",
@@ -1274,7 +1341,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-036": {
     "setDisp": "M6A",
@@ -1294,7 +1362,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-037": {
     "setDisp": "M6A",
@@ -1314,7 +1383,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-038": {
     "setDisp": "M6A",
@@ -1334,7 +1404,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-039": {
     "setDisp": "M6A",
@@ -1354,7 +1425,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-040": {
     "setDisp": "M6A",
@@ -1374,7 +1446,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-041": {
     "setDisp": "M6A",
@@ -1394,7 +1467,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-042": {
     "setDisp": "M6A",
@@ -1414,7 +1488,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-043": {
     "setDisp": "M6A",
@@ -1434,7 +1509,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-045": {
     "setDisp": "M6A",
@@ -1454,7 +1530,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "m6a-046": {
     "setDisp": "M6A",
@@ -1474,7 +1551,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "svp-173": {
     "setDisp": "SVPROMO-200",
@@ -1492,7 +1570,8 @@ window.CARD_DB = {
     "nameEn": "Noctowl",
     "nameJa": "ヨルノズク",
     "nameZhAuto": "貓頭夜鷹",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "m6a-097": {
     "setDisp": "M6A",
@@ -1510,7 +1589,8 @@ window.CARD_DB = {
     "nameEn": "Lugia",
     "nameJa": "ルギア",
     "nameZhAuto": "洛奇亞",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv1v-061": {
     "setDisp": "SV1V",
@@ -1528,7 +1608,8 @@ window.CARD_DB = {
     "nameEn": "Skwovet",
     "nameJa": "ホシガリス",
     "nameZhAuto": "貪心栗鼠",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv1a-022": {
     "setDisp": "SV1A",
@@ -1546,7 +1627,8 @@ window.CARD_DB = {
     "nameEn": "Magikarp",
     "nameJa": "コイキング",
     "nameZhAuto": "鯉魚王",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv2d-030": {
     "setDisp": "SV2D",
@@ -1564,7 +1646,8 @@ window.CARD_DB = {
     "nameEn": "Palossand",
     "nameJa": "シロデスナ",
     "nameZhAuto": "噬沙堡爺",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv3-006": {
     "setDisp": "SV3",
@@ -1582,7 +1665,8 @@ window.CARD_DB = {
     "nameEn": "Combee",
     "nameJa": "ミツハニー",
     "nameZhAuto": "三蜜蜂",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "sv3-096": {
     "setDisp": "SV3",
@@ -1600,7 +1684,8 @@ window.CARD_DB = {
     "nameEn": "Lechonk",
     "nameJa": "グルトン",
     "nameZhAuto": "愛吃豚",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv3a-022": {
     "setDisp": "SV3A",
@@ -1618,7 +1703,8 @@ window.CARD_DB = {
     "nameEn": "Gligar",
     "nameJa": "グライガー",
     "nameZhAuto": "天蠍",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "sv4k-017": {
     "setDisp": "SV4K",
@@ -1636,7 +1722,8 @@ window.CARD_DB = {
     "nameEn": "Horsea",
     "nameJa": "タッツー",
     "nameZhAuto": "墨海馬",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv4m-054": {
     "setDisp": "SV4M",
@@ -1654,7 +1741,8 @@ window.CARD_DB = {
     "nameEn": "Swablu",
     "nameJa": "チルット",
     "nameZhAuto": "青綿鳥",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv4a-085": {
     "setDisp": "SV4A",
@@ -1672,7 +1760,8 @@ window.CARD_DB = {
     "nameEn": "Mime Jr.",
     "nameJa": "マネネ",
     "nameZhAuto": "魔尼尼",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv5k-057": {
     "setDisp": "SV5K",
@@ -1690,7 +1779,8 @@ window.CARD_DB = {
     "nameEn": "Dudunsparce",
     "nameJa": "ノココッチ",
     "nameZhAuto": "土龍節節",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv5a-014": {
     "setDisp": "SV5A",
@@ -1708,7 +1798,8 @@ window.CARD_DB = {
     "nameEn": "Torkoal",
     "nameJa": "コータス",
     "nameZhAuto": "煤炭龜",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "sv6-043": {
     "setDisp": "SV6",
@@ -1726,7 +1817,8 @@ window.CARD_DB = {
     "nameEn": "Wattrel",
     "nameJa": "カイデン",
     "nameZhAuto": "電海燕",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "sv6a-028": {
     "setDisp": "SV6A",
@@ -1744,7 +1836,8 @@ window.CARD_DB = {
     "nameEn": "Golbat",
     "nameJa": "ゴルバット",
     "nameZhAuto": "大嘴蝠",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv7-038": {
     "setDisp": "SV7",
@@ -1762,7 +1855,8 @@ window.CARD_DB = {
     "nameEn": "Slowpoke",
     "nameJa": "ヤドン",
     "nameZhAuto": "呆呆獸",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv7a-026": {
     "setDisp": "SV7A",
@@ -1780,7 +1874,8 @@ window.CARD_DB = {
     "nameEn": "Vibrava",
     "nameJa": "ビブラーバ",
     "nameZhAuto": "超音波幼蟲",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "sv7a-031": {
     "setDisp": "SV7A",
@@ -1798,7 +1893,8 @@ window.CARD_DB = {
     "nameEn": "Passimian",
     "nameJa": "ナゲツケサル",
     "nameZhAuto": "投擲猴",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "sv8-027": {
     "setDisp": "SV8",
@@ -1816,7 +1912,8 @@ window.CARD_DB = {
     "nameEn": "Spheal",
     "nameJa": "タマザラシ",
     "nameZhAuto": "海豹球",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv8-046": {
     "setDisp": "SV8",
@@ -1834,7 +1931,8 @@ window.CARD_DB = {
     "nameEn": "Togetic",
     "nameJa": "トゲチック",
     "nameZhAuto": "波克基古",
-    "typeAuto": "psychic"
+    "typeAuto": "psychic",
+    "pool": "main"
   },
   "sv10-084": {
     "setDisp": "SV10",
@@ -1852,7 +1950,8 @@ window.CARD_DB = {
     "nameEn": "Taillow",
     "nameJa": "スバメ",
     "nameZhAuto": "傲骨燕",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv9a-030": {
     "setDisp": "SV9A",
@@ -1870,7 +1969,8 @@ window.CARD_DB = {
     "nameEn": "Buizel",
     "nameJa": "ブイゼル",
     "nameZhAuto": "泳圈鼬",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv10-045": {
     "setDisp": "SV10",
@@ -1888,7 +1988,8 @@ window.CARD_DB = {
     "nameEn": "Mankey",
     "nameJa": "マンキー",
     "nameZhAuto": "猴怪",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "sv9-021": {
     "setDisp": "SV9",
@@ -1906,7 +2007,8 @@ window.CARD_DB = {
     "nameEn": "Lotad",
     "nameJa": "ハスボー",
     "nameZhAuto": "蓮葉童子",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "sv9-004": {
     "setDisp": "SV9",
@@ -1924,7 +2026,8 @@ window.CARD_DB = {
     "nameEn": "Paras",
     "nameJa": "パラス",
     "nameZhAuto": "派拉斯",
-    "typeAuto": "grass"
+    "typeAuto": "grass",
+    "pool": "main"
   },
   "sv9a-013": {
     "setDisp": "SV9A",
@@ -1942,7 +2045,8 @@ window.CARD_DB = {
     "nameEn": "Ponyta",
     "nameJa": "ポニータ",
     "nameZhAuto": "小火馬",
-    "typeAuto": "fire"
+    "typeAuto": "fire",
+    "pool": "main"
   },
   "as5a-141": {
     "setDisp": "AS5A F",
@@ -1952,6 +2056,7 @@ window.CARD_DB = {
     ],
     "status": "owned",
     "zh": "",
+    "pool": "main",
     "name": "",
     "set": "as05a",
     "number": "141",
@@ -1968,6 +2073,7 @@ window.CARD_DB = {
     ],
     "status": "owned",
     "zh": "",
+    "pool": "main",
     "name": "",
     "set": "sv01",
     "number": "044",
@@ -1994,7 +2100,8 @@ window.CARD_DB = {
     "nameEn": "Ludicolo",
     "nameJa": "ルンパッパ",
     "nameZhAuto": "樂天河童",
-    "typeAuto": "water"
+    "typeAuto": "water",
+    "pool": "main"
   },
   "s8a-vu-025": {
     "setDisp": "S8A",
@@ -2014,7 +2121,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "s8a-vu-026": {
     "setDisp": "S8A",
@@ -2034,7 +2142,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "s8a-vu-027": {
     "setDisp": "S8A",
@@ -2054,7 +2163,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "s8a-vu-028": {
     "setDisp": "S8A",
@@ -2074,7 +2184,8 @@ window.CARD_DB = {
     "nameEn": "Pikachu",
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
-    "typeAuto": "lightning"
+    "typeAuto": "lightning",
+    "pool": "main"
   },
   "sm10a-10040": {
     "setDisp": "SM10A",
@@ -2092,7 +2203,8 @@ window.CARD_DB = {
     "nameEn": "Munchlax",
     "nameJa": "ゴンベ",
     "nameZhAuto": "小卡比獸",
-    "typeAuto": "colorless"
+    "typeAuto": "colorless",
+    "pool": "main"
   },
   "sv08-10116": {
     "setDisp": "SV08",
@@ -2112,7 +2224,8 @@ window.CARD_DB = {
     "nameEn": "Dugtrio",
     "nameJa": "ダグトリオ",
     "nameZhAuto": "三地鼠",
-    "typeAuto": "fighting"
+    "typeAuto": "fighting",
+    "pool": "main"
   },
   "sv7a-f-10072": {
     "setDisp": "SV7A F",
@@ -2130,6 +2243,178 @@ window.CARD_DB = {
     "nameEn": "Clobbopus",
     "nameJa": "タタッコ",
     "nameZhAuto": "拳拳蛸",
+    "typeAuto": "fighting",
+    "pool": "main"
+  },
+  "s12a-201": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "利歐路",
+    "pool": "group",
+    "name": "リオル",
+    "set": "s12a",
+    "number": "201/172",
+    "rarity": "AR",
+    "img": "images/s12a-201.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10290.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10290",
+    "nameEn": "Riolu",
+    "nameJa": "リオル",
+    "nameZhAuto": "利歐路",
     "typeAuto": "fighting"
+  },
+  "s12a-202": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "青綿鳥",
+    "pool": "group",
+    "name": "チルット",
+    "set": "s12a",
+    "number": "202/172",
+    "rarity": "AR",
+    "img": "images/s12a-202.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10291.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10291",
+    "nameEn": "Swablu",
+    "nameJa": "チルット",
+    "nameZhAuto": "青綿鳥",
+    "typeAuto": "colorless"
+  },
+  "s12a-203": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "夜巡靈",
+    "pool": "group",
+    "name": "ヨマワル",
+    "set": "s12a",
+    "number": "203/172",
+    "rarity": "AR",
+    "img": "images/s12a-203.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10292.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10292",
+    "nameEn": "Duskull",
+    "nameJa": "ヨマワル",
+    "nameZhAuto": "夜巡靈",
+    "typeAuto": "psychic"
+  },
+  "s12a-204": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "大牙狸",
+    "pool": "group",
+    "name": "ビッパ",
+    "set": "s12a",
+    "number": "204/172",
+    "rarity": "AR",
+    "img": "images/s12a-204.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10293.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10293",
+    "nameEn": "Bidoof",
+    "nameJa": "ビッパ",
+    "nameZhAuto": "大牙狸",
+    "typeAuto": "colorless"
+  },
+  "s12a-205": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "皮卡丘",
+    "pool": "group",
+    "name": "ピカチュウ",
+    "set": "s12a",
+    "number": "205/172",
+    "rarity": "AR",
+    "img": "images/s12a-205.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10294.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10294",
+    "nameEn": "Pikachu",
+    "nameJa": "ピカチュウ",
+    "nameZhAuto": "皮卡丘",
+    "typeAuto": "lightning"
+  },
+  "s12a-206": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "草苗龜",
+    "pool": "group",
+    "name": "ナエトル",
+    "set": "s12a",
+    "number": "206/172",
+    "rarity": "AR",
+    "img": "images/s12a-206.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10295.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10295",
+    "nameEn": "Turtwig",
+    "nameJa": "ナエトル",
+    "nameZhAuto": "草苗龜",
+    "typeAuto": "grass"
+  },
+  "s12a-207": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "派拉斯",
+    "pool": "group",
+    "name": "パラス",
+    "set": "s12a",
+    "number": "207/172",
+    "rarity": "AR",
+    "img": "images/s12a-207.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10296.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10296",
+    "nameEn": "Paras",
+    "nameJa": "パラス",
+    "nameZhAuto": "派拉斯",
+    "typeAuto": "grass"
+  },
+  "s12a-208": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "土狼犬",
+    "pool": "group",
+    "name": "ポチエナ",
+    "set": "s12a",
+    "number": "208/172",
+    "rarity": "AR",
+    "img": "images/s12a-208.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10297.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10297",
+    "nameEn": "Poochyena",
+    "nameJa": "ポチエナ",
+    "nameZhAuto": "土狼犬",
+    "typeAuto": "darkness"
+  },
+  "s12a-209": {
+    "setDisp": "S12A",
+    "lang": "ja",
+    "labels": [],
+    "status": "owned",
+    "zh": "咩利羊",
+    "pool": "group",
+    "name": "メリープ",
+    "set": "s12a",
+    "number": "209/172",
+    "rarity": "AR",
+    "img": "images/s12a-209.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/s12a/10298.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/s12a/10298",
+    "nameEn": "Mareep",
+    "nameJa": "メリープ",
+    "nameZhAuto": "咩利羊",
+    "typeAuto": "lightning"
   }
 };

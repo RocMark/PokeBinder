@@ -121,6 +121,7 @@ function meta(c) {
     labels: c.labels,
     status: c.status,
     zh: c.zh || '',
+    pool: c.pool || 'main',
   };
 }
 
@@ -218,7 +219,7 @@ async function readCodes() {
     .map(l => l.trim())
     .filter(l => l && !l.startsWith('#'))
     .map(l => {
-      const [code, ver, query, rarity, lang, labels, status, zh] =
+      const [code, ver, query, rarity, lang, labels, status, zh, pool] =
         l.split(',').map(s => (s || '').trim());
       return {
         code: code.toLowerCase(), ver: normVer(ver), rawVer: ver, query, rarity,
@@ -226,6 +227,7 @@ async function readCodes() {
         labels: labels ? labels.split('+').filter(Boolean) : [],
         status: status === 'wanted' ? 'wanted' : 'owned',
         zh: zh || '',
+        pool: pool || 'main',
       };
     })
     .filter(c => c.code);

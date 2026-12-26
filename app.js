@@ -7,6 +7,13 @@
 
 const LS_KEY = 'pkmn-binder-v2';
 const DEFAULT_PAGES = 20;          // 新卡冊預設頁數（必須在 load() 之前宣告，否則 TDZ）
+/* 卡池分群：卡片用 card.pool 指定屬於哪個卡池，預設 main。
+ * 卡池只影響左側清單怎麼分，每本卡冊都能從任何卡池挑卡（切卡池就看得到）。*/
+const DEFAULT_POOLS = [
+  { id: 'main',  name: '主卡池' },
+  { id: 'group', name: '組圖' },
+  { id: 'p30',   name: '30th皮卡丘' },
+];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
 
@@ -109,6 +116,7 @@ function facetPass(facet, values) {
   return true;
 }
 let poolTab = 'all';          // all | owned | wanted | recent
+let curPool = localStorage.getItem('pkmn-cur-pool') || 'all';   // 'all' 或 pool id
 const RECENT_LIMIT = 40;      // 「最近」分頁最多列幾張
 /* 放進本冊的卡預設從卡池隱藏；按「已放入」可以把它們叫回來 */
 let showPlaced = localStorage.getItem('pkmn-show-placed') === '1';
@@ -145,6 +153,7 @@ function mergeDB(cards, deleted = [], removedLabels = []) {
         status: d.status === 'wanted' ? 'wanted' : 'owned',
         ja: d.name || '',
         zh: d.zh || '',
+        pool: d.pool || 'main',
         addedAt: Date.now(),
         notFound: !!d.notFound,
         reason: d.reason || '',
@@ -184,6 +193,30 @@ function seedP30Binder(s) {
   while (b.pages.length < DEFAULT_PAGES) b.pages.push(newPage('3x3', `第 ${b.pages.length + 1} 頁`));
   fillBinderWithLabel(b, 'p30', s.cards);
   s.active = b.id;
+  return s;
+}
+
+/* ---------- 卡池分群 ----------
+ * 卡片用 card.pool 指定屬於哪個卡池，預設 main（主卡池）。
+ * 卡池只影響左側清單怎麼分；每本卡冊還是能從任何卡池挑卡（切卡池就看得到）。*/
+/* 一次性：把組圖卡冊裡的卡與 30th 皮卡丘各自分到自己的卡池 */
+function seedPools(s) {
+  s.pools = s.pools && s.pools.length ? s.pools : DEFAULT_POOLS.map(p => ({ ...p }));
+  DEFAULT_POOLS.forEach(p => { if (!s.pools.some(x => x.id === p.id)) s.pools.push({ ...p }); });
+
+  if (!s.seededPools) {
+    s.seededPools = true;
+    const gb = s.binders.find(b => b.name === '組圖卡冊');
+    const inGroup = new Set();
+    if (gb) gb.pages.forEach(p => p.slots.forEach(c => c && inGroup.add(c)));
+
+    Object.entries(s.cards).forEach(([code, c]) => {
+      if ((c.labels || []).includes('p30')) c.pool = 'p30';
+      else if (inGroup.has(code)) c.pool = 'group';
+      else if (!c.pool) c.pool = 'main';
+    });
+  }
+  Object.values(s.cards).forEach(c => { if (!c.pool) c.pool = 'main'; });
   return s;
 }
 
@@ -277,14 +310,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  }))))));
+  })))))));
 }
 function load() {
   try {
@@ -322,7 +355,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))));
+    return seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();
@@ -540,23 +573,37 @@ function renderSpread() {
 }
 
 /* ---------- 縮放 ---------- */
+/* 縮放比例每本卡冊各自記住（沒設過的才套「符合視窗」） */
+function curZoom() {
+  const b = binder();
+  return (b && b.zoom) || state.zoom || 1;
+}
 function applyZoom() {
-  const z = state.zoom || 1;
+  const z = curZoom();
   spread.style.setProperty('--z', z);
   const r = $('#zoomRange'), l = $('#zoomLabel');
   if (r) r.value = Math.round(z * 100);
   if (l) l.textContent = Math.round(z * 100) + '%';
 }
 function setZoom(z) {
-  state.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
+  const v = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(z * 100) / 100));
+  state.zoom = v;
+  const b = binder();
+  if (b) b.zoom = v;
   applyZoom();
   save();
+}
+/* 這本沒記過縮放才自動套符合視窗 */
+function fitIfUnset() {
+  const b = binder();
+  if (b && b.zoom) { applyZoom(); return; }
+  zoomToFit();
 }
 /* 把跨頁縮到剛好塞進視窗 */
 function zoomToFit() {
   const body = spread.querySelector('.binder-body');
   if (!body) return;
-  const z = state.zoom || 1;
+  const z = curZoom();
   const r = body.getBoundingClientRect();        // 含 zoom，除回去才是 1x 尺寸
   const baseW = r.width / z, baseH = r.height / z;
   if (!baseW || !baseH) return;
@@ -745,7 +792,8 @@ function renderPool() {
   const all = poolCodes();
 
   // 分頁計數看的是「整個收藏」，不只卡池
-  const every = Object.keys(state.cards);
+  const every = Object.keys(state.cards)
+    .filter(c => curPool === 'all' || (state.cards[c].pool || 'main') === curPool);
   const cnt = {
     all: every.length,
     owned: every.filter(c => state.cards[c].status !== 'wanted').length,
@@ -756,11 +804,21 @@ function renderPool() {
   document.querySelectorAll('#poolTabs .tab').forEach(t =>
     t.classList.toggle('on', t.dataset.tab === poolTab));
 
+  // 卡池選單
+  const psel = $('#poolSelect');
+  if (!state.pools.some(p => p.id === curPool) && curPool !== 'all') curPool = 'all';
+  const counts = {};
+  Object.values(state.cards).forEach(c => counts[c.pool || 'main'] = (counts[c.pool || 'main'] || 0) + 1);
+  psel.innerHTML = `<option value="all">全部卡池 (${Object.keys(state.cards).length})</option>` +
+    state.pools.map(p => `<option value="${p.id}">${esc(p.name)} (${counts[p.id] || 0})</option>`).join('');
+  psel.value = curPool;
+
   const placedNow = placedIn(binder());
   $('#placedCount').textContent = placedNow.size;
   $('#btnShowPlaced').classList.toggle('on', showPlaced);
 
   let codes = all;
+  if (curPool !== 'all') codes = codes.filter(c => (state.cards[c].pool || 'main') === curPool);
   if (!showPlaced) codes = codes.filter(c => !placedNow.has(c));
 
   // 依所在卡冊篩選
@@ -1006,6 +1064,10 @@ function openPreview(code) {
     <h4>編輯</h4>
     <label class="hint">繪師</label>
     <input type="text" data-k="artist" value="${esc(c.artist || '')}" placeholder="可自行填寫">
+    <label class="hint">所屬卡池</label>
+    <select data-k="pool">
+      ${state.pools.map(p => `<option value="${p.id}" ${(c.pool || 'main') === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+    </select>
     <label class="hint">卡面語言</label>
     <select data-k="lang">
       <option value="ja" ${c.lang !== 'zh-TW' ? 'selected' : ''}>日版</option>
@@ -1366,7 +1428,7 @@ function animateFlip({ node, rect }, dir) {
   node.classList.add('flip-clone');
   node.style.left = rect.left + 'px';
   node.style.top = rect.top + 'px';
-  node.style.zoom = state.zoom || 1;                   // 和畫面同一個縮放
+  node.style.zoom = curZoom();                   // 和畫面同一個縮放
   node.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
   document.body.appendChild(node);
 
@@ -1474,7 +1536,7 @@ $('#btnFill').onclick = () => {
 $('#binderSelect').onchange = e => {
   state.active = e.target.value;
   render();
-  requestAnimationFrame(zoomToFit);     // 換本卡冊（尺寸可能不同）重新套符合視窗
+  requestAnimationFrame(fitIfUnset);    // 換本卡冊：有記過就套記住的，沒有才符合視窗
 };
 document.querySelectorAll('[data-newbinder]').forEach(btn => {
   btn.onclick = () => {
@@ -1636,7 +1698,7 @@ $('#btnAddCodes').onclick = () => {
     (parseCardLine(line) || []).forEach(c => {
       if (!c.code) return;
       if (state.cards[c.code]) { dup++; return; }
-      state.cards[c.code] = { ...c, addedAt: Date.now() };
+      state.cards[c.code] = { ...c, addedAt: Date.now(), pool: curPool === 'all' ? 'main' : curPool };
       pending.add(c.code);
       added++;
     });
@@ -1682,7 +1744,7 @@ function addFromQuery(q) {
   let added = 0;
   parsed.forEach(c => {
     if (state.cards[c.code]) return;
-    state.cards[c.code] = { ...c, addedAt: Date.now() };
+    state.cards[c.code] = { ...c, addedAt: Date.now(), pool: curPool === 'all' ? 'main' : curPool };
     pending.add(c.code);
     added++;
   });
@@ -1719,6 +1781,41 @@ function renderPending() {
 document.querySelectorAll('#poolTabs .tab[data-tab]').forEach(t => {
   t.onclick = () => { poolTab = t.dataset.tab; renderPool(); };
 });
+/* ---------- 卡池管理 ---------- */
+$('#poolSelect').onchange = e => {
+  curPool = e.target.value;
+  localStorage.setItem('pkmn-cur-pool', curPool);
+  renderPool();
+};
+$('#btnNewPool').onclick = () => {
+  const n = prompt('新卡池名稱', `卡池 ${state.pools.length + 1}`);
+  if (!n) return;
+  const p = { id: uid(), name: n.trim() };
+  state.pools.push(p);
+  curPool = p.id;
+  localStorage.setItem('pkmn-cur-pool', curPool);
+  render();
+};
+$('#btnRenamePool').onclick = () => {
+  const p = state.pools.find(x => x.id === curPool);
+  if (!p) return toast('先選一個卡池');
+  const n = prompt('卡池改名', p.name);
+  if (n) { p.name = n.trim(); render(); }
+};
+$('#btnDeletePool').onclick = () => {
+  const p = state.pools.find(x => x.id === curPool);
+  if (!p) return toast('先選一個卡池');
+  if (p.id === 'main') return toast('主卡池不能刪');
+  const n = Object.values(state.cards).filter(c => c.pool === p.id).length;
+  if (!confirm(`刪除卡池「${p.name}」？裡面的 ${n} 張卡會回到主卡池（卡片不會不見）。`)) return;
+  Object.values(state.cards).forEach(c => { if (c.pool === p.id) c.pool = 'main'; });
+  state.pools = state.pools.filter(x => x.id !== p.id);
+  curPool = 'all';
+  localStorage.setItem('pkmn-cur-pool', curPool);
+  render();
+  toast(`已刪除卡池，${n} 張卡回到主卡池`);
+};
+
 $('#btnShowPlaced').onclick = () => {
   showPlaced = !showPlaced;
   localStorage.setItem('pkmn-show-placed', showPlaced ? '1' : '0');
@@ -1793,6 +1890,6 @@ function toast(msg) {
 
 render();
 // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
-requestAnimationFrame(() => requestAnimationFrame(zoomToFit));
-window.addEventListener('load', () => setTimeout(zoomToFit, 80));
+requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
+window.addEventListener('load', () => setTimeout(fitIfUnset, 80));
 })();
