@@ -616,6 +616,13 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-meta .ptitle:focus{outline:none;border-bottom-color:var(--accent-2)}
 
+.ctx-name{
+  background:var(--panel-2);border:1px solid var(--line);border-radius:6px;
+  color:var(--accent-2);font:inherit;font-size:13px;padding:6px 8px;
+  width:min(220px,26vw);outline:none;
+}
+.ctx-name:focus{border-color:var(--accent-2)}
+.ctx-name:disabled{color:var(--muted);opacity:.7}
 .mode-switch{display:flex;align-items:center;gap:4px}
 @media (max-width: 820px){
   .mode-switch{order:2}

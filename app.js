@@ -501,10 +501,38 @@ function render() {
   save();
 }
 
+/* topbar 單一下拉：上半是卡冊、下半是卡池。
+ * 選卡冊 → 看卡冊；選卡池 → 切到卡池瀏覽。旁邊的名稱欄可直接改名。 */
+function renderCtx() {
+  const sel = $('#ctxSelect');
+  const counts = {};
+  Object.values(state.cards).forEach(c => counts[c.pool || 'main'] = (counts[c.pool || 'main'] || 0) + 1);
+
+  sel.innerHTML =
+    `<optgroup label="卡冊">` +
+    state.binders.map(b =>
+      `<option value="b:${b.id}" ${!galleryMode && b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`).join('') +
+    `</optgroup><optgroup label="卡池">` +
+    `<option value="p:all" ${galleryMode && curPool === 'all' ? 'selected' : ''}>全部卡池 (${Object.keys(state.cards).length})</option>` +
+    state.pools.map(p =>
+      `<option value="p:${p.id}" ${galleryMode && curPool === p.id ? 'selected' : ''}>${esc(p.name)} (${counts[p.id] || 0})</option>`).join('') +
+    `</optgroup>`;
+
+  const nameBox = $('#ctxName');
+  if (document.activeElement !== nameBox) {
+    if (galleryMode) {
+      const p = state.pools.find(x => x.id === curPool);
+      nameBox.value = p ? p.name : '全部卡池';
+      nameBox.disabled = !p;                       // 「全部卡池」不是真的卡池，不能改名
+    } else {
+      nameBox.value = binder().name;
+      nameBox.disabled = false;
+    }
+  }
+}
+
 function renderBinderSelect() {
-  $('#binderSelect').innerHTML = state.binders
-    .map(b => `<option value="${b.id}" ${b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`)
-    .join('');
+  renderCtx();
 }
 
 function renderPagerCtl() {
@@ -1037,14 +1065,7 @@ function renderPool() {
   document.querySelectorAll('#poolTabs .tab').forEach(t =>
     t.classList.toggle('on', t.dataset.tab === poolTab));
 
-  // 卡池選單
-  const psel = $('#poolSelect');
   if (!state.pools.some(p => p.id === curPool) && curPool !== 'all') curPool = 'all';
-  const counts = {};
-  Object.values(state.cards).forEach(c => counts[c.pool || 'main'] = (counts[c.pool || 'main'] || 0) + 1);
-  psel.innerHTML = `<option value="all">全部卡池 (${Object.keys(state.cards).length})</option>` +
-    state.pools.map(p => `<option value="${p.id}">${esc(p.name)} (${counts[p.id] || 0})</option>`).join('');
-  psel.value = curPool;
 
   const placedNow = placedIn(binder());
   $('#placedCount').textContent = placedNow.size;
@@ -1762,12 +1783,36 @@ function fillBinderWithLabel(b, labelId, cards) {
   return codes.length;
 }
 
-/* ---------- binder ---------- */
-$('#binderSelect').onchange = e => {
-  state.active = e.target.value;
-  render();
-  requestAnimationFrame(fitIfUnset);    // 換本卡冊：有記過就套記住的，沒有才符合視窗
+/* ---------- topbar 下拉：切卡冊或切卡池 ---------- */
+$('#ctxSelect').onchange = e => {
+  const [kind, id] = e.target.value.split(':');
+  if (kind === 'b') {
+    state.active = id;
+    if (galleryMode) { galleryMode = false; localStorage.setItem('pkmn-gallery', '0'); applyGalleryMode(); }
+    render();
+    requestAnimationFrame(fitIfUnset);  // 換本卡冊：有記過就套記住的，沒有才符合視窗
+  } else {
+    curPool = id;
+    localStorage.setItem('pkmn-cur-pool', curPool);
+    if (!galleryMode) { galleryMode = true; localStorage.setItem('pkmn-gallery', '1'); applyGalleryMode(); }
+    render();
+  }
 };
+
+/* 名稱欄：直接改目前卡冊或卡池的名字 */
+$('#ctxName').oninput = e => {
+  const v = e.target.value;
+  if (galleryMode) {
+    const p = state.pools.find(x => x.id === curPool);
+    if (p) p.name = v;
+  } else {
+    binder().name = v;
+  }
+  save();
+  renderCtx();
+};
+$('#ctxName').onblur = () => { renderCtx(); render(); };
+$('#ctxName').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
 document.querySelectorAll('[data-newbinder]').forEach(btn => {
   btn.onclick = () => {
     const layout = btn.dataset.newbinder;
@@ -2012,11 +2057,6 @@ document.querySelectorAll('#poolTabs .tab[data-tab]').forEach(t => {
   t.onclick = () => { poolTab = t.dataset.tab; renderPool(); };
 });
 /* ---------- 卡池管理 ---------- */
-$('#poolSelect').onchange = e => {
-  curPool = e.target.value;
-  localStorage.setItem('pkmn-cur-pool', curPool);
-  renderPool();
-};
 $('#btnNewPool').onclick = () => {
   const n = prompt('新卡池名稱', `卡池 ${state.pools.length + 1}`);
   if (!n) return;
