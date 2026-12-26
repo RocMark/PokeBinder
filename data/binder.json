@@ -432,11 +432,11 @@
       ],
       "status": "wanted",
       "ja": "シャワーズ(R仕様)",
-      "zh": "",
+      "zh": "水伊布",
       "notFound": false,
       "reason": "",
       "binder": "",
-      "pool": "main"
+      "pool": "sn2plht"
     },
     "sv2d-f-075": {
       "code": "sv2d-f-075",
@@ -3429,7 +3429,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "アローラニャース",
       "zh": "",
       "pool": "arPool",
@@ -3445,7 +3445,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ガラルニャース",
       "zh": "",
       "pool": "arPool",
@@ -3461,7 +3461,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ニャース",
       "zh": "",
       "pool": "arPool",
@@ -3516,6 +3516,150 @@
       "addedAt": 1798308475390,
       "notFound": false,
       "reason": ""
+    },
+    "sv8af-eev-125": {
+      "code": "sv8af-eev-125",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "125",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "イーブイ",
+      "zh": "伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-051": {
+      "code": "sv8af-eev-051",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "051",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "サンダース(R仕様)",
+      "zh": "雷伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-021": {
+      "code": "sv8af-eev-021",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "021",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "ブースター(R仕様)",
+      "zh": "火伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-062": {
+      "code": "sv8af-eev-062",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "062",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "エーフィ",
+      "zh": "太陽伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-092": {
+      "code": "sv8af-eev-092",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "092",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "ブラッキー",
+      "zh": "月亮伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-002": {
+      "code": "sv8af-eev-002",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "002",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "リーフィア",
+      "zh": "葉伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-040": {
+      "code": "sv8af-eev-040",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "040",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "グレイシア",
+      "zh": "冰伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8af-eev-068": {
+      "code": "sv8af-eev-068",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "068",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "wanted",
+      "ja": "ニンフィア",
+      "zh": "仙子伊布",
+      "pool": "sn2plht",
+      "addedAt": 1798309080889,
+      "notFound": false,
+      "reason": ""
     }
   },
   "labels": [
@@ -3557,10 +3701,319 @@
   ],
   "binders": [
     {
+      "id": "y4z1io5",
+      "name": "最想要的卡冊",
+      "layout": "3x3",
+      "cursor": 0,
+      "pages": [
+        {
+          "id": "81sx0je",
+          "name": "第 1 頁",
+          "slots": [
+            "w-sv11b-10241",
+            "w-sv02a-10482",
+            "w-sv11b-10254",
+            null,
+            null,
+            null,
+            "ar-s12a-10269",
+            "ar-s12a-10264",
+            "p-m06a-10115"
+          ]
+        },
+        {
+          "id": "r52lafp",
+          "name": "第 2 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "iu72zfx",
+          "name": "第 3 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "cblpeyc",
+          "name": "第 4 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "3arzqk0",
+          "name": "第 5 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "qn8b0bn",
+          "name": "第 6 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "hfe5bm9",
+          "name": "第 7 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "df7w7bq",
+          "name": "第 8 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "5ywdigo",
+          "name": "第 9 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "m6bzhvo",
+          "name": "第 10 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "icyr82n",
+          "name": "第 11 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "517ygxr",
+          "name": "第 12 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "sx5evz6",
+          "name": "第 13 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "jaewi3m",
+          "name": "第 14 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "tac2f5f",
+          "name": "第 15 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "m0m0vjl",
+          "name": "第 16 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "4w1fvb8",
+          "name": "第 17 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "ul25t9y",
+          "name": "第 18 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "tlellor",
+          "name": "第 19 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "a9rzv25",
+          "name": "第 20 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "zoom": 1
+    },
+    {
       "id": "xf9nkrz",
-      "name": "當前卡冊 (香川呆呆)",
+      "name": "香川呆呆卡冊",
       "layout": "2x2",
-      "cursor": 6,
+      "cursor": 0,
       "pages": [
         {
           "id": "yn40rj6",
@@ -3806,12 +4259,12 @@
           "name": "較貴的 AR",
           "slots": [
             "ar-sv02a-10487",
+            "p-s10a-10126",
+            "p-s08b-10333",
+            "p-s08b-10343",
+            "p-s08b-10353",
+            "p-s09a-10114",
             "ar-sv02d-10079",
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null
           ]
@@ -3848,7 +4301,7 @@
         },
         {
           "id": "bxuh3ry",
-          "name": "第 6 頁",
+          "name": "已擁有",
           "slots": [
             null,
             null,
@@ -3856,9 +4309,9 @@
             null,
             null,
             null,
-            null,
-            null,
-            null
+            "p-m06a-10120",
+            "p-m06a-10117",
+            "p-m06a-10115"
           ]
         },
         {
@@ -4075,6 +4528,315 @@
       "zoom": 1
     },
     {
+      "id": "yt8lue4",
+      "name": "球閃卡冊",
+      "layout": "3x3",
+      "cursor": 0,
+      "pages": [
+        {
+          "id": "77wqazr",
+          "name": "伊布球閃 sv8a F",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            "sv8a-f-030",
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "wwzbons",
+          "name": "第 1 頁",
+          "slots": [
+            "sv11w-f-014",
+            "sv11w-f-015",
+            null,
+            "sv4k-001-wanted-2",
+            "sv11b-f-005",
+            null,
+            "sv11w-f-060",
+            "sv11w-f-061",
+            null
+          ]
+        },
+        {
+          "id": "xow90no",
+          "name": "第 3 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "o12ju0r",
+          "name": "第 4 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "4x9n1vp",
+          "name": "第 5 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "5r9blid",
+          "name": "第 6 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "ntgc3bi",
+          "name": "第 7 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "oa4n706",
+          "name": "第 8 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "wb03j10",
+          "name": "第 9 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "dsxlzhf",
+          "name": "第 10 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "14jlgk5",
+          "name": "第 11 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "owty9xc",
+          "name": "第 12 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "obo8zh8",
+          "name": "第 13 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "mkyztmp",
+          "name": "第 14 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "04vcbp4",
+          "name": "第 15 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "zo28ndq",
+          "name": "第 16 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "07hji63",
+          "name": "第 17 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "j7z57cb",
+          "name": "第 18 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "cwvq71n",
+          "name": "第 19 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "xhsxlva",
+          "name": "第 20 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "zoom": 1
+    },
+    {
       "id": "nyyxlli",
       "name": "佈置用卡冊",
       "pages": [
@@ -4112,75 +4874,6 @@
       "cursor": 0,
       "layout": "3x3",
       "zoom": 1.01
-    },
-    {
-      "id": "n9lagoa",
-      "name": "30周年皮卡丘",
-      "pages": [
-        {
-          "id": "r9800dj",
-          "name": "第 1 頁",
-          "slots": [
-            "m6a-017",
-            "m6a-018",
-            "m6a-019",
-            "m6a-020",
-            "m6a-021",
-            "m6a-022",
-            "m6a-023",
-            "m6a-024",
-            "m6a-025"
-          ]
-        },
-        {
-          "id": "ysvaeca",
-          "name": "第 2 頁",
-          "slots": [
-            "m6a-026",
-            "m6a-027",
-            "m6a-028",
-            "m6a-029",
-            "m6a-030",
-            "m6a-031",
-            "m6a-032",
-            "m6a-033",
-            "m6a-034"
-          ]
-        },
-        {
-          "id": "56oa7or",
-          "name": "第 3 頁",
-          "slots": [
-            "m6a-035",
-            "m6a-036",
-            "m6a-037",
-            "m6a-038",
-            "m6a-039",
-            "m6a-040",
-            "m6a-041",
-            "m6a-042",
-            "m6a-043"
-          ]
-        },
-        {
-          "id": "qypnabk",
-          "name": "第 4 頁",
-          "slots": [
-            "m6a-044",
-            "m6a-045",
-            "m6a-046",
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        }
-      ],
-      "cursor": 0,
-      "layout": "3x3",
-      "zoom": 1.1
     },
     {
       "id": "cavqtpx",
@@ -4495,7 +5188,7 @@
       "id": "1bmu1bu",
       "name": "組圖卡冊",
       "layout": "3x3",
-      "cursor": 4,
+      "cursor": 2,
       "pages": [
         {
           "id": "hwj4b3t",
@@ -4582,9 +5275,9 @@
             "s8a-vu-027",
             "s8a-vu-028",
             null,
-            null,
-            null,
-            null
+            "p-m06a-10120",
+            "p-m06a-10117",
+            "p-m06a-10115"
           ]
         },
         {
@@ -4799,315 +5492,6 @@
         }
       ],
       "zoom": 1
-    },
-    {
-      "id": "yt8lue4",
-      "name": "球閃卡冊",
-      "layout": "3x3",
-      "cursor": 0,
-      "pages": [
-        {
-          "id": "77wqazr",
-          "name": "第 2 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            "sv8a-f-030",
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "wwzbons",
-          "name": "第 1 頁",
-          "slots": [
-            "sv11w-f-014",
-            "sv11w-f-015",
-            null,
-            "sv4k-001-wanted-2",
-            "sv11b-f-005",
-            null,
-            "sv11w-f-060",
-            "sv11w-f-061",
-            null
-          ]
-        },
-        {
-          "id": "xow90no",
-          "name": "第 3 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "o12ju0r",
-          "name": "第 4 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "4x9n1vp",
-          "name": "第 5 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "5r9blid",
-          "name": "第 6 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "ntgc3bi",
-          "name": "第 7 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "oa4n706",
-          "name": "第 8 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "wb03j10",
-          "name": "第 9 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "dsxlzhf",
-          "name": "第 10 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "14jlgk5",
-          "name": "第 11 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "owty9xc",
-          "name": "第 12 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "obo8zh8",
-          "name": "第 13 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "mkyztmp",
-          "name": "第 14 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "04vcbp4",
-          "name": "第 15 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "zo28ndq",
-          "name": "第 16 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "07hji63",
-          "name": "第 17 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "j7z57cb",
-          "name": "第 18 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "cwvq71n",
-          "name": "第 19 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
-          "id": "xhsxlva",
-          "name": "第 20 頁",
-          "slots": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ]
-        }
-      ],
-      "zoom": 1.2
     },
     {
       "id": "dvjnfok",
@@ -5417,9 +5801,78 @@
         }
       ],
       "zoom": 1
+    },
+    {
+      "id": "n9lagoa",
+      "name": "30周年皮卡丘",
+      "pages": [
+        {
+          "id": "r9800dj",
+          "name": "第 1 頁",
+          "slots": [
+            "m6a-017",
+            "m6a-018",
+            "m6a-019",
+            "m6a-020",
+            "m6a-021",
+            "m6a-022",
+            "m6a-023",
+            "m6a-024",
+            "m6a-025"
+          ]
+        },
+        {
+          "id": "ysvaeca",
+          "name": "第 2 頁",
+          "slots": [
+            "m6a-026",
+            "m6a-027",
+            "m6a-028",
+            "m6a-029",
+            "m6a-030",
+            "m6a-031",
+            "m6a-032",
+            "m6a-033",
+            "m6a-034"
+          ]
+        },
+        {
+          "id": "56oa7or",
+          "name": "第 3 頁",
+          "slots": [
+            "m6a-035",
+            "m6a-036",
+            "m6a-037",
+            "m6a-038",
+            "m6a-039",
+            "m6a-040",
+            "m6a-041",
+            "m6a-042",
+            "m6a-043"
+          ]
+        },
+        {
+          "id": "qypnabk",
+          "name": "第 4 頁",
+          "slots": [
+            "m6a-044",
+            "m6a-045",
+            "m6a-046",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "cursor": 0,
+      "layout": "3x3",
+      "zoom": 1.1
     }
   ],
-  "active": "8c65kn8",
+  "active": "yt8lue4",
   "lang": "zh-TW",
   "zoom": 1,
   "seededP30": true,
@@ -5495,6 +5948,14 @@
     {
       "id": "gkphgxw",
       "name": "高價卡池"
+    },
+    {
+      "id": "l6xmvig",
+      "name": "普卡卡池"
+    },
+    {
+      "id": "sn2plht",
+      "name": "想要的卡池"
     }
   ],
   "seededPools": true,
@@ -5503,5 +5964,7 @@
   "seededOoyamaOrder": true,
   "seededArPool": true,
   "seededSaboteri": true,
-  "seededSv8aWanted": true
+  "seededSv8aWanted": true,
+  "seededEeveeZh": true,
+  "seededEeveeZh2": true
 }

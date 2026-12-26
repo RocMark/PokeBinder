@@ -241,3 +241,21 @@ p-m06a-10120,m06a,cid:10120,,ja,,wanted,,auto
 p-m06a-10128,m06a,cid:10128,,ja,,wanted,,auto
 p-m06a-10129,m06a,cid:10129,,ja,,wanted,,auto
 p-m06a-10131,m06a,cid:10131,,ja,,wanted,,auto
+# --- 伊布球閃繁中版（想要的卡池）---
+sv8af-eev-125,sv8a,125,,zh-TW,ball,wanted,伊布,wantPool
+sv8af-eev-051,sv8a,051,,zh-TW,ball,wanted,雷伊布,wantPool
+sv8af-eev-021,sv8a,021,,zh-TW,ball,wanted,火伊布,wantPool
+sv8af-eev-062,sv8a,062,,zh-TW,ball,wanted,太陽伊布,wantPool
+sv8af-eev-092,sv8a,092,,zh-TW,ball,wanted,月亮伊布,wantPool
+sv8af-eev-002,sv8a,002,,zh-TW,ball,wanted,葉伊布,wantPool
+sv8af-eev-040,sv8a,040,,zh-TW,ball,wanted,冰伊布,wantPool
+sv8af-eev-068,sv8a,068,,zh-TW,ball,wanted,仙子伊布,wantPool
+# --- 伊布球閃繁中版（想要的卡池）---
+sv8af-eev-125,sv8a,125,,zh-TW,ball,wanted,伊布,wantPool
+sv8af-eev-051,sv8a,051,,zh-TW,ball,wanted,雷伊布,wantPool
+sv8af-eev-021,sv8a,021,,zh-TW,ball,wanted,火伊布,wantPool
+sv8af-eev-062,sv8a,062,,zh-TW,ball,wanted,太陽伊布,wantPool
+sv8af-eev-092,sv8a,092,,zh-TW,ball,wanted,月亮伊布,wantPool
+sv8af-eev-002,sv8a,002,,zh-TW,ball,wanted,葉伊布,wantPool
+sv8af-eev-040,sv8a,040,,zh-TW,ball,wanted,冰伊布,wantPool
+sv8af-eev-068,sv8a,068,,zh-TW,ball,wanted,仙子伊布,wantPool

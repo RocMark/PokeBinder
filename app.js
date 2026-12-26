@@ -27,6 +27,7 @@ const DEFAULT_POOLS = [
   { id: 'oyama', name: '大山 OOYAMA' },
   { id: 'arPool', name: 'AR 卡池' },
   { id: 'highValue', name: '高價卡池' },
+  { id: 'wantPool', name: '想要的卡池' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
@@ -330,6 +331,28 @@ function seedSaboteri(s) {
   return s;
 }
 
+/* 一次性：伊布球閃繁中版歸「想要的卡池」（含既有的水伊布 030）*/
+function seedEeveeZh(s) {
+  if (s.seededEeveeZh2) return s;
+  s.seededEeveeZh2 = true;
+  // 卡池可能被同名合併掉，先用名稱找回真正的 id
+  const pool = (s.pools || []).find(p => p.id === 'wantPool')
+            || (s.pools || []).find(p => (p.name || '').includes('想要'));
+  const pid = pool ? pool.id : 'main';
+  const zhName = { '125': '伊布', '030': '水伊布', '051': '雷伊布', '021': '火伊布', '062': '太陽伊布',
+                   '092': '月亮伊布', '002': '葉伊布', '040': '冰伊布', '068': '仙子伊布' };
+  Object.keys(s.cards).forEach(code => {
+    if (!/^sv8af-eev-/.test(code) && code !== 'sv8a-f-030') return;
+    const c = s.cards[code];
+    c.pool = pid;
+    c.status = 'wanted';
+    c.labels = [...new Set([...(c.labels || []), 'ball'])];
+    const n = (c.number || '').split('/')[0];
+    if (zhName[n]) c.zh = zhName[n];
+  });
+  return s;
+}
+
 /* 一次性：把 cards.js 指定為 AR 卡池的卡歸位 */
 function seedArPool(s) {
   if (s.seededArPool) return s;
@@ -463,14 +486,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedEeveeZh(seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  })))))))))))));
+  }))))))))))))));
 }
 function load() {
   try {
@@ -508,7 +531,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))))))));
+    return seedEeveeZh(seedSv8aWanted(seedSaboteri(seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();
