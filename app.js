@@ -395,6 +395,7 @@ function render() {
   renderPagerCtl();
   renderLabelBar();
   renderSpread();
+  renderClip();
   renderPool();
   renderPending();
   save();
@@ -601,8 +602,8 @@ function pageEl(page, index) {
   const copyBtn = document.createElement('button');
   copyBtn.className = 'pcopy';
   copyBtn.textContent = '⧉';
-  copyBtn.title = '複製整頁到其他卡冊';
-  copyBtn.onclick = ev => { ev.stopPropagation(); openPageCopy(index); };
+  copyBtn.title = '複製這一頁（切到其他卡冊後按「貼上卡頁」）';
+  copyBtn.onclick = ev => { ev.stopPropagation(); copyPage(index); };
 
   // 搬動整頁（含頁名與卡片）到前／後一頁
   const move = el('span', 'pmove');
@@ -1241,53 +1242,53 @@ function changeBinderLayout(layout) {
 document.querySelectorAll('.lay-ctl .lay').forEach(btn => {
   btn.onclick = () => changeBinderLayout(btn.dataset.layout);
 });
-/* ---------- 複製整頁到其他卡冊 ---------- */
-function openPageCopy(index) {
-  const src = binder();
-  const page = src.pages[index];
+/* ---------- 整頁剪貼：這裡複製，切到別本卡冊再貼上 ---------- */
+const CLIP_KEY = 'pkmn-page-clip';
+let pageClip = JSON.parse(localStorage.getItem(CLIP_KEY) || 'null');
+
+function copyPage(index) {
+  const b = binder();
+  const page = b.pages[index];
   if (!page) return;
-  const cards = page.slots.filter(Boolean).length;
-
-  $('#pcTitle').textContent = `複製「${page.name || '第 ' + (index + 1) + ' 頁'}」到…`;
-  $('#pcHint').textContent =
-    `${cards} 張卡。目標卡冊會多一頁；若目標尺寸較小，放不下的卡會略過。`;
-
-  const list = $('#pcList');
-  list.innerHTML = '';
-  const targets = state.binders.filter(b => b.id !== src.id);
-  if (!targets.length) {
-    list.innerHTML = '<p class="hint">只有這一本卡冊，沒有其他目標。</p>';
-  }
-  targets.forEach(b => {
-    const btn = document.createElement('button');
-    btn.className = 'btn pc-item';
-    const cap = slotCount(b.layout);
-    btn.innerHTML = `<b>${esc(b.name)}</b><span>${b.layout}・${b.pages.length} 頁` +
-      `${cards > cap ? `　⚠ 只放得下 ${cap} 張` : ''}</span>`;
-    btn.onclick = () => {
-      const n = copyPageTo(page, b);
-      closePageCopy();
-      render();
-      toast(`已複製到「${b.name}」第 ${b.pages.length} 頁（${n} 張）`);
-    };
-    list.appendChild(btn);
-  });
-  $('#pageCopy').hidden = false;
+  const codes = page.slots.filter(Boolean);
+  if (!codes.length) return toast('這一頁是空的');
+  pageClip = { name: page.name || `第 ${index + 1} 頁`, codes, from: b.name };
+  localStorage.setItem(CLIP_KEY, JSON.stringify(pageClip));
+  renderClip();
+  toast(`已複製「${pageClip.name}」${codes.length} 張，切到其他卡冊按「貼上卡頁」`);
 }
-function closePageCopy() { $('#pageCopy').hidden = true; }
-$('#pcClose').onclick = closePageCopy;
-$('#pageCopy').addEventListener('click', ev => { if (ev.target === $('#pageCopy')) closePageCopy(); });
 
-function copyPageTo(page, target) {
-  const cap = slotCount(target.layout);
-  const codes = page.slots.filter(Boolean).slice(0, cap);
-  // 同一本卡冊內不重複：目標已經放過的先清掉舊位置
-  target.pages.forEach(p => p.slots.forEach((c, i) => { if (codes.includes(c)) p.slots[i] = null; }));
-  const np = newPage(target.layout, page.name || `第 ${target.pages.length + 1} 頁`);
+function renderClip() {
+  const btn = $('#btnPastePage'), clr = $('#btnClearClip');
+  if (!pageClip) { btn.hidden = clr.hidden = true; return; }
+  const cap = slotCount(binder().layout);
+  const over = pageClip.codes.length > cap;
+  btn.hidden = clr.hidden = false;
+  btn.textContent = `＋ 貼上卡頁「${pageClip.name}」(${pageClip.codes.length})`;
+  btn.title = `來源：${pageClip.from}` + (over ? `　⚠ 本冊是 ${binder().layout}，只放得下 ${cap} 張` : '');
+  btn.classList.toggle('warn', over);
+}
+
+$('#btnPastePage').onclick = () => {
+  if (!pageClip) return;
+  const b = binder();
+  const cap = slotCount(b.layout);
+  const codes = pageClip.codes.filter(c => state.cards[c]).slice(0, cap);
+  // 同一本卡冊內不重複：先清掉這些卡在本冊的舊位置
+  b.pages.forEach(p => p.slots.forEach((c, i) => { if (codes.includes(c)) p.slots[i] = null; }));
+  const np = newPage(b.layout, pageClip.name);
   codes.forEach((c, i) => np.slots[i] = c);
-  target.pages.push(np);
-  return codes.length;
-}
+  b.pages.push(np);
+  b.cursor = Math.max(0, b.pages.length - (b.pages.length % 2 === 0 ? 2 : 1));
+  render();
+  toast(`已加入第 ${b.pages.length} 頁（${codes.length} 張）`);
+};
+$('#btnClearClip').onclick = () => {
+  pageClip = null;
+  localStorage.removeItem(CLIP_KEY);
+  renderClip();
+  toast('已清掉剪貼的卡頁');
+};
 
 /* 把第 index 頁往前／往後搬一格，跨頁顯示自動跟著移動 */
 function movePage(index, dir) {
@@ -1458,7 +1459,11 @@ $('#btnFill').onclick = () => {
 };
 
 /* ---------- binder ---------- */
-$('#binderSelect').onchange = e => { state.active = e.target.value; render(); };
+$('#binderSelect').onchange = e => {
+  state.active = e.target.value;
+  render();
+  requestAnimationFrame(zoomToFit);     // 換本卡冊（尺寸可能不同）重新套符合視窗
+};
 document.querySelectorAll('[data-newbinder]').forEach(btn => {
   btn.onclick = () => {
     const layout = btn.dataset.newbinder;
@@ -1775,4 +1780,7 @@ function toast(msg) {
 }
 
 render();
+// 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
+requestAnimationFrame(() => requestAnimationFrame(zoomToFit));
+window.addEventListener('load', () => setTimeout(zoomToFit, 80));
 })();

@@ -251,7 +251,11 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-meta .pcopy:hover{color:var(--accent-2);border-color:var(--accent-2)}
 
-/* 小對話框（複製整頁） */
+.btn.paste{border-color:#4a7a5f;color:#9ae6b4}
+.btn.paste:hover{background:rgba(95,191,106,.12)}
+.btn.paste.warn{border-color:var(--accent-2);color:var(--accent-2)}
+
+/* 小對話框（保留給未來用） */
 .dlg{
   background:var(--panel);border:1px solid var(--line);border-radius:12px;
   padding:18px;min-width:320px;max-width:420px;
