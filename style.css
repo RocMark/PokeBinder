@@ -245,6 +245,22 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-meta .pmove button:disabled{opacity:.3;cursor:default}
 .page-meta .pmove button:not(:disabled):hover{color:var(--accent-2);border-color:var(--accent-2)}
+.page-meta .pcopy{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  border-radius:4px;padding:0 5px;height:18px;line-height:1;cursor:pointer;font-size:11px;
+}
+.page-meta .pcopy:hover{color:var(--accent-2);border-color:var(--accent-2)}
+
+/* 小對話框（複製整頁） */
+.dlg{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px;min-width:320px;max-width:420px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+.dlg h3{margin:0 0 6px;font-size:16px}
+.pc-list{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:46vh;overflow-y:auto}
+.pc-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px}
+.pc-item span{color:var(--muted);font-size:11px}
 .page-meta button{
   background:transparent;border:1px solid var(--line);color:var(--muted);
   border-radius:4px;padding:1px 6px;cursor:pointer;font-size:11px;
