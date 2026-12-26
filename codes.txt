@@ -210,5 +210,12 @@ w-sv11b-10254,sv11b,cid:10254,,ja,,wanted,,main
 w-m06a-10104,m06a,cid:10104,,ja,,wanted,,main
 w-sv11w-10252,sv11w,cid:10252,,ja,,wanted,,main
 w-sv11w-10290,sv11w,cid:10290,,ja,,wanted,,main
-w-sv06a-10076,sv06a,cid:10076,,ja,,wanted,,main
-w-sv02a-10482,sv02a,cid:10482,,ja,,wanted,,main
+w-sv06a-10076,sv06a,cid:10076,,ja,,wanted,,arPool
+w-sv02a-10482,sv02a,cid:10482,,ja,,wanted,,arPool
+# --- AR 卡池 ---
+ar-sv02a-10487,sv02a,cid:10487,,ja,,wanted,,arPool
+ar-sv02d-10079,sv02d,cid:10079,,ja,,wanted,,arPool
+ar-sv01v-10082,sv01v,cid:10082,,ja,,wanted,,arPool
+ar-s12a-10264,s12a,cid:10264,,ja,,wanted,,arPool
+ar-s12a-10269,s12a,cid:10269,,ja,,wanted,,arPool
+ar-sv02d-10072,sv02d,cid:10072,,ja,,wanted,,arPool

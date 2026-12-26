@@ -211,9 +211,12 @@ body.resizing{cursor:col-resize;user-select:none}
 
 .spread{
   flex:1;min-height:0;overflow:auto;
-  display:flex;justify-content:center;align-items:flex-start;gap:0;
+  display:flex;justify-content:flex-start;align-items:flex-start;gap:0;
   padding:24px;
 }
+/* 內容比畫面小 → 置中；比畫面大 → 兩邊都捲得到（用 center 會裁掉左側） */
+.spread > .binder-body{margin:auto}
+.spread.panning{cursor:grabbing;user-select:none}
 /* 縮放：zoom 會連同版面尺寸一起縮，捲動範圍才會正確 */
 .spread > .binder-body{zoom:var(--z,1)}
 

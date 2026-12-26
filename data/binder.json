@@ -1759,7 +1759,7 @@
       "labels": [
         "vunion"
       ],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ピカチュウV-UNION(左上)",
       "zh": "皮卡丘V-UNION 左上",
       "notFound": false,
@@ -1777,7 +1777,7 @@
       "labels": [
         "vunion"
       ],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ピカチュウV-UNION(右上)",
       "zh": "皮卡丘V-UNION 右上",
       "notFound": false,
@@ -1795,7 +1795,7 @@
       "labels": [
         "vunion"
       ],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ピカチュウV-UNION(左下)",
       "zh": "皮卡丘V-UNION 左下",
       "notFound": false,
@@ -1813,7 +1813,7 @@
       "labels": [
         "vunion"
       ],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ピカチュウV-UNION(右下)",
       "zh": "皮卡丘V-UNION 右下",
       "notFound": false,
@@ -1929,7 +1929,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "リオル",
       "zh": "利歐路",
       "pool": "group",
@@ -1945,7 +1945,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "チルット",
       "zh": "青綿鳥",
       "pool": "group",
@@ -1961,7 +1961,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ヨマワル",
       "zh": "夜巡靈",
       "pool": "group",
@@ -1977,7 +1977,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ビッパ",
       "zh": "大牙狸",
       "pool": "group",
@@ -1993,7 +1993,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ピカチュウ",
       "zh": "皮卡丘",
       "pool": "group",
@@ -2009,7 +2009,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ナエトル",
       "zh": "草苗龜",
       "pool": "group",
@@ -2025,7 +2025,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "パラス",
       "zh": "派拉斯",
       "pool": "group",
@@ -2041,7 +2041,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ポチエナ",
       "zh": "土狼犬",
       "pool": "group",
@@ -2057,7 +2057,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "メリープ",
       "zh": "咩利羊",
       "pool": "group",
@@ -3062,7 +3062,7 @@
       "status": "wanted",
       "ja": "キテルグマ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
       "notFound": false,
       "reason": ""
@@ -3078,8 +3078,104 @@
       "status": "wanted",
       "ja": "ニョロゾ",
       "zh": "",
-      "pool": "main",
+      "pool": "arPool",
       "addedAt": 1798305341301,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-sv02a-10487": {
+      "code": "ar-sv02a-10487",
+      "set": "SV02A",
+      "srcVer": "sv02a",
+      "number": "181",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "カビゴン",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-sv02d-10079": {
+      "code": "ar-sv02d-10079",
+      "set": "SV02D",
+      "srcVer": "sv02d",
+      "number": "079",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "バンギラス",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-sv01v-10082": {
+      "code": "ar-sv01v-10082",
+      "set": "SV01V",
+      "srcVer": "sv01v",
+      "number": "082",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ヤドン",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-s12a-10264": {
+      "code": "ar-s12a-10264",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "175",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ブーバーン",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-s12a-10269": {
+      "code": "ar-s12a-10269",
+      "set": "S12A",
+      "srcVer": "s12a",
+      "number": "180",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "エレキブル",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
+      "notFound": false,
+      "reason": ""
+    },
+    "ar-sv02d-10072": {
+      "code": "ar-sv02d-10072",
+      "set": "SV02D",
+      "srcVer": "sv02d",
+      "number": "072",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ヘラクロス",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798307077192,
       "notFound": false,
       "reason": ""
     }
@@ -3126,7 +3222,7 @@
       "id": "xf9nkrz",
       "name": "當前卡冊 (香川呆呆)",
       "layout": "2x2",
-      "cursor": 0,
+      "cursor": 18,
       "pages": [
         {
           "id": "yn40rj6",
@@ -3330,6 +3426,315 @@
         }
       ],
       "zoom": 1.12
+    },
+    {
+      "id": "8c65kn8",
+      "name": "AR 卡冊",
+      "layout": "3x3",
+      "cursor": 0,
+      "pages": [
+        {
+          "id": "hjzcy5w",
+          "name": "第 1 頁",
+          "slots": [
+            "w-sv02a-10482",
+            "w-sv11w-10290",
+            "w-sv06a-10076",
+            "w-sv11w-10252",
+            "w-m06a-10104",
+            "w-sv11b-10254",
+            "w-sv11b-10241",
+            "w-m02a-10441",
+            "w-m03-10085"
+          ]
+        },
+        {
+          "id": "625ilig",
+          "name": "第 2 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "hso3jj2",
+          "name": "第 3 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "qkk6pnq",
+          "name": "第 4 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "gxrim93",
+          "name": "第 5 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "bxuh3ry",
+          "name": "第 6 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "94whs90",
+          "name": "第 7 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "uxg55ek",
+          "name": "第 8 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "ih25dcb",
+          "name": "第 9 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "p4v94z3",
+          "name": "第 10 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "60yf4l6",
+          "name": "第 11 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "tyddvzt",
+          "name": "第 12 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "npl2zmn",
+          "name": "第 13 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "vqk2bwe",
+          "name": "第 14 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "k8ndwhf",
+          "name": "第 15 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "p0s4g3h",
+          "name": "第 16 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "2psg5km",
+          "name": "第 17 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "4mso2i6",
+          "name": "第 18 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "8gsbx0i",
+          "name": "第 19 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "id": "edesr2e",
+          "name": "第 20 頁",
+          "slots": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "zoom": 1
     },
     {
       "id": "nyyxlli",
@@ -3752,7 +4157,7 @@
       "id": "1bmu1bu",
       "name": "組圖卡冊",
       "layout": "3x3",
-      "cursor": 6,
+      "cursor": 0,
       "pages": [
         {
           "id": "hwj4b3t",
@@ -3785,21 +4190,6 @@
           ]
         },
         {
-          "id": "0yr1umh",
-          "name": "皮卡丘 V-UNION",
-          "slots": [
-            "s8a-vu-025",
-            "s8a-vu-026",
-            null,
-            "s8a-vu-027",
-            "s8a-vu-028",
-            null,
-            null,
-            null,
-            null
-          ]
-        },
-        {
           "id": "ag8ut2f",
           "name": "Teeziro",
           "slots": [
@@ -3827,6 +4217,21 @@
             "s12a-203",
             "s12a-202",
             "s12a-201"
+          ]
+        },
+        {
+          "id": "0yr1umh",
+          "name": "皮卡丘 V-UNION",
+          "slots": [
+            "s8a-vu-025",
+            "s8a-vu-026",
+            null,
+            "s8a-vu-027",
+            "s8a-vu-028",
+            null,
+            null,
+            null,
+            null
           ]
         },
         {
@@ -4055,7 +4460,7 @@
           ]
         }
       ],
-      "zoom": 0.9
+      "zoom": 0.99
     },
     {
       "id": "yt8lue4",
@@ -4676,9 +5081,9 @@
       "zoom": 1
     }
   ],
-  "active": "dvjnfok",
+  "active": "1bmu1bu",
   "lang": "zh-TW",
-  "zoom": 1,
+  "zoom": 0.99,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -4744,10 +5149,15 @@
     {
       "id": "oyama",
       "name": "大山 OOYAMA"
+    },
+    {
+      "id": "arPool",
+      "name": "AR 卡池"
     }
   ],
   "seededPools": true,
   "seededStarters": true,
   "seededOoyama2": true,
-  "seededOoyamaOrder": true
+  "seededOoyamaOrder": true,
+  "seededArPool": true
 }

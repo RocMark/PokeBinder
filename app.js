@@ -23,7 +23,8 @@ const DEFAULT_POOLS = [
   { id: 'main',  name: '主卡池' },
   { id: 'group', name: '組圖' },
   { id: 'p30',   name: '30th皮卡丘' },
-  { id: 'oyama', name: '大山' },
+  { id: 'oyama', name: '大山 OOYAMA' },
+  { id: 'arPool', name: 'AR 卡池' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
@@ -282,6 +283,16 @@ function seedStarterPages(s) {
   return s;
 }
 
+/* 一次性：把 cards.js 指定為 AR 卡池的卡歸位 */
+function seedArPool(s) {
+  if (s.seededArPool) return s;
+  s.seededArPool = true;
+  Object.entries(DB).forEach(([code, d]) => {
+    if (d.pool === 'arPool' && s.cards[code]) s.cards[code].pool = 'arPool';
+  });
+  return s;
+}
+
 /* 一次性：大山卡池改名、清掉舊版卡表、建「大山 OOYAMA」卡冊並依 set／卡號排好 */
 function seedOoyama(s) {
   if (s.seededOoyama2) return s;
@@ -405,14 +416,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  }))))))))));
+  })))))))))));
 }
 function load() {
   try {
@@ -450,7 +461,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))))));
+    return seedArPool(seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();
@@ -1119,6 +1130,19 @@ function renderPool() {
 
   if (!state.pools.some(p => p.id === curPool) && curPool !== 'all') curPool = 'all';
 
+  // 側邊欄的卡池選單（只換左側清單，不會切到卡池瀏覽）
+  const psel = $('#poolSelect');
+  const pc = {};
+  Object.values(state.cards).forEach(c => pc[c.pool || 'main'] = (pc[c.pool || 'main'] || 0) + 1);
+  psel.innerHTML = `<option value="all">全部卡池 (${Object.keys(state.cards).length})</option>` +
+    state.pools.map(p => `<option value="${p.id}">${esc(p.name)} (${pc[p.id] || 0})</option>`).join('');
+  psel.value = curPool;
+  psel.onchange = e => {
+    curPool = e.target.value;
+    localStorage.setItem('pkmn-cur-pool', curPool);
+    render();
+  };
+
   const placedNow = placedIn(binder());
   $('#placedCount').textContent = placedNow.size;
   $('#btnShowPlaced').classList.toggle('on', showPlaced);
@@ -1752,6 +1776,37 @@ function animateFlip({ node, rect }, dir) {
   anim.onfinish = anim.oncancel = () => node.remove();
   setTimeout(() => node.remove(), 800);                 // 保險，避免殘留
 }
+
+/* 卡冊區：空白處按住拖曳可平移（放大後用來看細節），拖過就不觸發翻頁 */
+(() => {
+  let panning = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
+  spread.addEventListener('pointerdown', ev => {
+    if (ev.button || ev.target.closest('.card')) return;
+    panning = true; moved = false;
+    sx = ev.clientX; sy = ev.clientY;
+    sl = spread.scrollLeft; st = spread.scrollTop;
+    try { spread.setPointerCapture(ev.pointerId); } catch {}
+  });
+  spread.addEventListener('pointermove', ev => {
+    if (!panning) return;
+    const dx = ev.clientX - sx, dy = ev.clientY - sy;
+    if (!moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+      moved = true;
+      spread.classList.add('panning');
+    }
+    if (moved) { spread.scrollLeft = sl - dx; spread.scrollTop = st - dy; }
+  });
+  ['pointerup', 'pointercancel'].forEach(e => spread.addEventListener(e, () => {
+    panning = false;
+    spread.classList.remove('panning');
+  }));
+  // 拖曳結束的那一下 click 不要翻頁
+  spread.addEventListener('click', ev => {
+    if (!moved) return;
+    moved = false;
+    ev.stopPropagation();
+  }, true);
+})();
 
 // 兩側空白處點一下就翻頁
 const stage = document.querySelector('.stage');
