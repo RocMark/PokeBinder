@@ -207,6 +207,12 @@ body.resizing{cursor:col-resize;user-select:none}
   color:var(--accent-2);justify-content:space-between;
 }
 .pj-panel{min-width:260px;max-width:320px;max-height:60vh;padding:6px}
+.ctx-panel{min-width:250px;max-width:330px;max-height:70vh;padding:6px}
+.ctx-head{
+  color:var(--muted);font-size:11px;letter-spacing:1px;
+  padding:6px 7px 3px;border-bottom:1px solid var(--line);margin-bottom:3px;
+}
+.ctx .dd-btn{justify-content:space-between}
 .pj-row{
   display:flex;align-items:center;gap:6px;
   padding:5px 7px;border-radius:6px;cursor:pointer;font-size:12px;

@@ -627,19 +627,83 @@ function render() {
 /* topbar 單一下拉：上半是卡冊、下半是卡池。
  * 選卡冊 → 看卡冊；選卡池 → 切到卡池瀏覽。旁邊的名稱欄可直接改名。 */
 function renderCtx() {
-  const sel = $('#ctxSelect');
   const counts = {};
   Object.values(state.cards).forEach(c => counts[c.pool || 'main'] = (counts[c.pool || 'main'] || 0) + 1);
 
-  sel.innerHTML =
-    `<optgroup label="卡冊">` +
-    state.binders.map(b =>
-      `<option value="b:${b.id}" ${!galleryMode && b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`).join('') +
-    `</optgroup><optgroup label="卡池">` +
-    `<option value="p:all" ${galleryMode && curPool === 'all' ? 'selected' : ''}>全部卡池 (${Object.keys(state.cards).length})</option>` +
-    state.pools.map(p =>
-      `<option value="p:${p.id}" ${galleryMode && curPool === p.id ? 'selected' : ''}>${esc(p.name)} (${counts[p.id] || 0})</option>`).join('') +
-    `</optgroup>`;
+  // 按鈕顯示目前所在位置
+  const curLabel = galleryMode
+    ? (curPool === 'all' ? '全部卡池'
+       : (state.pools.find(p => p.id === curPool) || {}).name || '卡池')
+    : binder().name;
+  $('#ctxBtn').innerHTML = `${esc(curLabel)}<i>▾</i>`;
+
+  const panel = $('#ctxPanel');
+  panel.innerHTML = '';
+
+  const addRow = (opts) => {
+    const { label, sub, on, onPick, kind, index } = opts;
+    const row = el('div', 'pj-row' + (on ? ' cur' : ''));
+    if (kind) { row.draggable = true; row.dataset.kind = kind; row.dataset.i = index; }
+    row.innerHTML =
+      (kind ? `<span class="pj-grip" title="拖曳調整順序">⠿</span>` : `<span class="pj-grip" style="opacity:0">⠿</span>`) +
+      `<span class="pj-name">${esc(label)}</span>` +
+      (sub ? `<span class="pj-n">${esc(sub)}</span>` : '');
+    row.onclick = ev => {
+      if (ev.target.closest('.pj-grip')) return;
+      $('#ctxSelect').classList.remove('open');
+      onPick();
+    };
+    if (kind) {
+      row.addEventListener('dragstart', ev => {
+        ev.dataTransfer.effectAllowed = 'move';
+        ev.dataTransfer.setData('text/plain', `${kind}:${index}`);
+        row.classList.add('dragging');
+      });
+      row.addEventListener('dragend', () => row.classList.remove('dragging'));
+      row.addEventListener('dragover', ev => { ev.preventDefault(); row.classList.add('drop-to'); });
+      row.addEventListener('dragleave', () => row.classList.remove('drop-to'));
+      row.addEventListener('drop', ev => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        row.classList.remove('drop-to');
+        const raw = ev.dataTransfer.getData('text/plain') || '';
+        const [k, fromStr] = raw.split(':');
+        if (k !== kind) return;                       // 卡冊只能跟卡冊換，卡池同理
+        const from = +fromStr, to = index;
+        if (from === to) return;
+        const list = kind === 'b' ? state.binders : state.pools;
+        list.splice(to, 0, list.splice(from, 1)[0]);
+        save();
+        render();
+        toast(`已移到第 ${to + 1} 位`);
+      });
+    }
+    panel.appendChild(row);
+  };
+
+  panel.appendChild(Object.assign(el('div', 'ctx-head'), { textContent: '卡冊' }));
+  state.binders.forEach((b, i) => addRow({
+    label: b.name, sub: `${b.pages.length} 頁`,
+    on: !galleryMode && b.id === state.active, kind: 'b', index: i,
+    onPick: () => {
+      state.active = b.id;
+      if (galleryMode) { galleryMode = false; localStorage.setItem('pkmn-gallery', '0'); applyGalleryMode(); }
+      render();
+      requestAnimationFrame(fitIfUnset);
+    },
+  }));
+
+  panel.appendChild(Object.assign(el('div', 'ctx-head'), { textContent: '卡池' }));
+  addRow({
+    label: '全部卡池', sub: String(Object.keys(state.cards).length),
+    on: galleryMode && curPool === 'all',
+    onPick: () => pickPool('all'),
+  });
+  state.pools.forEach((p, i) => addRow({
+    label: p.name, sub: String(counts[p.id] || 0),
+    on: galleryMode && curPool === p.id, kind: 'p', index: i,
+    onPick: () => pickPool(p.id),
+  }));
 
   const nameBox = $('#ctxName');
   if (document.activeElement !== nameBox) {
@@ -1989,21 +2053,13 @@ function fillBinderWithLabel(b, labelId, cards) {
   return codes.length;
 }
 
-/* ---------- topbar 下拉：切卡冊或切卡池 ---------- */
-$('#ctxSelect').onchange = e => {
-  const [kind, id] = e.target.value.split(':');
-  if (kind === 'b') {
-    state.active = id;
-    if (galleryMode) { galleryMode = false; localStorage.setItem('pkmn-gallery', '0'); applyGalleryMode(); }
-    render();
-    requestAnimationFrame(fitIfUnset);  // 換本卡冊：有記過就套記住的，沒有才符合視窗
-  } else {
-    curPool = id;
-    localStorage.setItem('pkmn-cur-pool', curPool);
-    if (!galleryMode) { galleryMode = true; localStorage.setItem('pkmn-gallery', '1'); applyGalleryMode(); }
-    render();
-  }
-};
+/* 選到卡池 → 切到卡池瀏覽 */
+function pickPool(id) {
+  curPool = id;
+  localStorage.setItem('pkmn-cur-pool', curPool);
+  if (!galleryMode) { galleryMode = true; localStorage.setItem('pkmn-gallery', '1'); applyGalleryMode(); }
+  render();
+}
 
 /* 名稱欄：直接改目前卡冊或卡池的名字 */
 $('#ctxName').oninput = e => {
