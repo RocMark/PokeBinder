@@ -15,10 +15,12 @@
   </div>
 
   <select id="binderSelect" class="binder-top" title="選擇卡冊"></select>
+  <select id="poolSelect" class="binder-top" title="切換卡池（左側清單與卡池瀏覽都吃這個）"></select>
   <span class="mode-switch">
     <button id="btnPreviewMode" class="btn" title="切換預覽模式（Esc 離開）">👁 預覽</button>
     <button id="btnGallery" class="btn" title="卡池瀏覽：把目前卡池的卡全部攤開">🗂 卡池</button>
     <a id="lnkView" class="btn" href="view.html" title="開啟唯讀瀏覽頁">🔗 唯讀</a>
+    <button id="btnLayout" class="btn" title="版面：自動／手機／桌機">🖥 自動</button>
   </span>
   <span id="syncBadge" class="sync-badge" hidden></span>
 
@@ -70,7 +72,6 @@
   <aside class="pool-panel">
     <div class="pool-head">
       <div class="pool-pick">
-        <select id="poolSelect" title="切換卡池"></select>
         <button id="btnNewPool" class="btn ghost tiny" title="新增卡池">＋</button>
         <button id="btnRenamePool" class="btn ghost tiny" title="重新命名這個卡池">✎</button>
         <button id="btnDeletePool" class="btn ghost tiny danger" title="刪除這個卡池（卡片回主卡池）">🗑</button>

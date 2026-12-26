@@ -13,6 +13,7 @@ const DEFAULT_POOLS = [
   { id: 'main',  name: '主卡池' },
   { id: 'group', name: '組圖' },
   { id: 'p30',   name: '30th皮卡丘' },
+  { id: 'oyama', name: '大山' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
@@ -611,8 +612,21 @@ function chip(l, state3) {
   return c;
 }
 
-/* 窄螢幕（手機）一次只顯示一頁，翻頁也改成一次一頁 */
-function isNarrow() { return window.innerWidth < 820; }
+/* 版面：auto 依視窗寬度、mobile 強制手機版、desktop 強制桌機版 */
+let layoutMode = localStorage.getItem('pkmn-layout') || 'auto';
+function isNarrow() {
+  if (layoutMode === 'mobile') return true;
+  if (layoutMode === 'desktop') return false;
+  return window.innerWidth < 820;
+}
+function applyLayoutMode() {
+  document.body.classList.toggle('narrow', isNarrow());
+  const b = $('#btnLayout');
+  if (!b) return;
+  b.textContent = layoutMode === 'mobile' ? '📱 手機' : layoutMode === 'desktop' ? '🖥 桌機' : '🖥 自動';
+  b.classList.toggle('primary', layoutMode !== 'auto');
+  b.title = `版面：${layoutMode === 'auto' ? '自動（依視窗寬度）' : layoutMode === 'mobile' ? '強制手機版' : '強制桌機版'}　點一下切換`;
+}
 function pageStep() { return isNarrow() ? 1 : 2; }
 
 /* 目前卡池 + 所有篩選條件（分頁／卡冊／標籤／屬性／稀有度／搜尋）後的卡片清單 */
@@ -735,6 +749,14 @@ function setPreviewMode(on) {
 }
 $('#btnPreviewMode').onclick = () => setPreviewMode(!previewMode);
 
+$('#btnLayout').onclick = () => {
+  layoutMode = layoutMode === 'auto' ? 'mobile' : layoutMode === 'mobile' ? 'desktop' : 'auto';
+  localStorage.setItem('pkmn-layout', layoutMode);
+  applyLayoutMode();
+  render();
+  requestAnimationFrame(zoomToFit);
+};
+
 /* 卡池瀏覽模式 */
 function applyGalleryMode() {
   document.body.classList.toggle('gallery-mode', galleryMode);
@@ -771,7 +793,7 @@ window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     const n = isNarrow();
-    if (n !== lastNarrow) { lastNarrow = n; render(); requestAnimationFrame(zoomToFit); }
+    if (n !== lastNarrow) { lastNarrow = n; applyLayoutMode(); render(); requestAnimationFrame(zoomToFit); }
   }, 150);
 });
 
@@ -2098,6 +2120,7 @@ function toast(msg) {
 
 applyPreviewMode();
 applyGalleryMode();
+applyLayoutMode();
 render();
 // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
 requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));

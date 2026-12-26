@@ -2480,6 +2480,506 @@
       "addedAt": 1798261819510,
       "notFound": false,
       "reason": ""
+    },
+    "sm9-161": {
+      "code": "sm9-161",
+      "set": "SM9",
+      "srcVer": "sm09",
+      "number": "161",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "sm9 內找不到「161」"
+    },
+    "swshp-139": {
+      "code": "swshp-139",
+      "set": "SPROMO-200",
+      "srcVer": "spromo-200",
+      "number": "139",
+      "rarity": "PROMO",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ホップ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "smp-119": {
+      "code": "smp-119",
+      "set": "SMPROMO-200",
+      "srcVer": "smpromo-200",
+      "number": "119",
+      "rarity": "PROMO",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ニューラ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv11b-029": {
+      "code": "sv11b-029",
+      "set": "SV11B",
+      "srcVer": "sv11b",
+      "number": "029",
+      "rarity": "R",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ツンベアー",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv2a-122": {
+      "code": "sv2a-122",
+      "set": "SV2A",
+      "srcVer": "sv02a",
+      "number": "122",
+      "rarity": "R",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "バリヤード",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sm12-127": {
+      "code": "sm12-127",
+      "set": "SM12",
+      "srcVer": "sm12",
+      "number": "127",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "sm12 內找不到「127」"
+    },
+    "sm10-074": {
+      "code": "sm10-074",
+      "set": "SM10",
+      "srcVer": "sm10",
+      "number": "074",
+      "rarity": "C",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ポリゴン2",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sm2-030": {
+      "code": "sm2-030",
+      "set": "SM2",
+      "srcVer": "sm02",
+      "number": "030",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm2 查無"
+    },
+    "sm7-122": {
+      "code": "sm7-122",
+      "set": "SM7",
+      "srcVer": "sm07",
+      "number": "122",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "sm7 內找不到「122」"
+    },
+    "sm8-161": {
+      "code": "sm8-161",
+      "set": "SM8",
+      "srcVer": "sm08",
+      "number": "161",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "sm8 內找不到「161」"
+    },
+    "sm8-162": {
+      "code": "sm8-162",
+      "set": "SM8",
+      "srcVer": "sm08",
+      "number": "162",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "sm8 內找不到「162」"
+    },
+    "sm1-060": {
+      "code": "sm1-060",
+      "set": "SM1",
+      "srcVer": "sm01",
+      "number": "060",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm1 查無"
+    },
+    "sm11-052": {
+      "code": "sm11-052",
+      "set": "SM11",
+      "srcVer": "sm11",
+      "number": "052",
+      "rarity": "U",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "アーケオス",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sm3-045": {
+      "code": "sm3-045",
+      "set": "SM3",
+      "srcVer": "sm03",
+      "number": "045",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm3 查無"
+    },
+    "sv11b-025": {
+      "code": "sv11b-025",
+      "set": "SV11B",
+      "srcVer": "sv11b",
+      "number": "025",
+      "rarity": "U",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "プロトーガ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sm11b-004": {
+      "code": "sm11b-004",
+      "set": "SM11B",
+      "srcVer": "sm11b",
+      "number": "004",
+      "rarity": "C",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "マグマッグ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "sm4-007": {
+      "code": "sm4-007",
+      "set": "SM4",
+      "srcVer": "sm04",
+      "number": "007",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm4 查無"
+    },
+    "sm4-008": {
+      "code": "sm4-008",
+      "set": "SM4",
+      "srcVer": "sm04",
+      "number": "008",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm4 查無"
+    },
+    "sm5-007": {
+      "code": "sm5-007",
+      "set": "SM5",
+      "srcVer": "sm05",
+      "number": "007",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm5 查無"
+    },
+    "sm5-049": {
+      "code": "sm5-049",
+      "set": "SM5",
+      "srcVer": "sm05",
+      "number": "049",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm5 查無"
+    },
+    "sm2-033": {
+      "code": "sm2-033",
+      "set": "SM2",
+      "srcVer": "sm02",
+      "number": "033",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm2 查無"
+    },
+    "sm3-089": {
+      "code": "sm3-089",
+      "set": "SM3",
+      "srcVer": "sm03",
+      "number": "089",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sm3 查無"
+    },
+    "xy12-109": {
+      "code": "xy12-109",
+      "set": "XY12",
+      "srcVer": "xy12",
+      "number": "109",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set xy12 查無"
+    },
+    "xy10-009": {
+      "code": "xy10-009",
+      "set": "XY10",
+      "srcVer": "xy10",
+      "number": "009",
+      "rarity": "C",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "フォッコ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "xyp-127": {
+      "code": "xyp-127",
+      "set": "XYPROMO-200",
+      "srcVer": "xypromo-200",
+      "number": "127",
+      "rarity": "PROMO",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "バシャーモEX",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
+    },
+    "creatures-deck": {
+      "code": "creatures-deck",
+      "set": "CREATURES",
+      "srcVer": "creatures",
+      "number": "deck",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set creatures 查無"
+    },
+    "sheet-3": {
+      "code": "sheet-3",
+      "set": "SHEET3",
+      "srcVer": "sheet03",
+      "number": "003",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set sheet3 查無"
+    },
+    "xy11-001": {
+      "code": "xy11-001",
+      "set": "XY11",
+      "srcVer": "xy11",
+      "number": "001",
+      "rarity": "",
+      "lang": "ja",
+      "labels": [
+        "notFound"
+      ],
+      "status": "wanted",
+      "ja": "",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": true,
+      "reason": "set xy11 查無"
+    },
+    "xy9-056": {
+      "code": "xy9-056",
+      "set": "XY9",
+      "srcVer": "xy09",
+      "number": "056",
+      "rarity": "U",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ゴロンダ",
+      "zh": "",
+      "pool": "oyama",
+      "addedAt": 1798303967688,
+      "notFound": false,
+      "reason": ""
     }
   },
   "labels": [
@@ -2727,7 +3227,7 @@
           ]
         }
       ],
-      "zoom": 1.13
+      "zoom": 1.12
     },
     {
       "id": "nyyxlli",
@@ -3767,7 +4267,7 @@
   ],
   "active": "xf9nkrz",
   "lang": "zh-TW",
-  "zoom": 0.9,
+  "zoom": 1.12,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -3800,6 +4300,10 @@
     {
       "id": "p30",
       "name": "30th皮卡丘"
+    },
+    {
+      "id": "oyama",
+      "name": "大山"
     }
   ],
   "seededPools": true,

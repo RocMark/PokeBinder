@@ -1367,9 +1367,7 @@
   "m6a-037": {
     "setDisp": "M6A",
     "lang": "ja",
-    "labels": [
-      "p30"
-    ],
+    "labels": [],
     "status": "wanted",
     "name": "ピカチュウ",
     "set": "m06a",
@@ -1383,7 +1381,7 @@
     "nameJa": "ピカチュウ",
     "nameZhAuto": "皮卡丘",
     "typeAuto": "lightning",
-    "pool": "main"
+    "pool": "oyama"
   },
   "m6a-038": {
     "setDisp": "M6A",
@@ -2909,5 +2907,512 @@
     "nameJa": "モトトカゲ",
     "nameZhAuto": "摩托蜥",
     "typeAuto": "dragon"
+  },
+  "sm9-161": {
+    "setDisp": "SM9",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm09",
+    "number": "161",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "sm9 內找不到「161」"
+  },
+  "swshp-139": {
+    "setDisp": "SPROMO-200",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "ホップ",
+    "set": "spromo-200",
+    "number": "139/S-P",
+    "rarity": "PROMO",
+    "img": "images/swshp-139.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/spromo-200/10039.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/spromo-200/10039"
+  },
+  "smp-119": {
+    "setDisp": "SMPROMO-200",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "ニューラ",
+    "set": "smpromo-200",
+    "number": "119/SM-P",
+    "rarity": "PROMO",
+    "img": "images/smp-119.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/smpromo-200/10019.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/smpromo-200/10019",
+    "nameEn": "Sneasel",
+    "nameJa": "ニューラ",
+    "nameZhAuto": "狃拉",
+    "typeAuto": "darkness"
+  },
+  "sv11b-029": {
+    "setDisp": "SV11B",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "ツンベアー",
+    "set": "sv11b",
+    "number": "029/086",
+    "rarity": "R",
+    "img": "images/sv11b-029.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv11b/10083.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv11b/10083",
+    "nameEn": "Beartic",
+    "nameJa": "ツンベアー",
+    "nameZhAuto": "凍原熊",
+    "typeAuto": "water"
+  },
+  "sv2a-122": {
+    "setDisp": "SV2A",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "バリヤード",
+    "set": "sv02a",
+    "number": "122/165",
+    "rarity": "R",
+    "img": "images/sv2a-122.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv02a/10346.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv02a/10346",
+    "nameEn": "Mr. Mime",
+    "nameJa": "バリヤード",
+    "nameZhAuto": "魔牆人偶",
+    "typeAuto": "psychic"
+  },
+  "sm12-127": {
+    "setDisp": "SM12",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm12",
+    "number": "127",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "sm12 內找不到「127」"
+  },
+  "sm10-074": {
+    "setDisp": "SM10",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "ポリゴン2",
+    "set": "sm10",
+    "number": "074/095",
+    "rarity": "C",
+    "img": "images/sm10-074.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sm10/10074.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sm10/10074"
+  },
+  "sm2-030": {
+    "setDisp": "SM2",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm02",
+    "number": "030",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm2 查無"
+  },
+  "sm7-122": {
+    "setDisp": "SM7",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm07",
+    "number": "122",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "sm7 內找不到「122」"
+  },
+  "sm8-161": {
+    "setDisp": "SM8",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm08",
+    "number": "161",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "sm8 內找不到「161」"
+  },
+  "sm8-162": {
+    "setDisp": "SM8",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm08",
+    "number": "162",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "sm8 內找不到「162」"
+  },
+  "sm1-060": {
+    "setDisp": "SM1",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm01",
+    "number": "060",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm1 查無"
+  },
+  "sm11-052": {
+    "setDisp": "SM11",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "アーケオス",
+    "set": "sm11",
+    "number": "052/094",
+    "rarity": "U",
+    "img": "images/sm11-052.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sm11/10052.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sm11/10052",
+    "nameEn": "Archeops",
+    "nameJa": "アーケオス",
+    "nameZhAuto": "始祖大鳥",
+    "typeAuto": "fighting"
+  },
+  "sm3-045": {
+    "setDisp": "SM3",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm03",
+    "number": "045",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm3 查無"
+  },
+  "sv11b-025": {
+    "setDisp": "SV11B",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "プロトーガ",
+    "set": "sv11b",
+    "number": "025/086",
+    "rarity": "U",
+    "img": "images/sv11b-025.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv11b/10071.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv11b/10071",
+    "nameEn": "Tirtouga",
+    "nameJa": "プロトーガ",
+    "nameZhAuto": "原蓋海龜",
+    "typeAuto": "water"
+  },
+  "sm11b-004": {
+    "setDisp": "SM11B",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "マグマッグ",
+    "set": "sm11b",
+    "number": "004/049",
+    "rarity": "C",
+    "img": "images/sm11b-004.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sm11b/10004.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sm11b/10004",
+    "nameEn": "Slugma",
+    "nameJa": "マグマッグ",
+    "nameZhAuto": "熔岩蟲",
+    "typeAuto": "fire"
+  },
+  "sm4-007": {
+    "setDisp": "SM4",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm04",
+    "number": "007",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm4 查無"
+  },
+  "sm4-008": {
+    "setDisp": "SM4",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm04",
+    "number": "008",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm4 查無"
+  },
+  "sm5-007": {
+    "setDisp": "SM5",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm05",
+    "number": "007",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm5 查無"
+  },
+  "sm5-049": {
+    "setDisp": "SM5",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm05",
+    "number": "049",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm5 查無"
+  },
+  "sm2-033": {
+    "setDisp": "SM2",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm02",
+    "number": "033",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm2 查無"
+  },
+  "sm3-089": {
+    "setDisp": "SM3",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sm03",
+    "number": "089",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sm3 查無"
+  },
+  "xy12-109": {
+    "setDisp": "XY12",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "xy12",
+    "number": "109",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set xy12 查無"
+  },
+  "xy10-009": {
+    "setDisp": "XY10",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "フォッコ",
+    "set": "xy10",
+    "number": "009/078",
+    "rarity": "C",
+    "img": "images/xy10-009.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/xy10/10009.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/xy10/10009",
+    "nameEn": "Fennekin",
+    "nameJa": "フォッコ",
+    "nameZhAuto": "火狐狸",
+    "typeAuto": "fire"
+  },
+  "xyp-127": {
+    "setDisp": "XYPROMO-200",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "バシャーモEX",
+    "set": "xypromo-200",
+    "number": "127/XY-P",
+    "rarity": "PROMO",
+    "img": "images/xyp-127.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/xypromo-200/10027.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/xypromo-200/10027",
+    "nameEn": "Blaziken",
+    "nameJa": "バシャーモ",
+    "nameZhAuto": "火焰雞",
+    "typeAuto": "fire"
+  },
+  "creatures-deck": {
+    "setDisp": "CREATURES",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "creatures",
+    "number": "deck",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set creatures 查無"
+  },
+  "sheet-3": {
+    "setDisp": "SHEET3",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "sheet03",
+    "number": "003",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set sheet3 查無"
+  },
+  "xy11-001": {
+    "setDisp": "XY11",
+    "lang": "ja",
+    "labels": [
+      "notFound"
+    ],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "",
+    "set": "xy11",
+    "number": "001",
+    "rarity": "",
+    "img": null,
+    "notFound": true,
+    "reason": "set xy11 查無"
+  },
+  "xy9-056": {
+    "setDisp": "XY9",
+    "lang": "ja",
+    "labels": [],
+    "status": "wanted",
+    "zh": "",
+    "pool": "oyama",
+    "name": "ゴロンダ",
+    "set": "xy09",
+    "number": "056/080",
+    "rarity": "U",
+    "img": "images/xy9-056.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/xy09/10056.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/xy09/10056",
+    "nameEn": "Pangoro",
+    "nameJa": "ゴロンダ",
+    "nameZhAuto": "流氓熊貓",
+    "typeAuto": "fighting"
   }
 }
