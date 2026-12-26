@@ -18,9 +18,10 @@
   <input id="ctxName" class="ctx-name" title="改名：直接改目前卡冊或卡池的名稱" spellcheck="false">
   <span class="mode-switch">
     <button id="btnPreviewMode" class="btn" title="切換預覽模式（Esc 離開）">👁 預覽</button>
-    <button id="btnGallery" class="btn" title="卡池瀏覽：把目前卡池的卡全部攤開">🗂 卡池</button>
-    <a id="lnkView" class="btn" href="view.html" title="開啟唯讀瀏覽頁">🔗 唯讀</a>
-    <button id="btnLayout" class="btn" title="版面：自動／手機／桌機">🖥 自動</button>
+    <span class="seg" title="版面：桌機／手機">
+      <button id="segDesktop" class="seg-btn" data-layout="desktop">🖥</button>
+      <button id="segMobile" class="seg-btn" data-layout="mobile">📱</button>
+    </span>
   </span>
   <span id="syncBadge" class="sync-badge" hidden></span>
 
@@ -56,6 +57,7 @@
         <span class="nav-title">資料</span>
         <div class="nav-row">
           <button id="btnDrawer" class="btn">☰ 卡池</button>
+          <a id="lnkView" class="btn" href="view.html">🔗 唯讀頁</a>
           <button id="btnExportCodes" class="btn">匯出待抓清單</button>
         </div>
         <div class="nav-row">

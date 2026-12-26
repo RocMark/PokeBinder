@@ -648,12 +648,10 @@ function isNarrow() {
   return window.innerWidth < 820;
 }
 function applyLayoutMode() {
-  document.body.classList.toggle('narrow', isNarrow());
-  const b = $('#btnLayout');
-  if (!b) return;
-  b.textContent = layoutMode === 'mobile' ? '📱 手機' : layoutMode === 'desktop' ? '🖥 桌機' : '🖥 自動';
-  b.classList.toggle('primary', layoutMode !== 'auto');
-  b.title = `版面：${layoutMode === 'auto' ? '自動（依視窗寬度）' : layoutMode === 'mobile' ? '強制手機版' : '強制桌機版'}　點一下切換`;
+  const narrow = isNarrow();
+  document.body.classList.toggle('narrow', narrow);
+  $('#segDesktop').classList.toggle('on', !narrow);
+  $('#segMobile').classList.toggle('on', narrow);
 }
 function pageStep() { return isNarrow() ? 1 : 2; }
 
@@ -777,27 +775,20 @@ function setPreviewMode(on) {
 }
 $('#btnPreviewMode').onclick = () => setPreviewMode(!previewMode);
 
-$('#btnLayout').onclick = () => {
-  layoutMode = layoutMode === 'auto' ? 'mobile' : layoutMode === 'mobile' ? 'desktop' : 'auto';
-  localStorage.setItem('pkmn-layout', layoutMode);
-  applyLayoutMode();
-  render();
-  requestAnimationFrame(zoomToFit);
-};
+document.querySelectorAll('.seg-btn').forEach(b => {
+  b.onclick = () => {
+    layoutMode = b.dataset.layout;
+    localStorage.setItem('pkmn-layout', layoutMode);
+    applyLayoutMode();
+    render();
+    requestAnimationFrame(zoomToFit);
+  };
+});
 
-/* 卡池瀏覽模式 */
+/* 卡池瀏覽模式（由 topbar 下拉選到卡池時自動進入） */
 function applyGalleryMode() {
   document.body.classList.toggle('gallery-mode', galleryMode);
-  $('#btnGallery').classList.toggle('primary', galleryMode);
-  $('#btnGallery').textContent = galleryMode ? '🗂 回卡冊' : '🗂 卡池瀏覽';
 }
-$('#btnGallery').onclick = () => {
-  galleryMode = !galleryMode;
-  localStorage.setItem('pkmn-gallery', galleryMode ? '1' : '0');
-  applyGalleryMode();
-  render();
-  if (!galleryMode) requestAnimationFrame(fitIfUnset);
-};
 
 /* ---------- 手機：卡池抽屜 + 視窗尺寸變化時重畫 ---------- */
 $('#btnDrawer').onclick = () => {
