@@ -9,6 +9,16 @@ const LS_KEY = 'pkmn-binder-v2';
 const DEFAULT_PAGES = 20;          // 新卡冊預設頁數（必須在 load() 之前宣告，否則 TDZ）
 /* 卡池分群：卡片用 card.pool 指定屬於哪個卡池，預設 main。
  * 卡池只影響左側清單怎麼分，每本卡冊都能從任何卡池挑卡（切卡池就看得到）。*/
+/* 大山卡冊的排列順序（必須在 load() 之前宣告，否則 TDZ） */
+const OOYAMA_ORDER = [
+  'oy-m6a-037', 'oy-sm9-099', 'oy-s8a-025', 'oy-smp-099', 'oy-sv11b-029',
+  'oy-sv2a-122', 'oy-sm12-050', 'oy-sm10-035', 'oy-sm2l-011', 'oy-sm7-078',
+  'oy-sm7a-044', 'oy-sm7b-041', 'oy-sm1m-025', 'oy-sml-017', 'oy-sm3n-016',
+  'oy-sv11b-028', 'oy-smp-298', 'oy-sm4s-003', 'oy-sm4a-005', 'oy-sm5s-006',
+  'oy-sm5m-021', 'oy-sm2k-017', 'oy-sm3h-035', 'oy-cp6-101', 'oy-xy10-008',
+  'oy-cp5-005', 'oy-xy11-001', 'oy-xy9-039',
+];
+
 const DEFAULT_POOLS = [
   { id: 'main',  name: '主卡池' },
   { id: 'group', name: '組圖' },
@@ -305,6 +315,28 @@ function seedOoyama(s) {
   return s;
 }
 
+function seedOoyamaOrder(s) {
+  if (s.seededOoyamaOrder) return s;
+  s.seededOoyamaOrder = true;
+  const b = s.binders.find(x => x.name === '大山 OOYAMA');
+  if (!b) return s;
+
+  const known = OOYAMA_ORDER.filter(c => s.cards[c]);
+  const rest = Object.keys(s.cards)
+    .filter(c => s.cards[c].pool === 'oyama' && !known.includes(c))
+    .sort((x, y) => sortKeyOf(x, s.cards).localeCompare(sortKeyOf(y, s.cards)));
+  const codes = [...known, ...rest];
+
+  const n = slotCount(b.layout);
+  while (b.pages.length < Math.max(DEFAULT_PAGES, Math.ceil(codes.length / n))) {
+    b.pages.push(newPage(b.layout, `第 ${b.pages.length + 1} 頁`));
+  }
+  b.pages.forEach(p => p.slots = new Array(n).fill(null));
+  codes.forEach((c, i) => { b.pages[Math.floor(i / n)].slots[i % n] = c; });
+  b.cursor = 0;
+  return s;
+}
+
 /* 一次性：把已知繪師填進卡片（組圖卡冊的前兩頁就是依繪師分的） */
 function seedArtists(s) {
   if (s.seededArtists2) return s;
@@ -373,14 +405,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  })))))))));
+  }))))))))));
 }
 function load() {
   try {
@@ -418,7 +450,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))));
+    return seedOoyamaOrder(seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();

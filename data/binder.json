@@ -4376,14 +4376,14 @@
           "id": "w208x8k",
           "name": "第 1 頁",
           "slots": [
-            "oy-cp5-005",
-            "oy-cp6-101",
             "oy-m6a-037",
+            "oy-sm9-099",
             "oy-s8a-025",
-            "oy-sm10-035",
+            "oy-smp-099",
+            "oy-sv11b-029",
+            "oy-sv2a-122",
             "oy-sm12-050",
-            "oy-sm1m-025",
-            "oy-sm2k-017",
+            "oy-sm10-035",
             "oy-sm2l-011"
           ]
         },
@@ -4391,29 +4391,29 @@
           "id": "lyep478",
           "name": "第 2 頁",
           "slots": [
-            "oy-sm3h-035",
-            "oy-sm3n-016",
-            "oy-sm4a-005",
-            "oy-sm4s-003",
-            "oy-sm5m-021",
-            "oy-sm5s-006",
             "oy-sm7-078",
             "oy-sm7a-044",
-            "oy-sm7b-041"
+            "oy-sm7b-041",
+            "oy-sm1m-025",
+            "oy-sml-017",
+            "oy-sm3n-016",
+            "oy-sv11b-028",
+            "oy-smp-298",
+            "oy-sm4s-003"
           ]
         },
         {
           "id": "luczeyo",
           "name": "第 3 頁",
           "slots": [
-            "oy-sm9-099",
-            "oy-sml-017",
-            "oy-smp-099",
-            "oy-smp-298",
-            "oy-sv11b-028",
-            "oy-sv11b-029",
-            "oy-sv2a-122",
+            "oy-sm4a-005",
+            "oy-sm5s-006",
+            "oy-sm5m-021",
+            "oy-sm2k-017",
+            "oy-sm3h-035",
+            "oy-cp6-101",
             "oy-xy10-008",
+            "oy-cp5-005",
             "oy-xy11-001"
           ]
         },
@@ -4672,12 +4672,13 @@
             null
           ]
         }
-      ]
+      ],
+      "zoom": 1
     }
   ],
-  "active": "xf9nkrz",
+  "active": "dvjnfok",
   "lang": "zh-TW",
-  "zoom": 1.12,
+  "zoom": 1,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -4747,5 +4748,6 @@
   ],
   "seededPools": true,
   "seededStarters": true,
-  "seededOoyama2": true
+  "seededOoyama2": true,
+  "seededOoyamaOrder": true
 }
