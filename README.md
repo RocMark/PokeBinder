@@ -171,16 +171,16 @@ node server.cjs          # http://localhost:4173
 
 ## 本機當 SSOT：兩邊怎麼對齊
 
-本機（你的瀏覽器）是唯一真相源， 是推出去的快照。
+本機（你的瀏覽器）是唯一真相源，`data/binder.json` 是推出去的快照。
 
 | 方向 | 怎麼做 |
 |---|---|
-| 本機 → repo | 用  編輯會自動寫回 ；或漢堡選單「匯出 JSON」→ 改名  蓋掉。接著  |
-| repo → 任何瀏覽器 | 第一次開啟就自動吃 ；已經有資料的瀏覽器按漢堡選單「⟳ 從快照重載」強制覆蓋 |
-| 另一台電腦匯入 | 漢堡選單「匯入 JSON」選  也可以 |
+| 本機 → repo | 用 `node server.cjs` 編輯會自動寫回 `data/binder.json`；或漢堡選單「匯出 JSON」→ 改名成 `binder.json` 蓋掉。接著 `git add -A && git commit -m "chore: 更新快照" && git push` |
+| repo → 任何瀏覽器 | 第一次開啟就自動載入 `data/binder.json`；已經有資料的瀏覽器按漢堡選單「⟳ 從快照重載」強制覆蓋 |
+| 另一台電腦 | 漢堡選單「匯入 JSON」選 `data/binder.json` 也可以 |
 
 - 線上編輯頁的改動只存在訪客自己的瀏覽器，**不會**回寫 repo
--  與  是兩份獨立 localStorage，固定用一邊
+- `file://` 與 `http://localhost:4173` 是兩份獨立 localStorage，固定用一邊
 - 「⟳ 從快照重載」會蓋掉未推上去的本機改動，按之前先確認已 push
 
 ## 發佈到 GitHub Pages
