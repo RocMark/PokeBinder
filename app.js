@@ -613,6 +613,22 @@ function renderSpread() {
   applyZoom();
 }
 
+/* ---------- 預覽模式：藏掉卡池與編輯工具，只留卡冊 ---------- */
+let previewMode = localStorage.getItem('pkmn-preview-mode') === '1';
+function applyPreviewMode() {
+  document.body.classList.toggle('preview-mode', previewMode);
+  $('#btnPreviewMode').textContent = previewMode ? '✎ 編輯模式' : '👁 預覽模式';
+  $('#btnPreviewMode').classList.toggle('primary', previewMode);
+}
+function setPreviewMode(on) {
+  previewMode = on;
+  localStorage.setItem('pkmn-preview-mode', on ? '1' : '0');
+  applyPreviewMode();
+  render();
+  requestAnimationFrame(zoomToFit);      // 版面寬度變了，重新套符合視窗
+}
+$('#btnPreviewMode').onclick = () => setPreviewMode(!previewMode);
+
 /* ---------- 縮放 ---------- */
 /* 縮放比例每本卡冊各自記住（沒設過的才套「符合視窗」） */
 function curZoom() {
@@ -741,7 +757,7 @@ function pageEl(page, index) {
 function cardEl(code, origin) {
   const c = card(code);
   const d = el('div', 'card');
-  d.draggable = true;
+  d.draggable = !previewMode;          // 預覽模式不給拖
   d.dataset.code = code;
   if (selected === code) d.classList.add('sel');
   if (c.status === 'wanted') d.classList.add('wanted');
@@ -1248,7 +1264,11 @@ function bindersWith(code) {
 function closePreview() { $('#preview').hidden = true; pvCode = null; }
 
 $('#preview').addEventListener('click', ev => { if (ev.target === $('#preview')) closePreview(); });
-window.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePreview(); });
+window.addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape') return;
+  if (!$('#preview').hidden) closePreview();     // 先關大圖
+  else if (previewMode) setPreviewMode(false);   // 再離開預覽模式
+});
 
 /* 圖片：滾輪縮放、拖曳移動、雙擊還原 */
 (() => {
@@ -1466,10 +1486,12 @@ function flip(dir) {
 }
 
 function animateFlip({ node, rect }, dir) {
+  const z = curZoom();
   node.classList.add('flip-clone');
-  node.style.left = rect.left + 'px';
-  node.style.top = rect.top + 'px';
-  node.style.zoom = curZoom();                   // 和畫面同一個縮放
+  // CSS zoom 會把 left/top 一起放大，所以座標要先除回去才對得準
+  node.style.left = (rect.left / z) + 'px';
+  node.style.top = (rect.top / z) + 'px';
+  node.style.zoom = z;
   node.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
   document.body.appendChild(node);
 
@@ -1929,6 +1951,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
+applyPreviewMode();
 render();
 // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
 requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));

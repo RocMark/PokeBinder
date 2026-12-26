@@ -233,8 +233,9 @@ function flip(dir) {
 }
 function animateFlip({ node, rect }, dir) {
   node.classList.add('flip-clone');
-  node.style.left = rect.left + 'px';
-  node.style.top = rect.top + 'px';
+  // CSS zoom 會把 left/top 一起放大，座標要先除回去
+  node.style.left = (rect.left / zoom) + 'px';
+  node.style.top = (rect.top / zoom) + 'px';
   node.style.zoom = zoom;
   node.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
   document.body.appendChild(node);

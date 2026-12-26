@@ -87,6 +87,27 @@ main{
   height:calc(100% - 56px);
 }
 
+/* ---------- 預覽模式：只留卡冊 ---------- */
+body.preview-mode main{grid-template-columns:1fr}
+body.preview-mode .pool-panel,
+body.preview-mode #resizer,
+body.preview-mode .lay-ctl,
+body.preview-mode #btnAddPage,
+body.preview-mode #btnDelPage,
+body.preview-mode .fill-ctl,
+body.preview-mode .binder-switch .ghost,
+body.preview-mode #btnExportCodes,
+body.preview-mode #btnExport,
+body.preview-mode .btn.file,
+body.preview-mode #btnReset,
+body.preview-mode .page-meta .pmove,
+body.preview-mode .page-meta .pcopy,
+body.preview-mode .pager .divider{display:none}
+body.preview-mode .page-meta .ptitle{
+  border:0;pointer-events:none;color:var(--accent-2);
+}
+body.preview-mode .card{cursor:zoom-in}
+
 /* 側邊欄寬度拖曳 */
 .resizer{
   cursor:col-resize;background:var(--line);
