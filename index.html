@@ -14,6 +14,7 @@
     <h1>寶可夢卡冊</h1>
   </div>
 
+  <button id="btnDrawer" class="btn drawer-toggle" title="開關卡池清單">☰</button>
   <select id="ctxSelect" class="binder-top" title="切換卡冊／卡池：選卡冊看卡冊，選卡池看整個卡池"></select>
   <input id="ctxName" class="ctx-name" title="改名：直接改目前卡冊或卡池的名稱" spellcheck="false">
   <span class="mode-switch">
@@ -33,14 +34,21 @@
       <div class="nav-sec">
         <span class="nav-title">卡冊</span>
         <div class="nav-row">
-          <button id="btnBinderUp" class="btn ghost" title="這本往前排">▲</button>
-          <button id="btnBinderDown" class="btn ghost" title="這本往後排">▼</button>
-          <button id="btnRenameBinder" class="btn ghost" title="重新命名">✎ 改名</button>
+          <button id="btnBinderUp" class="btn ghost" title="這本往前排">▲ 前移</button>
+          <button id="btnBinderDown" class="btn ghost" title="這本往後排">▼ 後移</button>
           <button id="btnDeleteBinder" class="btn ghost danger" title="刪除卡冊">🗑 刪除</button>
         </div>
         <div class="nav-row">
-          <button class="btn ghost" data-newbinder="2x2">＋ 2×2 卡冊</button>
-          <button class="btn ghost" data-newbinder="3x3">＋ 3×3 卡冊</button>
+          <button class="btn ghost" data-newbinder="2x2">＋ 新增 2×2 卡冊</button>
+          <button class="btn ghost" data-newbinder="3x3">＋ 新增 3×3 卡冊</button>
+        </div>
+      </div>
+
+      <div class="nav-sec">
+        <span class="nav-title">卡池</span>
+        <div class="nav-row">
+          <button id="btnNewPool" class="btn ghost">＋ 新增卡池</button>
+          <button id="btnDeletePool" class="btn ghost danger">🗑 刪除這個卡池</button>
         </div>
       </div>
 
@@ -56,11 +64,6 @@
       <div class="nav-sec">
         <span class="nav-title">資料</span>
         <div class="nav-row">
-          <button id="btnDrawer" class="btn">☰ 卡池</button>
-          <a id="lnkView" class="btn" href="view.html">🔗 唯讀頁</a>
-          <button id="btnExportCodes" class="btn">匯出待抓清單</button>
-        </div>
-        <div class="nav-row">
           <button id="btnExport" class="btn">匯出 JSON</button>
           <label class="btn file">匯入 JSON<input type="file" id="fileImport" accept="application/json" hidden></label>
           <button id="btnReset" class="btn danger">清空</button>
@@ -74,15 +77,8 @@
   <aside class="pool-panel">
     <div class="pool-head">
       <div class="pool-pick">
-        <label class="pick-lbl">卡冊</label>
-        <select id="binderSelectSide" title="切換目前編輯的卡冊"></select>
-      </div>
-      <div class="pool-pick">
         <label class="pick-lbl">卡池</label>
         <select id="poolSelect" title="這份清單要看哪個卡池"></select>
-        <button id="btnNewPool" class="btn ghost tiny" title="新增卡池">＋</button>
-        <button id="btnRenamePool" class="btn ghost tiny" title="重新命名這個卡池">✎</button>
-        <button id="btnDeletePool" class="btn ghost tiny danger" title="刪除這個卡池（卡片回主卡池）">🗑</button>
       </div>
       <div class="tabs" id="poolTabs">
         <button class="tab on" data-tab="all">全部 <span class="count" data-c="all">0</span></button>

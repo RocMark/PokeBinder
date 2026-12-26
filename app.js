@@ -1214,17 +1214,6 @@ function renderPool() {
 
   if (!state.pools.some(p => p.id === curPool) && curPool !== 'all') curPool = 'all';
 
-  // 側邊欄的卡冊選單（跟 topbar 連動）
-  const bsel = $('#binderSelectSide');
-  bsel.innerHTML = state.binders
-    .map(b => `<option value="${b.id}" ${b.id === state.active ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
-  bsel.onchange = e => {
-    state.active = e.target.value;
-    if (galleryMode) { galleryMode = false; localStorage.setItem('pkmn-gallery', '0'); applyGalleryMode(); }
-    render();
-    requestAnimationFrame(fitIfUnset);
-  };
-
   // 側邊欄的卡池選單（只換左側清單，不會切到卡池瀏覽）
   const psel = $('#poolSelect');
   const pc = {};
@@ -2038,11 +2027,6 @@ function moveBinder(dir) {
 $('#btnBinderUp').onclick = () => moveBinder(-1);
 $('#btnBinderDown').onclick = () => moveBinder(1);
 
-$('#btnRenameBinder').onclick = () => {
-  const b = binder();
-  const n = prompt('改名', b.name);
-  if (n) { b.name = n; render(); }
-};
 $('#btnDeleteBinder').onclick = () => {
   if (state.binders.length <= 1) return toast('至少要留一本卡冊');
   const b = binder();
@@ -2268,12 +2252,6 @@ $('#btnNewPool').onclick = () => {
   localStorage.setItem('pkmn-cur-pool', curPool);
   render();
 };
-$('#btnRenamePool').onclick = () => {
-  const p = state.pools.find(x => x.id === curPool);
-  if (!p) return toast('先選一個卡池');
-  const n = prompt('卡池改名', p.name);
-  if (n) { p.name = n.trim(); render(); }
-};
 $('#btnDeletePool').onclick = () => {
   const p = state.pools.find(x => x.id === curPool);
   if (!p) return toast('先選一個卡池');
@@ -2296,23 +2274,6 @@ $('#btnShowPlaced').onclick = () => {
 };
 
 /* ---------- 匯出 / 匯入 ---------- */
-$('#btnExportCodes').onclick = () => {
-  const lines = Object.values(state.cards)
-    .filter(c => !(DB[c.code] && DB[c.code].img))
-    .map(c => [
-      c.code,
-      c.srcVer || '',
-      c.number || c.ja || c.zh || '',
-      c.rarity || '',
-      c.lang || 'ja',
-      (c.labels || []).join('+'),
-      c.status || 'owned',
-    ].join(','));
-  if (!lines.length) return toast('沒有待抓的卡');
-  download('codes.txt',
-    '# code,ver,query,rarity,lang,labels,status\n' + lines.join('\n') + '\n', 'text/plain');
-  toast(`匯出 ${lines.length} 張待抓`);
-};
 $('#btnExport').onclick = () =>
   download('binder-export.json', JSON.stringify(state, null, 2), 'application/json');
 $('#fileImport').onchange = e => {
