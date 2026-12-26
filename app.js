@@ -16,9 +16,6 @@ const SEED_LABELS = [
   { id: 'pokemonGo', name: '寶可夢GO',  color: '#4fa3ff' },
   { id: 'ar',        name: '異圖',      color: '#9b7bff' },
   { id: 'p30',       name: '30th皮卡丘', color: '#ffe066' },
-  { id: 'g2hyogonosuke', name: '第2組 HYOGONOSUKE', color: '#ff7ab6' },
-  { id: 'g3teeziro',     name: '第3組 Teeziro',     color: '#4ad6a8' },
-  { id: 'secretStairway', name: 'Secret Stairway',  color: '#b08cff' },
   { id: 'vunion',    name: 'V-UNION',  color: '#ffb703' },
   { id: 'notFound',  name: '找不到',    color: '#ff6b6b' },
 ];
@@ -180,6 +177,27 @@ function seedP30Binder(s) {
   return s;
 }
 
+/* 一次性：徹底移除三個組圖標籤（頁面本身已經是分組，標籤多餘），卡片其他欄位不動 */
+function dropGroupLabels(s) {
+  if (s.groupLabelsGone) return s;
+  s.groupLabelsGone = true;
+  const ids = ['g2hyogonosuke', 'g3teeziro', 'secretStairway'];
+  s.labels = (s.labels || []).filter(l => !ids.includes(l.id));
+  Object.values(s.cards || {}).forEach(c => {
+    if (c.labels) c.labels = c.labels.filter(x => !ids.includes(x));
+  });
+  return s;
+}
+
+/* 一次性：把「當前卡冊」排到最前面 */
+function liftCurrentBinder(s) {
+  if (s.liftedCurrent) return s;
+  s.liftedCurrent = true;
+  const i = (s.binders || []).findIndex(b => b.name === '當前卡冊');
+  if (i > 0) s.binders.unshift(s.binders.splice(i, 1)[0]);
+  return s;
+}
+
 /* 一次性：把已知繪師填進卡片（組圖卡冊的前兩頁就是依繪師分的） */
 function seedArtists(s) {
   if (s.seededArtists2) return s;
@@ -248,14 +266,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  }))));
+  }))))));
 }
 function load() {
   try {
@@ -292,7 +310,7 @@ function load() {
     s.deleted = s.deleted || [];
     mergeDB(s.cards, s.deleted);
     ensureLabels(s);
-    return seedArtists(seedGroupBinder(seedP30Binder(s)));
+    return liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();
@@ -1380,6 +1398,18 @@ document.querySelectorAll('[data-newbinder]').forEach(btn => {
     render();
   };
 });
+/* 卡冊排序：這本往前／往後移一格 */
+function moveBinder(dir) {
+  const i = state.binders.findIndex(b => b.id === binder().id);
+  const to = i + dir;
+  if (i < 0 || to < 0 || to >= state.binders.length) return;
+  state.binders.splice(to, 0, state.binders.splice(i, 1)[0]);
+  render();
+  toast(`已移到第 ${to + 1} 本`);
+}
+$('#btnBinderUp').onclick = () => moveBinder(-1);
+$('#btnBinderDown').onclick = () => moveBinder(1);
+
 $('#btnRenameBinder').onclick = () => {
   const b = binder();
   const n = prompt('改名', b.name);

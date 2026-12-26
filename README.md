@@ -1,92 +1,81 @@
-# 寶可夢卡冊 Binder（本機版）
+# PokeBinder — 寶可夢卡冊
 
-純靜態網頁 + 一支 Node 抓圖腳本。資料存瀏覽器 localStorage，圖片存本機 `images/`。
+本機／GitHub Pages 都能跑的寶可夢卡牌收藏卡冊。純靜態網頁，資料存瀏覽器 localStorage，
+卡圖由一支 Node 腳本從[遊遊亭](https://yuyu-tei.jp/)低速抓取後存在 `images/`。
 
-## 開啟
-
-直接按兩下 `index.html`（file:// 就能跑，不用起 server）。
+| 頁面 | 用途 |
+|---|---|
+| `index.html` | 編輯頁。整理卡冊、拖放、標籤、篩選。資料存在**你自己的瀏覽器**裡 |
+| `view.html` | 唯讀瀏覽頁。讀 `data/binder.json` 快照，給別人看，不能改 |
 
 ## 功能
 
 | 區塊 | 能做什麼 |
 |---|---|
-| 卡冊 | 多本切換、改名、刪除；左右跨頁 spread；**一本一種尺寸**（2×2 或 3×3），新卡冊預設 20 頁 |
-| 頁面 | 每頁可命名、顯示已放張數、新增／刪除 |
-| 翻頁 | 上下頁鈕、**點兩側空白**、觸控板左右滑／Shift+滾輪、←→ 方向鍵；附翻頁動畫 |
+| 卡冊 | 多本切換、改名、刪除、**▲▼ 調整排序**；一本一種尺寸（2×2／3×3），新卡冊預設 20 頁 |
+| 頁面 | 每頁可命名、顯示已放張數、`‹ ›` 搬動整頁、新增／刪除 |
+| 翻頁 | 上下頁鈕、**點兩側空白**、觸控板左右滑／Shift+滾輪、←→ 方向鍵；附 3D 翻頁動畫 |
 | 縮放 | 滑桿、＋／−、Ctrl+滾輪、Ctrl+`+`／`-`／`0`、「符合視窗」；比例會存檔 |
-| 拖放 | 卡池↔格子、格子↔格子（自動交換）、拖回卡池＝移除 |
-| 卡池 | 三個分頁：全部 / 已有 / 想要；搜尋；三組篩選；分組 |
-| 篩選 | 標籤／屬性／稀有度三組。點一下＝只看、再點＝隱藏、第三下＝取消，可跨組疊加 |
-| 分組 | 不分組 / 依 set / 依標籤 / 依屬性 / 依狀態 / 依語言 / 依稀有度；群組標題可收合 |
-| 填入本冊 | 選一個標籤，一鍵把該標籤的卡依 set＋卡號順序排滿整本 |
-| 屬性 | 草火水雷超鬥惡鋼龍妖無＋訓練家／能量。遊遊亭沒有這欄，點卡片在右下面板選 |
-| 稀有度 | 直接用抓回來的資料自動產生標籤與篩選，不用手設 |
-| 想要清單 | 卡片標 `想要` 後灰階＋斜紋顯示，一樣能拖進卡冊占位 |
-| 標籤 | 預設 `球閃` `寶可夢GO` `異圖` `30th皮卡丘`，可自訂名稱與顏色 |
-| 語言 | 卡名顯示「繁中優先 / 日文優先」，卡片右上角標 `繁中` / `日版` |
-| 匯出入 | 整份 JSON 備份；`匯出待抓清單` 產生 `codes.txt` |
+| 拖放 | 卡池↔格子、格子↔格子（自動交換）、拖回卡池＝移除；觸控長按可拖 |
+| 卡池 | 全域共用目錄，每本卡冊看到的都一樣；已放進本冊的預設隱藏，可一鍵顯示 |
+| 篩選 | 標籤（三態：只看／隱藏／取消）＋ 所在卡冊 ＋ 屬性 ＋ 稀有度，可疊加 |
+| 搜尋＝新增 | 搜尋框查不到時按 Enter 直接建卡，進「待抓圖」清單 |
+| 長按預覽 | 大圖滾輪縮放、拖曳移動；英／日／繁中名與代碼、繪師點一下即複製 |
+| 複製分身 | 同一張卡的不同版本（C、C-球閃…）共用同一張圖 |
+| 想要清單 | 卡片標「想要」後灰階＋斜紋顯示，一樣能拖進卡冊占位 |
+| 側邊欄 | 中間那條可拖曳調整寬度（雙擊還原） |
 
-## 繁中版（F）怎麼處理
+## 卡圖抓取
 
-set 代碼結尾 `F` = 繁中版（例：`sv11W F 014`、`m2aF020`）。遊遊亭只賣日版，
-所以繁中卡**用同號日版圖代用**，卡片仍標記為 `繁中`，detail 面板會列出實際圖源。
+### 加卡 → 抓圖
 
-## 加卡 → 抓圖 流程
-
-1. 在卡冊左側「新增卡片代碼」把卡加進卡池（先是 placeholder）。
-2. 編輯 `codes.txt`，一行一張：
-
-   ```
-   code,ver,query,rarity,lang,labels,status
-   m2a-ar-psyduck,m2a,コダック,AR,ja,ar,owned
-   sv11w-f-014,sv11w,014,,zh-TW,ball,owned
-   m6a-017,m6a,017,,ja,p30,wanted
-   ```
-
-   | 欄位 | 意思 |
-   |---|---|
-   | `code` | 卡冊內部識別名，同時是圖檔名（`images/<code>.jpg`） |
-   | `ver` | 遊遊亭日版 set slug，數字自動補零（`m2a`→`m02a`、`sm9a`→`sm09a`、`sv4k`→`sv04k`） |
-   | `query` | 卡號（`089`）或日文卡名（`コダック`） |
-   | `rarity` | `AR` / `SAR` / `SR` / `MUR` / `RR`…（可留空；填了會先在該稀有度內比對） |
-   | `lang` | `ja` 日版 / `zh-TW` 繁中版（只影響標記，不影響圖源） |
-   | `labels` | 標籤 id，多個用 `+` 串（見下表） |
-   | `status` | `owned` 已有 / `wanted` 想要 |
-   | `zh` | 繁中卡名（可空；抓圖用不到，只用於顯示） |
-
-   內建標籤 id：
-
-   | id | 顯示名 |
-   |---|---|
-   | `ball` | 球閃 |
-   | `pokemonGo` | 寶可夢GO |
-   | `ar` | 異圖 |
-   | `p30` | 30th皮卡丘 |
-   | `g2hyogonosuke` | 第2組 HYOGONOSUKE |
-   | `g3teeziro` | 第3組 Teeziro |
-   | `secretStairway` | Secret Stairway |
-
-   `cards.js` 是卡池的來源——抓到的卡會自動出現在卡池，不必手動在 UI 再加一次。
-
-3. 抓圖：
+1. 在卡冊搜尋框輸入代碼（例：`sv11W F 014 ball`），查不到時按 Enter 建卡。
+2. 側邊欄「待抓圖」按「複製 codes.txt 行」，貼進 `codes.txt`。
+3. 跑抓圖：
 
    ```bash
    node fetch-cards.mjs
    ```
 
-4. 重整 `index.html`，placeholder 自動換成實圖。
+4. 補三語名與屬性：
 
-## 腳本指令
+   ```bash
+   node enrich-names.mjs
+   ```
+
+5. 重整 `index.html`，placeholder 自動換成實圖。
+
+### codes.txt 欄位
+
+```
+code,ver,query,rarity,lang,labels,status,zh
+m2a-ar-psyduck,m2a,コダック,AR,ja,ar,owned,
+sv11w-f-014,sv11w,014,,zh-TW,ball,owned,
+sm10a-10040,sm10a,cid:10040,,ja,,owned,
+```
+
+| 欄位 | 意思 |
+|---|---|
+| `code` | 卡冊內部識別名，同時是圖檔名（`images/<code>.jpg`） |
+| `ver` | 遊遊亭日版 set slug，數字自動補零（`m2a`→`m02a`、`sm9a`→`sm09a`、`sv4k`→`sv04k`） |
+| `query` | 卡號（`089`）、日文卡名（`コダック`）或 `cid:10040`（直接用卡片頁網址的 id） |
+| `rarity` | `AR` / `SAR` / `SR` / `RR`…（可留空） |
+| `lang` | `ja` 日版 / `zh-TW` 繁中版（只影響標記，不影響圖源） |
+| `labels` | 標籤 id，多個用 `+` 串 |
+| `status` | `owned` 已有 / `wanted` 想要 |
+| `zh` | 繁中卡名（可空） |
+
+### 腳本指令
 
 | 指令 | 用途 |
 |---|---|
 | `node fetch-cards.mjs` | 依 `codes.txt` 抓圖（已有圖自動跳過） |
 | `node fetch-cards.mjs --inspect` | 只比對、印命中結果，不下載 |
-| `node fetch-cards.mjs --list m2a` | 印出整個 set 的卡號／稀有度／卡名（查卡號用） |
+| `node fetch-cards.mjs --list m2a` | 印出整個 set 的卡號／稀有度／卡名 |
 | `node fetch-cards.mjs --force` | 已有圖也重抓 |
-| `node fetch-cards.mjs --refresh` | 忽略 set 頁快取重抓清單 |
+| `node enrich-names.mjs` | 用 PokeAPI 補英／日／繁中名與屬性 |
 
-## 防封設計
+### 防封設計
 
 | 機制 | 值 |
 |---|---|
@@ -95,38 +84,77 @@ set 代碼結尾 `F` = 繁中版（例：`sv11W F 014`、`m2aF020`）。遊遊�
 | 429 / 5xx | 指數退避 10s → 20s → 40s → 80s，最多 4 次 |
 | 續跑 | 已下載的圖跳過，不重打 |
 | set 清單快取 | `.cache/<ver>.html`，7 天內不重抓 |
-| Header | 正常瀏覽器 UA + Referer + `Accept-Language: ja` |
 
-實測一張卡只花 2 個 request（set 頁已快取時只花 1 個圖片 request）。
+### set slug
 
-## set slug 規則
+- 數字補成 2 位：`m2a`→`m02a`、`sm9a`→`sm09a`、`sv4k`→`sv04k`；已 2 位的不動。
+- 已驗證：`m01l m01s m02 m02a m03 m04 m05 m06 m06a m07 s04a s08 s09a s10b s11a s12a
+  sm09a sm10a sv01s sv01v sv02d sv04k sv05m sv07 sv08a sv10 sv11b sv11w`
+- PROMO 另立 slug：`svpromo-200`（SV-P）、`mpromo-200`（M-P），沒有清單頁，腳本會自動改用搜尋頁。
+- slug 打錯時遊遊亭會 fallback 成別的 set 頁，腳本偵測得到，會把卡標成「找不到」而不是抓錯圖。
+- 日版沒有單獨 `SV1`，分成 `sv01s`（朱ex）與 `sv01v`（紫ex）。繁中 Asia set（`AS5a`）無日版對應。
 
-- 數字補成 2 位：`m2a`→`m02a`、`sm9a`→`sm09a`、`sv4k`→`sv04k`；已 2 位的不動（`sv11w`、`s10b`）。
-- 已驗證可用：`m01l` `m01s` `m02` `m02a` `m03` `m04` `m05` `m06` `m06a` `m07`
-  `s04a` `s08` `s09a` `s10b` `s11a` `s12a` `sm09a` `sv01s` `sv02d` `sv04k` `sv05m`
-  `sv07` `sv08a` `sv10` `sv11b` `sv11w`
-- PROMO 另立一套 slug：`svpromo-200`（SV-P）、`mpromo-200`（M-P），直接寫完整 slug。
-  PROMO 沒有 set 清單頁，腳本會自動退回搜尋頁比對。
-- slug 打錯時遊遊亭不會回 404，而是 fallback 成別的 set 頁 —— 腳本會偵測到並報
-  「set 在遊遊亭不存在」，不會抓到錯卡。
-- 繁中 Asia set（如 `AS5a`）日版無對應 slug，抓不到。
-- 日版沒有單獨的 `SV1`，分成 `sv01s`（朱ex）與 `sv01v`（紫ex）。
+## 發佈到 GitHub Pages
 
-## 抓不到的卡
+### 前置條件
 
-抓不到時不會從卡池消失 —— 會寫成一張**沒有圖的空卡**，紅色虛線框＋`找不到`徽章，
-並自動掛上 `notFound` 標籤。detail 面板會寫出原因（set 查無／卡號比對不到／HTTP 錯誤）。
-用卡池「依標籤」分組就能把它們一次撈出來處理。修好 `codes.txt` 的 `ver` 或 `query`
-後重跑 `node fetch-cards.mjs`，抓到圖就會自動轉成正常卡。
+- repo 已推上 GitHub（`https://github.com/RocMark/PokeBinder`）
+- repo 必須是 **Public**（Private 要 GitHub Pro 才能開 Pages）
+
+### 步驟
+
+1. 開啟 `https://github.com/RocMark/PokeBinder/settings/pages`
+2. **Source** 選 `Deploy from a branch`
+3. **Branch** 選 `main`、資料夾選 `/ (root)`，按 **Save**
+4. 等 1–2 分鐘，頁面上方會出現綠色框：
+   `Your site is live at https://rocmark.github.io/PokeBinder/`
+5. 驗證兩個網址：
+
+   | 網址 | 預期 |
+   |---|---|
+   | `https://rocmark.github.io/PokeBinder/` | 編輯頁，卡池 110+ 張，可拖放（改動只存在訪客自己的瀏覽器） |
+   | `https://rocmark.github.io/PokeBinder/view.html` | 唯讀頁，右上有「唯讀瀏覽」徽章，不能編輯 |
+
+> 部署狀態可在 repo 的 **Actions** 分頁看（`pages build and deployment`）。綠勾＝完成。
+
+### 更新唯讀頁的內容
+
+`view.html` 讀的是 `data/binder.json` 快照，不會自動跟著你本機的編輯跑。要更新：
+
+1. 編輯頁右上按 **匯出 JSON** → 下載 `binder-export.json`
+2. 改名成 `binder.json`，蓋掉 `data/binder.json`
+3. 推上去：
+
+   ```bash
+   git add data/binder.json
+   git commit -m "chore: 更新卡冊快照"
+   git push
+   ```
+
+### 本機預覽唯讀頁
+
+`view.html` 用 `fetch()` 讀 JSON，`file://` 會被瀏覽器擋。本機看要起一個 server：
+
+```bash
+npx serve .
+# 然後開 http://localhost:3000/view.html
+```
 
 ## 檔案
 
 | 檔案 | 作用 |
 |---|---|
-| `index.html` / `style.css` / `app.js` | 卡冊 UI |
+| `index.html` / `style.css` / `app.js` | 編輯頁 |
+| `view.html` / `view.js` | 唯讀瀏覽頁 |
+| `data/binder.json` | 唯讀頁讀的卡冊快照 |
 | `fetch-cards.mjs` | 遊遊亭抓圖 |
-| `codes.txt` | 待抓清單（卡冊可按「匯出待抓清單」產生） |
-| `cards.js` | 腳本產出，UI 自動吃（`window.CARD_DB`） |
-| `cards.json` | 同上，給其他工具用 |
+| `enrich-names.mjs` | PokeAPI 補三語名與屬性 |
+| `codes.txt` | 待抓清單 |
+| `cards.js` / `cards.json` | 腳本產出的卡片資料（UI 自動吃 `window.CARD_DB`） |
 | `images/` | 卡圖 |
-| `.cache/` | set 頁快取 |
+| `.cache/` | set 頁與 PokeAPI CSV 快取（不進 git） |
+
+## 授權與資料來源
+
+卡圖版權屬 ©Pokémon / Nintendo / Creatures / GAME FREAK，圖片抓自遊遊亭商品頁，僅供個人收藏管理使用。
+多語名稱與屬性資料來自 [PokeAPI](https://pokeapi.co/)。
