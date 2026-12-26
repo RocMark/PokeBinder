@@ -272,6 +272,39 @@ function seedStarterPages(s) {
   return s;
 }
 
+/* 一次性：大山卡池改名、清掉舊版卡表、建「大山 OOYAMA」卡冊並依 set／卡號排好 */
+function seedOoyama(s) {
+  if (s.seededOoyama2) return s;
+  s.seededOoyama2 = true;
+
+  const pool = (s.pools || []).find(p => p.id === 'oyama');
+  if (pool) pool.name = '大山 OOYAMA';
+
+  // 舊版大山卡（代碼不是 oy- 開頭、也已從 cards.js 移除）直接刪掉
+  Object.entries(s.cards).forEach(([code, c]) => {
+    if (c.pool === 'oyama' && !code.startsWith('oy-') && !DB[code]) {
+      delete s.cards[code];
+      s.deleted = [...new Set([...(s.deleted || []), code])];
+      s.binders.forEach(b => b.pages.forEach(p =>
+        p.slots.forEach((x, i) => { if (x === code) p.slots[i] = null; })));
+    }
+  });
+
+  const codes = Object.keys(s.cards)
+    .filter(c => s.cards[c].pool === 'oyama')
+    .sort((a, b) => sortKeyOf(a, s.cards).localeCompare(sortKeyOf(b, s.cards)));
+  if (!codes.length) return s;
+
+  let b = s.binders.find(x => x.name === '大山 OOYAMA');
+  if (!b) { b = newBinder('大山 OOYAMA', '3x3'); s.binders.push(b); }
+  b.layout = '3x3';
+  while (b.pages.length < DEFAULT_PAGES) b.pages.push(newPage('3x3', `第 ${b.pages.length + 1} 頁`));
+  const n = slotCount('3x3');
+  b.pages.forEach(p => p.slots = new Array(n).fill(null));
+  codes.forEach((c, i) => { b.pages[Math.floor(i / n)].slots[i % n] = c; });
+  return s;
+}
+
 /* 一次性：把已知繪師填進卡片（組圖卡冊的前兩頁就是依繪師分的） */
 function seedArtists(s) {
   if (s.seededArtists2) return s;
@@ -340,14 +373,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  }))))))));
+  })))))))));
 }
 function load() {
   try {
@@ -385,7 +418,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))));
+    return seedOoyama(seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();

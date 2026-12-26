@@ -75,6 +75,63 @@ sm10a-10040,sm10a,cid:10040,,ja,,owned,
 | `node fetch-cards.mjs --force` | 已有圖也重抓 |
 | `node enrich-names.mjs` | 用 PokeAPI 補英／日／繁中名與屬性 |
 
+## 繪師卡表抓取（artofpkm.com）
+
+抓某個繪師畫過的全部卡，輸出 JSON。資料源是 [The Art of Pokémon](https://www.artofpkm.com/)。
+
+```bash
+npm i playwright-core                      # 只裝 driver，不下載 chromium
+node fetch-illustrator.mjs ooyama          # → data/illustrator-ooyama.json
+```
+
+| 指令 | 用途 |
+|---|---|
+| `node fetch-illustrator.mjs <slug>` | 抓該繪師全部卡 → `data/illustrator-<slug>.json` |
+| `… --inspect` | 只印頁面結構＋存整頁 HTML 到 `.cache/`，不寫結果（版面改了用這個調） |
+| `… --headless` | 無頭跑（profile 已有 Cloudflare clearance 才會過） |
+| `… --lang en` | 切語言（預設 `ja`，影響 `nativeName`） |
+| `… --out foo.json` | 自訂輸出檔 |
+
+slug 就是網址最後一段：`https://www.artofpkm.com/illustrators/ooyama` → `ooyama`。
+
+### 為什麼要開瀏覽器
+
+artofpkm 掛 Cloudflare challenge，`fetch()`／`curl` 一律 403（回的是挑戰頁）。
+腳本用 `playwright-core` 開**本機已安裝的 Chrome**（`channel: 'chrome'`），
+profile 存在 `.cache/pw-artofpkm/`，clearance cookie 會留著。
+第一次用 headed 跑（必要時手動點一下挑戰框），之後才有機會 `--headless`。
+
+### 輸出格式
+
+```jsonc
+{
+  "source": "https://www.artofpkm.com/illustrators/ooyama?lang=ja",
+  "illustrator": "ooyama",
+  "profile": {
+    "name": "OOYAMA", "nativeName": "大山功一",
+    "counts": { "cards": 76, "artwork": 16, "products": 1 },
+    "sections": [{ "name": "TCG", "count": 65 }, { "name": "Pocket", "count": 11 }]
+  },
+  "cardCount": 76,
+  "cards": [{
+    "url": "https://www.artofpkm.com/sets/626/card/27",
+    "setId": 626, "cardId": 27,
+    "name": "Cubchoo", "nativeName": "クマシュン", "nativeLang": "ja",
+    "number": "028/086",
+    "set": "Black Bolt",
+    "variant": "Poké Ball Mirror",      // 無變體時為 null
+    "section": "TCG",                   // TCG / Pocket
+    "img": "https://cdn.artofpkm.com/…",   // 全尺寸
+    "thumb": "https://cdn.artofpkm.com/…",
+    "width": 868, "height": 1212, "orientation": "portrait"
+  }]
+}
+```
+
+- `set` 取自 `data-lightbox-title`，不是取自卡片下方文字——**變體卡的下方文字只印變體名、不印 set**。
+- 少數推廣卡（trophy、Lucky Stadium 之類）沒有卡號，`number` 為 `null`。
+- 整頁是 server-render 全量輸出，沒有分頁或「載入更多」；抓到的張數會跟 `profile.counts.cards` 對帳，不符會警告。
+
 ### 防封設計
 
 | 機制 | 值 |
@@ -174,6 +231,7 @@ npx serve .
 | `view.html` / `view.js` | 唯讀瀏覽頁 |
 | `data/binder.json` | 唯讀頁讀的卡冊快照 |
 | `fetch-cards.mjs` | 遊遊亭抓圖 |
+| `fetch-illustrator.mjs` | artofpkm 繪師卡表 → JSON |
 | `enrich-names.mjs` | PokeAPI 補三語名與屬性 |
 | `codes.txt` | 待抓清單 |
 | `cards.js` / `cards.json` | 腳本產出的卡片資料（UI 自動吃 `window.CARD_DB`） |
