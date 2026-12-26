@@ -10,6 +10,7 @@ const DATA_URL = 'data/binder.json';
 
 let state = null;
 let zoom = 1;
+let zoomLocked = false;
 
 const $ = s => document.querySelector(s);
 const el = (t, c) => { const d = document.createElement(t); if (c) d.className = c; return d; };
@@ -57,6 +58,9 @@ function title(c) {
 }
 const binder = () => state.binders.find(b => b.id === state.active) || state.binders[0];
 const slotCount = l => (l === '2x2' ? 4 : 9);
+/* 窄螢幕一次只顯示一頁 */
+const isNarrow = () => window.innerWidth < 820;
+const pageStep = () => (isNarrow() ? 1 : 2);
 
 /* ---------- 載入快照 ---------- */
 async function boot() {
@@ -93,28 +97,32 @@ function render() {
 function renderSpread() {
   const b = binder();
   const total = b.pages.length;
+  const step = pageStep();
   if (b.cursor === undefined) b.cursor = 0;
-  if (b.cursor >= total) b.cursor = Math.max(0, total - 2);
-  if (b.cursor % 2 === 1) b.cursor -= 1;
+  if (b.cursor >= total) b.cursor = Math.max(0, total - step);
+  if (step === 2 && b.cursor % 2 === 1) b.cursor -= 1;
 
-  const left = b.pages[b.cursor], right = b.pages[b.cursor + 1];
+  const left = b.pages[b.cursor];
+  const right = step === 2 ? b.pages[b.cursor + 1] : null;
   $('#pageLabel').textContent = total ? `/ 共 ${total} 頁` : '尚無頁面';
 
   const jump = $('#pageJump');
   jump.innerHTML = b.pages.map((p, i) => {
-    const used = p.slots.filter(Boolean).length;
-    return `<option value="${i}">P${i + 1}　${esc(p.name || `第 ${i + 1} 頁`)}　(${used}/${p.slots.length})</option>`;
+    const nm = p.name && !/^第 \d+ 頁$/.test(p.name) ? `　${p.name}` : '';
+    return `<option value="${i}">第 ${i + 1} 頁${esc(nm)}</option>`;
   }).join('');
   jump.value = String(b.cursor);
-  jump.onchange = e => { const i = +e.target.value; b.cursor = i - (i % 2); renderSpread(); };
+  jump.onchange = e => { const i = +e.target.value; b.cursor = pageStep() === 2 ? i - (i % 2) : i; renderSpread(); };
 
   spread.innerHTML = '';
-  const body = el('div', 'binder-body');
+  const body = el('div', 'binder-body' + (step === 1 ? ' single' : ''));
   if (left) body.appendChild(pageEl(left, b.cursor));
-  const rings = el('div', 'rings');
-  for (let i = 0; i < 6; i++) rings.appendChild(el('div', 'ring'));
-  body.appendChild(rings);
-  body.appendChild(right ? pageEl(right, b.cursor + 1) : ghostPage(b.layout));
+  if (step === 2) {
+    const rings = el('div', 'rings');
+    for (let i = 0; i < 6; i++) rings.appendChild(el('div', 'ring'));
+    body.appendChild(rings);
+    body.appendChild(right ? pageEl(right, b.cursor + 1) : ghostPage(b.layout));
+  }
   spread.appendChild(body);
   applyZoom();
 }
@@ -219,7 +227,7 @@ function phBody(c) {
 /* ---------- 翻頁 ---------- */
 function flip(dir) {
   const b = binder();
-  const next = b.cursor + dir * 2;
+  const next = b.cursor + dir * pageStep();
   if (next < 0 || next >= b.pages.length) return false;
 
   const pages = spread.querySelectorAll('.binder-body .page');
@@ -250,7 +258,6 @@ function animateFlip({ node, rect }, dir) {
 /* ---------- 縮放 ---------- */
 function applyZoom() {
   spread.style.setProperty('--z', zoom);
-  $('#zoomRange').value = Math.round(zoom * 100);
   $('#zoomLabel').textContent = Math.round(zoom * 100) + '%';
 }
 function setZoom(z) { zoom = Math.min(2, Math.max(0.4, Math.round(z * 100) / 100)); applyZoom(); }
@@ -356,12 +363,15 @@ function toast(msg) {
 function wire() {
   $('#binderSelect').onchange = e => { state.active = e.target.value; render(); };
   $('#langSelect').onchange = e => { state.lang = e.target.value; render(); };
-  $('#btnPrev').onclick = () => flip(-1);
-  $('#btnNext').onclick = () => flip(1);
   $('#btnZoomIn').onclick = () => setZoom(zoom + 0.1);
   $('#btnZoomOut').onclick = () => setZoom(zoom - 0.1);
   $('#btnZoomReset').onclick = () => setZoom(1);
-  $('#zoomRange').oninput = e => setZoom(+e.target.value / 100);
+  $('#btnZoomLock').onclick = () => {
+    zoomLocked = !zoomLocked;
+    const b = $('#btnZoomLock');
+    b.textContent = zoomLocked ? '🔒' : '🔓';
+    b.classList.toggle('locked', zoomLocked);
+  };
   $('#btnZoomFit').onclick = () => {
     const body = spread.querySelector('.binder-body');
     if (!body) return;
@@ -389,8 +399,13 @@ function wire() {
 
   let wheelLock = 0;
   spread.addEventListener('wheel', ev => {
-    if (ev.ctrlKey) { ev.preventDefault(); setZoom(zoom + (ev.deltaY < 0 ? 0.1 : -0.1)); return; }
     const dx = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : (ev.shiftKey ? ev.deltaY : 0);
+    if (!dx) {                                   // 直向滾輪＝縮放（鎖住時不動）
+      if (zoomLocked) return;
+      ev.preventDefault();
+      setZoom(zoom + (ev.deltaY < 0 ? 0.1 : -0.1));
+      return;
+    }
     if (Math.abs(dx) < 12) return;
     ev.preventDefault();
     const now = Date.now();

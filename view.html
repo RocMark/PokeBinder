@@ -34,19 +34,17 @@
 <main class="view-main">
   <section class="stage">
     <div class="pager">
-      <button id="btnPrev" class="btn round">‹</button>
       <select id="pageJump" class="page-jump" title="跳到指定卡頁"></select>
-      <button id="btnNext" class="btn round">›</button>
       <span id="pageLabel" class="page-label">—</span>
 
       <span class="spacer"></span>
 
-      <div class="zoom-ctl" title="Ctrl + 滾輪也可縮放">
-        <button id="btnZoomOut" class="btn round">−</button>
-        <input id="zoomRange" type="range" min="40" max="200" step="5" value="100">
-        <button id="btnZoomIn" class="btn round">＋</button>
-        <button id="btnZoomReset" class="btn"><span id="zoomLabel">100%</span></button>
+      <div class="zoom-ctl" title="滾輪縮放（可用鎖頭鎖住）">
         <button id="btnZoomFit" class="btn">符合視窗</button>
+        <button id="btnZoomLock" class="btn round" title="鎖定縮放：鎖住後滾輪不會縮放">🔓</button>
+        <button id="btnZoomOut" class="btn round">−</button>
+        <button id="btnZoomReset" class="btn" title="回到 100%"><span id="zoomLabel">100%</span></button>
+        <button id="btnZoomIn" class="btn round">＋</button>
       </div>
     </div>
 

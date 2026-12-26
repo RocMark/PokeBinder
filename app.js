@@ -472,10 +472,6 @@ function renderPagerCtl() {
   const b = binder();
   document.querySelectorAll('.lay-ctl .lay').forEach(x =>
     x.classList.toggle('on', x.dataset.layout === b.layout));
-  const sel = $('#fillLabel');
-  const keep = sel.value;
-  sel.innerHTML = state.labels.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('');
-  if (keep && state.labels.some(l => l.id === keep)) sel.value = keep;
 }
 
 function renderLabelBar() {
@@ -577,26 +573,96 @@ function chip(l, state3) {
   return c;
 }
 
+/* 窄螢幕（手機）一次只顯示一頁，翻頁也改成一次一頁 */
+function isNarrow() { return window.innerWidth < 820; }
+function pageStep() { return isNarrow() ? 1 : 2; }
+
+/* 目前卡池 + 所有篩選條件（分頁／卡冊／標籤／屬性／稀有度／搜尋）後的卡片清單 */
+function filteredPoolCodes(placedNow = placedIn(binder())) {
+  const q = ($('#poolSearch').value || '').trim().toLowerCase();
+  let codes = poolCodes();
+
+  if (curPool !== 'all') codes = codes.filter(c => (state.cards[c].pool || 'main') === curPool);
+  if (!showPlaced && !galleryMode) codes = codes.filter(c => !placedNow.has(c));
+
+  const bfv = $('#binderFilter').value;
+  if (bfv) {
+    const here = binder().id;
+    codes = codes.filter(code => {
+      const inB = state.binders.filter(b => b.pages.some(p => p.slots.includes(code)));
+      if (bfv === 'none') return inB.length === 0;
+      if (bfv === 'any') return inB.length > 0;
+      if (bfv === 'other') return inB.some(b => b.id !== here);
+      return inB.some(b => b.id === bfv);
+    });
+  }
+  if (poolTab === 'owned' || poolTab === 'wanted')
+    codes = codes.filter(c => (state.cards[c].status === 'wanted') === (poolTab === 'wanted'));
+  if (poolTab === 'recent') {
+    // 有時間戳的照時間排；舊卡沒有時間戳，用加進卡池的先後順序倒著補
+    const order = Object.keys(state.cards);
+    const rank = c => order.indexOf(c);
+    codes = codes.slice().sort((a, b) => {
+      const ta = state.cards[a].addedAt || 0, tb = state.cards[b].addedAt || 0;
+      return tb - ta || rank(b) - rank(a);
+    }).slice(0, RECENT_LIMIT);
+  }
+  codes = codes.filter(code => {
+    const c = card(code);
+    return facetPass('label', c.labels || [])
+        && facetPass('type', c.type ? [c.type] : [])
+        && facetPass('rarity', c.rarity ? [c.rarity] : []);
+  });
+  if (q) codes = codes.filter(c => {
+    const d = card(c);
+    const labelNames = (d.labels || []).map(id => (labelOf(id) || {}).name || '').join(' ');
+    return `${c} ${d.ja} ${d.zh} ${d.en} ${d.set} ${d.number} ${d.rarity} ${d.artist} ${labelNames}`
+      .toLowerCase().includes(q);
+  });
+  return codes;
+}
+
+/* ---------- 卡池瀏覽：把目前卡池（含篩選）的卡全部攤開 ---------- */
+let galleryMode = localStorage.getItem('pkmn-gallery') === '1';
+function renderGallery() {
+  const codes = filteredPoolCodes();
+  $('#pageLabel').textContent = `${codes.length} 張`;
+  $('#pageJump').innerHTML = '<option>卡池瀏覽中</option>';
+
+  spread.innerHTML = '';
+  const wrap = el('div', 'gallery');
+  if (!codes.length) {
+    wrap.innerHTML = '<p class="hint">這個卡池／篩選條件下沒有卡片。</p>';
+  } else {
+    const grid = el('div', 'gallery-grid');
+    codes.forEach(c => grid.appendChild(cardEl(c, { from: 'gallery' })));
+    wrap.appendChild(grid);
+  }
+  spread.appendChild(wrap);
+}
+
 function renderSpread() {
+  if (galleryMode) return renderGallery();
   const b = binder();
   const total = b.pages.length;
-  if (b.cursor >= total) b.cursor = Math.max(0, total - (total % 2 === 0 ? 2 : 1));
-  if (b.cursor % 2 === 1) b.cursor -= 1;
+  const step = pageStep();
+  if (b.cursor >= total) b.cursor = Math.max(0, total - step);
+  if (step === 2 && b.cursor % 2 === 1) b.cursor -= 1;
 
-  const left = b.pages[b.cursor], right = b.pages[b.cursor + 1];
+  const left = b.pages[b.cursor];
+  const right = step === 2 ? b.pages[b.cursor + 1] : null;
   $('#pageLabel').textContent = total ? `/ 共 ${total} 頁` : '尚無頁面';
 
   // 卡頁下拉：顯示目前跨頁的名稱，可直接跳頁
   const jump = $('#pageJump');
   jump.innerHTML = b.pages.map((p, i) => {
-    const used = p.slots.filter(Boolean).length;
-    const name = p.name || `第 ${i + 1} 頁`;
-    return `<option value="${i}">P${i + 1}　${esc(name)}　(${used}/${p.slots.length})</option>`;
+    const nm = p.name && !/^第 \d+ 頁$/.test(p.name) ? `　${p.name}` : '';
+    return `<option value="${i}">第 ${i + 1} 頁${esc(nm)}</option>`;
   }).join('');
   jump.value = String(b.cursor);
   jump.onchange = e => {
     const i = +e.target.value;
-    b.cursor = i - (i % 2);
+    b.cursor = pageStep() === 2 ? i - (i % 2) : i;
     render();
   };
 
@@ -605,10 +671,12 @@ function renderSpread() {
     spread.innerHTML = '<p class="hint">這本卡冊沒有頁面，按上方「＋ 2×2 頁 / ＋ 3×3 頁」新增。</p>';
     return;
   }
-  const body = el('div', 'binder-body');
+  const body = el('div', 'binder-body' + (step === 1 ? ' single' : ''));
   if (left) body.appendChild(pageEl(left, b.cursor));
-  body.appendChild(ringsEl());
-  body.appendChild(right ? pageEl(right, b.cursor + 1) : ghostPage());
+  if (step === 2) {
+    body.appendChild(ringsEl());
+    body.appendChild(right ? pageEl(right, b.cursor + 1) : ghostPage());
+  }
   spread.appendChild(body);
   applyZoom();
 }
@@ -617,7 +685,7 @@ function renderSpread() {
 let previewMode = localStorage.getItem('pkmn-preview-mode') === '1';
 function applyPreviewMode() {
   document.body.classList.toggle('preview-mode', previewMode);
-  $('#btnPreviewMode').textContent = previewMode ? '✎ 編輯模式' : '👁 預覽模式';
+  $('#btnPreviewMode').textContent = previewMode ? '✎ 編輯' : '👁 預覽';
   $('#btnPreviewMode').classList.toggle('primary', previewMode);
 }
 function setPreviewMode(on) {
@@ -629,7 +697,56 @@ function setPreviewMode(on) {
 }
 $('#btnPreviewMode').onclick = () => setPreviewMode(!previewMode);
 
+/* 卡池瀏覽模式 */
+function applyGalleryMode() {
+  document.body.classList.toggle('gallery-mode', galleryMode);
+  $('#btnGallery').classList.toggle('primary', galleryMode);
+  $('#btnGallery').textContent = galleryMode ? '🗂 回卡冊' : '🗂 卡池瀏覽';
+}
+$('#btnGallery').onclick = () => {
+  galleryMode = !galleryMode;
+  localStorage.setItem('pkmn-gallery', galleryMode ? '1' : '0');
+  applyGalleryMode();
+  render();
+  if (!galleryMode) requestAnimationFrame(fitIfUnset);
+};
+
+/* ---------- 手機：卡池抽屜 + 視窗尺寸變化時重畫 ---------- */
+$('#btnDrawer').onclick = () => {
+  document.body.classList.toggle('drawer-open');
+  document.body.classList.remove('nav-open');
+};
+/* 漢堡選單 */
+$('#btnBurger').onclick = ev => {
+  ev.stopPropagation();
+  document.body.classList.toggle('nav-open');
+};
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('.burger')) document.body.classList.remove('nav-open');
+});
+document.querySelector('.pool-panel').addEventListener('click', ev => {
+  // 手機上從卡池拖卡不好做，點一下就收起抽屜方便看卡冊
+  if (isNarrow() && ev.target.closest('.card')) document.body.classList.remove('drawer-open');
+});
+let resizeTimer, lastNarrow = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const n = isNarrow();
+    if (n !== lastNarrow) { lastNarrow = n; render(); requestAnimationFrame(zoomToFit); }
+  }, 150);
+});
+
 /* ---------- 縮放 ---------- */
+let zoomLocked = localStorage.getItem('pkmn-zoom-lock') === '1';
+function setZoomLock(on) {
+  zoomLocked = on;
+  localStorage.setItem('pkmn-zoom-lock', on ? '1' : '0');
+  const b = $('#btnZoomLock');
+  b.textContent = on ? '🔒' : '🔓';
+  b.classList.toggle('locked', on);
+  b.title = on ? '縮放已鎖定：滾輪不會縮放（點一下解鎖）' : '鎖定縮放：鎖住後滾輪不會縮放';
+}
 /* 縮放比例每本卡冊各自記住（沒設過的才套「符合視窗」） */
 function curZoom() {
   const b = binder();
@@ -638,8 +755,7 @@ function curZoom() {
 function applyZoom() {
   const z = curZoom();
   spread.style.setProperty('--z', z);
-  const r = $('#zoomRange'), l = $('#zoomLabel');
-  if (r) r.value = Math.round(z * 100);
+  const l = $('#zoomLabel');
   if (l) l.textContent = Math.round(z * 100) + '%';
 }
 function setZoom(z) {
@@ -874,45 +990,7 @@ function renderPool() {
   $('#placedCount').textContent = placedNow.size;
   $('#btnShowPlaced').classList.toggle('on', showPlaced);
 
-  let codes = all;
-  if (curPool !== 'all') codes = codes.filter(c => (state.cards[c].pool || 'main') === curPool);
-  if (!showPlaced) codes = codes.filter(c => !placedNow.has(c));
-
-  // 依所在卡冊篩選
-  const bfv = $('#binderFilter').value;
-  if (bfv) {
-    const here = binder().id;
-    codes = codes.filter(code => {
-      const inB = state.binders.filter(b => b.pages.some(p => p.slots.includes(code)));
-      if (bfv === 'none') return inB.length === 0;
-      if (bfv === 'any') return inB.length > 0;
-      if (bfv === 'other') return inB.some(b => b.id !== here);
-      return inB.some(b => b.id === bfv);
-    });
-  }
-  if (poolTab === 'owned' || poolTab === 'wanted')
-    codes = codes.filter(c => (state.cards[c].status === 'wanted') === (poolTab === 'wanted'));
-  if (poolTab === 'recent') {
-    // 有時間戳的照時間排；舊卡沒有時間戳，用加進卡池的先後順序倒著補
-    const order = Object.keys(state.cards);
-    const rank = c => order.indexOf(c);
-    codes = codes.slice().sort((a, b) => {
-      const ta = state.cards[a].addedAt || 0, tb = state.cards[b].addedAt || 0;
-      return tb - ta || rank(b) - rank(a);
-    }).slice(0, RECENT_LIMIT);
-  }
-  codes = codes.filter(code => {
-    const c = card(code);
-    return facetPass('label', c.labels || [])
-        && facetPass('type', c.type ? [c.type] : [])
-        && facetPass('rarity', c.rarity ? [c.rarity] : []);
-  });
-  if (q) codes = codes.filter(c => {
-    const d = card(c);
-    const labelNames = (d.labels || []).map(id => (labelOf(id) || {}).name || '').join(' ');
-    return `${c} ${d.ja} ${d.zh} ${d.set} ${d.number} ${d.rarity} ${labelNames}`.toLowerCase().includes(q);
-  });
-
+  const codes = filteredPoolCodes(placedNow);
   poolEl.innerHTML = '';
   const groups = groupCodes(codes);
   groups.forEach(([key, list]) => {
@@ -1290,22 +1368,62 @@ window.addEventListener('keydown', ev => {
     applyPvTransform();
   }, { passive: false });
 
+  /* 滑鼠拖曳 + 手機雙指縮放／單指平移 */
+  const pts = new Map();
   let dragging = false, sx = 0, sy = 0;
+  let pinchDist = 0, pinchZoom = 1;
+
   stage.addEventListener('pointerdown', ev => {
-    if (pvZoom <= 1) return;
-    dragging = true; sx = ev.clientX - pvX; sy = ev.clientY - pvY;
-    stage.classList.add('panning');
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     stage.setPointerCapture(ev.pointerId);
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()];
+      pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+      pinchZoom = pvZoom;
+      dragging = false;
+      return;
+    }
+    if (pvZoom <= 1 && ev.pointerType !== 'touch') return;   // 沒放大時滑鼠不需要拖
+    dragging = true;
+    sx = ev.clientX - pvX; sy = ev.clientY - pvY;
+    stage.classList.add('panning');
   });
+
   stage.addEventListener('pointermove', ev => {
-    if (!dragging) return;
+    if (!pts.has(ev.pointerId)) return;
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+    if (pts.size === 2) {                                     // 雙指縮放
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist > 0) {
+        pvZoom = Math.min(6, Math.max(1, pinchZoom * (d / pinchDist)));
+        if (pvZoom === 1) pvX = pvY = 0;
+        applyPvTransform();
+      }
+      ev.preventDefault();
+      return;
+    }
+    if (!dragging || pvZoom <= 1) return;                     // 單指平移（放大後才動）
     pvX = ev.clientX - sx; pvY = ev.clientY - sy;
     applyPvTransform();
+    ev.preventDefault();
   });
-  ['pointerup', 'pointercancel'].forEach(e => stage.addEventListener(e, () => {
-    dragging = false; stage.classList.remove('panning');
+
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => stage.addEventListener(e, ev => {
+    pts.delete(ev.pointerId);
+    if (pts.size < 2) pinchDist = 0;
+    if (!pts.size) { dragging = false; stage.classList.remove('panning'); }
   }));
   stage.addEventListener('dblclick', resetPvZoom);
+  // 手機沒有 dblclick 的話，連點兩下也還原
+  let lastTap = 0;
+  stage.addEventListener('pointerup', ev => {
+    if (ev.pointerType !== 'touch') return;
+    const now = Date.now();
+    if (now - lastTap < 300) resetPvZoom();
+    lastTap = now;
+  });
 })();
 
 /* ---------- drag & drop ---------- */
@@ -1455,11 +1573,13 @@ $('#btnZoomIn').onclick = () => setZoom((state.zoom || 1) + 0.1);
 $('#btnZoomOut').onclick = () => setZoom((state.zoom || 1) - 0.1);
 $('#btnZoomReset').onclick = () => setZoom(1);
 $('#btnZoomFit').onclick = zoomToFit;
-$('#zoomRange').oninput = e => setZoom(+e.target.value / 100);
+$('#btnZoomLock').onclick = () => setZoomLock(!zoomLocked);
 spread.addEventListener('wheel', ev => {
-  if (!ev.ctrlKey) return;              // Ctrl + 滾輪縮放，單純滾輪照常捲動
+  if (zoomLocked) return;                       // 鎖住就不縮放
+  const horiz = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || ev.shiftKey;
+  if (horiz) return;                            // 橫向滑動留給翻頁
   ev.preventDefault();
-  setZoom((state.zoom || 1) + (ev.deltaY < 0 ? 0.1 : -0.1));
+  setZoom(curZoom() + (ev.deltaY < 0 ? 0.1 : -0.1));
 }, { passive: false });
 window.addEventListener('keydown', ev => {
   if (!ev.ctrlKey || /input|textarea|select/i.test(ev.target.tagName)) return;
@@ -1471,7 +1591,7 @@ window.addEventListener('keydown', ev => {
 /* ---------- 翻頁（按鈕 / 左右滑 / 方向鍵） ---------- */
 function flip(dir) {
   const b = binder();
-  const next = b.cursor + dir * 2;
+  const next = b.cursor + dir * pageStep();
   if (next < 0 || next >= b.pages.length) return false;
 
   // 翻頁動畫：先把即將離開的那一頁複製一份疊在原位，再轉走
@@ -1502,8 +1622,6 @@ function animateFlip({ node, rect }, dir) {
   anim.onfinish = anim.oncancel = () => node.remove();
   setTimeout(() => node.remove(), 800);                 // 保險，避免殘留
 }
-$('#btnPrev').onclick = () => flip(-1);
-$('#btnNext').onclick = () => flip(1);
 
 // 兩側空白處點一下就翻頁
 const stage = document.querySelector('.stage');
@@ -1530,7 +1648,6 @@ spread.addEventListener('mouseleave', () => {
 // 觸控板左右滑 / Shift+滾輪
 let wheelLock = 0;
 spread.addEventListener('wheel', ev => {
-  if (ev.ctrlKey) return;                       // Ctrl+滾輪是縮放
   const dx = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : (ev.shiftKey ? ev.deltaY : 0);
   if (Math.abs(dx) < 12) return;
   ev.preventDefault();
@@ -1584,16 +1701,6 @@ function fillBinderWithLabel(b, labelId, cards) {
   b.cursor = 0;
   return codes.length;
 }
-$('#btnFill').onclick = () => {
-  const id = $('#fillLabel').value;
-  const l = labelOf(id);
-  if (!l) return;
-  const b = binder();
-  if (!confirm(`把「${l.name}」的卡依編號填進「${b.name}」？本冊現有排列會被覆蓋。`)) return;
-  const n = fillBinderWithLabel(b, id, state.cards);
-  render();
-  toast(n ? `已填入 ${n} 張` : '這個標籤沒有卡');
-};
 
 /* ---------- binder ---------- */
 $('#binderSelect').onchange = e => {
@@ -1952,6 +2059,7 @@ function toast(msg) {
 }
 
 applyPreviewMode();
+applyGalleryMode();
 render();
 // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
 requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
