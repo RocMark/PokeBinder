@@ -1876,7 +1876,10 @@ function animateFlip({ node, rect }, dir) {
 (() => {
   let panning = false, moved = false, sx = 0, sy = 0, sl = 0, st = 0;
   spread.addEventListener('pointerdown', ev => {
-    if (ev.button || ev.target.closest('.card')) return;
+    if (ev.button) return;
+    // 卡片有自己的拖放；頁首的按鈕／輸入框也不能被 pointer capture 攔走，
+    // 否則它們的 click 會被導到 #spread，被誤判成「點空白翻頁」
+    if (ev.target.closest('.card, button, input, select, a, .page-meta')) return;
     panning = true; moved = false;
     sx = ev.clientX; sy = ev.clientY;
     sl = spread.scrollLeft; st = spread.scrollTop;
