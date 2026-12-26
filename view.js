@@ -230,8 +230,7 @@ function flip(dir) {
   const next = b.cursor + dir * pageStep();
   if (next < 0 || next >= b.pages.length) return false;
 
-  const pages = spread.querySelectorAll('.binder-body .page');
-  const src = dir > 0 ? pages[pages.length - 1] : pages[0];
+  const src = spread.querySelector('.binder-body');
   const snap = src ? { node: src.cloneNode(true), rect: src.getBoundingClientRect() } : null;
 
   b.cursor = next;
@@ -248,9 +247,9 @@ function animateFlip({ node, rect }, dir) {
   node.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
   document.body.appendChild(node);
   const a = node.animate([
-    { transform: 'perspective(2200px) rotateY(0deg)', filter: 'brightness(1)' },
-    { transform: `perspective(2200px) rotateY(${dir > 0 ? -92 : 92}deg)`, filter: 'brightness(.45)' },
-  ], { duration: 320, easing: 'cubic-bezier(.4,.0,.6,1)' });
+    { transform: 'perspective(2600px) rotateY(0deg)', filter: 'brightness(1)', opacity: 1 },
+    { transform: `perspective(2600px) rotateY(${dir > 0 ? -82 : 82}deg)`, filter: 'brightness(.4)', opacity: .15 },
+  ], { duration: 340, easing: 'cubic-bezier(.4,.0,.6,1)' });
   a.onfinish = a.oncancel = () => node.remove();
   setTimeout(() => node.remove(), 800);
 }

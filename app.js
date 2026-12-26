@@ -1772,9 +1772,8 @@ function flip(dir) {
   const next = b.cursor + dir * pageStep();
   if (next < 0 || next >= b.pages.length) return false;
 
-  // 翻頁動畫：先把即將離開的那一頁複製一份疊在原位，再轉走
-  const pages = spread.querySelectorAll('.binder-body .page');
-  const src = dir > 0 ? pages[pages.length - 1] : pages[0];
+  // 翻頁動畫：一次翻兩頁，所以複製整個跨頁疊在原位再轉走
+  const src = spread.querySelector('.binder-body');
   const snap = src ? { node: src.cloneNode(true), rect: src.getBoundingClientRect() } : null;
 
   b.cursor = next;
@@ -1790,13 +1789,14 @@ function animateFlip({ node, rect }, dir) {
   node.style.left = (rect.left / z) + 'px';
   node.style.top = (rect.top / z) + 'px';
   node.style.zoom = z;
+  // 以書脊（中間）為軸，整個跨頁往翻的方向倒下去
   node.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
   document.body.appendChild(node);
 
   const anim = node.animate([
-    { transform: 'perspective(2200px) rotateY(0deg)', filter: 'brightness(1)' },
-    { transform: `perspective(2200px) rotateY(${dir > 0 ? -92 : 92}deg)`, filter: 'brightness(.45)' },
-  ], { duration: 320, easing: 'cubic-bezier(.4,.0,.6,1)' });
+    { transform: 'perspective(2600px) rotateY(0deg)', filter: 'brightness(1)', opacity: 1 },
+    { transform: `perspective(2600px) rotateY(${dir > 0 ? -82 : 82}deg)`, filter: 'brightness(.4)', opacity: .15 },
+  ], { duration: 340, easing: 'cubic-bezier(.4,.0,.6,1)' });
   anim.onfinish = anim.oncancel = () => node.remove();
   setTimeout(() => node.remove(), 800);                 // 保險，避免殘留
 }
