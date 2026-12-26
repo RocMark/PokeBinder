@@ -1,0 +1,134 @@
+# code,ver,query,rarity,lang,labels,status,zh
+#   code   = 卡冊內部識別名（也是圖檔名）
+#   ver    = 遊遊亭日版 set slug（m2a→m02a, sm9a→sm09a, sv4k→sv04k 自動補零）
+#            繁中版（F）也填日版 slug，圖以同號日版代用
+#   query  = 卡號（081）或日文卡名（コダック）
+#   rarity = AR / SAR / SR / MUR / RR …（可空，填了會優先在該稀有度內比對）
+#   lang   = ja 日版 / zh-TW 繁中版
+#   labels = 標籤 id，多個用 + 串（ball=球閃, pokemonGo=寶可夢GO, ar=異圖）
+#   status = owned 已有 / wanted 想要
+#   zh     = 繁中卡名（可空，抓圖不需要，只用於顯示）
+m2a-ar-psyduck,m2a,コダック,AR,ja,ar,owned
+m5-ar-slowbro,m5,ヤドラン,AR,ja,ar,owned
+m4-089,m4,089,AR,ja,ar,owned
+m2f-081,m2,081,AR,zh-TW,ar,owned
+sm9a-021,sm9a,021,,ja,,owned
+m2f-015,m2,015,,zh-TW,,owned
+sv4k-001,sv4k,001,,ja,,owned
+sv11w-f-014,sv11w,014,,zh-TW,ball,owned
+sv11b-f-005,sv11b,005,,zh-TW,,owned
+sv11w-f-015,sv11w,015,,zh-TW,ball,owned
+sv11w-f-060,sv11w,060,,zh-TW,ball,owned
+sv11w-f-061,sv11w,061,,zh-TW,ball,owned
+s10b-f-020,s10b,020,,zh-TW,pokemonGo,owned
+# --- 第二批 ---
+s8-f-014,s8,014,,zh-TW,,owned
+s9a-f-069,s9a,069,,zh-TW,,owned
+m6a-061,m6a,061,,ja,,owned
+m2a-f-020,m2a,020,,zh-TW,,owned
+sv10-078,sv10,078,,ja,,owned
+m6a-120,m6a,120,,ja,,owned
+m6a-117,m6a,117,,ja,,owned
+m6a-080,m6a,080,,ja,,owned
+s4a-f-109,s4a,109,,zh-TW,,owned
+m7-f-089,m7,089,,zh-TW,,owned
+sv10-f-109,sv10,109,,zh-TW,,owned
+s11a-f-073,s11a,073,,zh-TW,,owned
+sv8a-f-030,sv8a,030,,zh-TW,,owned
+sv2d-f-075,sv2d,075,,zh-TW,,owned
+sv8a-087,sv8a,087,,ja,,owned
+m4-092,m4,092,,ja,,owned
+m4-059,m4,059,,ja,,owned
+sv2d-052,sv2d,052,,ja,,owned
+s12a-f-189,s12a,189,,zh-TW,,owned
+m6-f-088,m6,088,,zh-TW,,owned
+s12a-f-199,s12a,199,,zh-TW,,owned
+# --- 第三批 ---
+m4-088,m4,088,,ja,,owned
+m4-029,m4,029,,ja,,owned
+m4-111,m4,111,,ja,,owned
+# --- 遊遊亭查無，會以「找不到」空卡進卡池 ---
+as5a-141,as5a,141,,zh-TW,,owned,
+
+# --- 第四批 ---
+svp-173,svpromo-200,173,,ja,,owned
+m7-f-082,m7,082,,zh-TW,,owned
+sv7-f-072,sv7,072,,zh-TW,,owned
+m6-f-087,m6,087,,zh-TW,,owned
+s11a-f-070,s11a,070,,zh-TW,,owned
+sv1s-f-081,sv1s,081,,zh-TW,,owned
+m5-f-084,m5,084,,zh-TW,,owned
+# --- 第五批 ---
+sv5m-f-072,sv5m,072,,zh-TW,,owned
+sv10-f-100,sv10,100,,zh-TW,,owned
+m4-085,m4,085,,ja,,owned
+sv10-101,sv10,101,,ja,,owned
+m6a-110,m6a,110,,ja,,owned
+m2a-f-198,m2a,198,,zh-TW,,owned
+# --- m06a 30th 皮卡丘整組 017-046（已有 030 / 044，其餘列想要）---
+m6a-017,m6a,017,,ja,p30,wanted
+m6a-018,m6a,018,,ja,p30,wanted
+m6a-019,m6a,019,,ja,p30,wanted
+m6a-020,m6a,020,,ja,p30,wanted
+m6a-021,m6a,021,,ja,p30,wanted
+m6a-022,m6a,022,,ja,p30,wanted
+m6a-023,m6a,023,,ja,p30,wanted
+m6a-024,m6a,024,,ja,p30,wanted
+m6a-025,m6a,025,,ja,p30,wanted
+m6a-026,m6a,026,,ja,p30,wanted
+m6a-027,m6a,027,,ja,p30,wanted
+m6a-028,m6a,028,,ja,p30,wanted
+m6a-029,m6a,029,,ja,p30,wanted
+m6a-030,m6a,030,,ja,p30,owned
+m6a-031,m6a,031,,ja,p30,wanted
+m6a-032,m6a,032,,ja,p30,wanted
+m6a-033,m6a,033,,ja,p30,wanted
+m6a-034,m6a,034,,ja,p30,wanted
+m6a-035,m6a,035,,ja,p30,wanted
+m6a-036,m6a,036,,ja,p30,wanted
+m6a-037,m6a,037,,ja,p30,wanted
+m6a-038,m6a,038,,ja,p30,wanted
+m6a-039,m6a,039,,ja,p30,wanted
+m6a-040,m6a,040,,ja,p30,wanted
+m6a-041,m6a,041,,ja,p30,wanted
+m6a-042,m6a,042,,ja,p30,wanted
+m6a-043,m6a,043,,ja,p30,wanted
+m6a-044,m6a,044,,ja,p30,owned
+m6a-045,m6a,045,,ja,p30,wanted
+m6a-046,m6a,046,,ja,p30,wanted
+# --- 第六批 ---
+sv1-044,sv1,044,,ja,,owned,
+m6a-097,m6a,097,,ja,,owned,
+# --- 9 張第 2 組 HYOGONOSUKE（全部 wanted）---
+sv1v-061,sv1v,061,,ja,g2hyogonosuke,wanted,貪心栗鼠
+sv1a-022,sv1a,022,,ja,g2hyogonosuke,wanted,鯉魚王
+sv2d-030,sv2d,030,,ja,g2hyogonosuke,wanted,噬沙堡爺
+sv3-006,sv3,006,,ja,g2hyogonosuke,wanted,三蜜蜂
+sv3-096,sv3,096,,ja,g2hyogonosuke,wanted,愛吃豚
+sv3a-022,sv3a,022,,ja,g2hyogonosuke,wanted,天蠍
+sv4k-017,sv4k,017,,ja,g2hyogonosuke,wanted,墨海馬
+sv4m-054,sv4m,054,,ja,g2hyogonosuke,wanted,青綿鳥
+sv4a-085,sv4a,085,,ja,g2hyogonosuke,wanted,魔尼尼
+# --- 9 張第 3 組 Teeziro（全部 wanted）---
+sv5k-057,sv5k,057,,ja,g3teeziro,wanted,土龍節節
+sv5a-014,sv5a,014,,ja,g3teeziro,wanted,煤炭龜
+sv6-043,sv6,043,,ja,g3teeziro,wanted,海電嬰
+sv6a-028,sv6a,028,,ja,g3teeziro,wanted,大嘴蝠
+sv7-038,sv7,038,,ja,g3teeziro,wanted,呆呆獸
+sv7a-026,sv7a,026,,ja,g3teeziro,wanted,超音波幼蟲
+sv7a-031,sv7a,031,,ja,g3teeziro,wanted,投擲猴
+sv8-027,sv8,027,,ja,g3teeziro,wanted,海豹球
+sv8-046,sv8,046,,ja,g3teeziro,wanted,波克基古
+# --- 6 張 Secret Stairway（全部 wanted）---
+sv10-084,sv10,084,,ja,secretStairway,wanted,傲骨燕
+sv9a-030,sv9a,030,,ja,secretStairway,wanted,泳圈鼬
+sv10-045,sv10,045,,ja,secretStairway,wanted,猴怪
+sv9-021,sv9,021,,ja,secretStairway,wanted,蓮葉童子
+sv9-004,sv9,004,,ja,secretStairway,wanted,派拉斯
+sv9a-013,sv9a,013,,ja,secretStairway,wanted,小火馬
+# --- 皮卡丘 V-UNION（4 片組成一張）---
+s8a-vu-025,s8a,025,RRR,ja,vunion,wanted,皮卡丘V-UNION 左上
+s8a-vu-026,s8a,026,RRR,ja,vunion,wanted,皮卡丘V-UNION 右上
+s8a-vu-027,s8a,027,RRR,ja,vunion,wanted,皮卡丘V-UNION 左下
+s8a-vu-028,s8a,028,RRR,ja,vunion,wanted,皮卡丘V-UNION 右下
+sm10a-10040,sm10a,cid:10040,,ja,,owned,

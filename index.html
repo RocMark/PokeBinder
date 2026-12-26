@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寶可夢卡冊 Binder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ball"></span>
+    <h1>寶可夢卡冊</h1>
+  </div>
+
+  <div class="binder-switch">
+    <select id="binderSelect" title="選擇卡冊"></select>
+    <button class="btn ghost" data-newbinder="2x2" title="新增 2×2 卡冊（20 頁）">＋2×2</button>
+    <button class="btn ghost" data-newbinder="3x3" title="新增 3×3 卡冊（20 頁）">＋3×3</button>
+    <button id="btnRenameBinder" class="btn ghost" title="重新命名">✎</button>
+    <button id="btnDeleteBinder" class="btn ghost danger" title="刪除卡冊">🗑</button>
+  </div>
+
+  <div class="spacer"></div>
+
+  <label class="lang-pick" title="卡名顯示語言">
+    語言
+    <select id="langSelect">
+      <option value="zh-TW">繁中優先</option>
+      <option value="ja">日文優先</option>
+    </select>
+  </label>
+
+  <div class="io">
+    <button id="btnExportCodes" class="btn">匯出待抓清單</button>
+    <button id="btnExport" class="btn">匯出 JSON</button>
+    <label class="btn file">
+      匯入 JSON<input type="file" id="fileImport" accept="application/json" hidden>
+    </label>
+    <button id="btnReset" class="btn danger">清空</button>
+  </div>
+</header>
+
+<main>
+  <aside class="pool-panel">
+    <div class="pool-head">
+      <div class="tabs" id="poolTabs">
+        <button class="tab on" data-tab="all">全部 <span class="count" data-c="all">0</span></button>
+        <button class="tab" data-tab="owned">已有 <span class="count" data-c="owned">0</span></button>
+        <button class="tab" data-tab="wanted">想要 <span class="count" data-c="wanted">0</span></button>
+        <button id="btnShowPlaced" class="tab placed-toggle" title="預設隱藏已放進本冊的卡">已放入 <span class="count" id="placedCount">0</span></button>
+      </div>
+      <input id="poolSearch" type="search"
+             placeholder="搜尋或新增：sv11W F 014 ball"
+             title="搜尋卡池。查不到時按 Enter 可直接把它加進卡池">
+      <div id="addHint" class="add-hint" hidden></div>
+    </div>
+
+    <div class="facets">
+      <div class="facet-row">
+        <div class="dd" data-facet="label">
+          <button class="dd-btn">標籤 <span class="dd-n"></span><i>▾</i></button>
+          <div class="dd-panel">
+            <div class="dd-head">
+              <span class="hint">點＝只看　再點＝隱藏　三下＝取消</span>
+              <button id="btnNewLabel" class="btn ghost tiny" title="新增標籤">＋ 新標籤</button>
+            </div>
+            <div id="labelFilter" class="chips"></div>
+          </div>
+        </div>
+        <select id="binderFilter" class="filter-sel" title="依所在卡冊篩選"></select>
+        <select id="typeSelect" class="filter-sel" title="依屬性篩選"></select>
+        <select id="raritySelect" class="filter-sel" title="依稀有度篩選"></select>
+        <button id="btnClearFilter" class="btn ghost tiny" title="清除所有篩選">✕</button>
+      </div>
+      <div id="activeFilters" class="chips active-filters"></div>
+    </div>
+
+    <details class="adder">
+      <summary>批次新增（多張）</summary>
+      <p class="hint">一行一張：<code>sv11W F 014 ball</code>。代碼含 <code>F</code> 自動標成繁中版。</p>
+      <textarea id="codeInput" rows="3" placeholder="sv11W F 014&#10;sm9a 021"></textarea>
+      <label class="wantchk"><input type="checkbox" id="addAsWanted"> 加進想要清單（未入手）</label>
+      <button id="btnAddCodes" class="btn primary wide">加入卡池</button>
+    </details>
+    <div id="pending" class="pending" hidden></div>
+
+    <div id="pool" class="pool"></div>
+    <p class="hint drop-hint">把卡片拖回這裡＝從頁面移除</p>
+
+    <p class="hint">長按卡片（或雙擊）開啟詳細資訊</p>
+  </aside>
+
+  <div id="resizer" class="resizer" title="拖曳調整側邊欄寬度"></div>
+
+  <section class="stage">
+    <div class="pager">
+      <button id="btnPrev" class="btn round">‹</button>
+      <span id="pageLabel" class="page-label">—</span>
+      <button id="btnNext" class="btn round">›</button>
+
+      <span class="divider"></span>
+
+      <span class="lay-ctl" title="整本卡冊統一尺寸">
+        尺寸
+        <button class="btn lay" data-layout="2x2">2×2</button>
+        <button class="btn lay" data-layout="3x3">3×3</button>
+      </span>
+      <button id="btnAddPage" class="btn">＋ 新增頁</button>
+      <button id="btnDelPage" class="btn danger">刪除本頁</button>
+
+      <span class="divider"></span>
+
+      <span class="fill-ctl" title="依標籤把卡依編號順序填進本冊">
+        <select id="fillLabel"></select>
+        <button id="btnFill" class="btn">填入本冊</button>
+      </span>
+
+      <span class="divider"></span>
+
+      <div class="zoom-ctl" title="Ctrl + 滾輪也可縮放">
+        <button id="btnZoomOut" class="btn round">−</button>
+        <input id="zoomRange" type="range" min="40" max="200" step="5" value="100">
+        <button id="btnZoomIn" class="btn round">＋</button>
+        <button id="btnZoomReset" class="btn" title="回到 100%"><span id="zoomLabel">100%</span></button>
+        <button id="btnZoomFit" class="btn">符合視窗</button>
+      </div>
+    </div>
+
+    <div id="spread" class="spread"></div>
+    <div class="flip-zone left" aria-hidden="true"><span>‹</span></div>
+    <div class="flip-zone right" aria-hidden="true"><span>›</span></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div id="preview" class="preview" hidden>
+  <div class="preview-box">
+    <div class="preview-img" id="pvStage">
+      <img id="pvImg" alt="" draggable="false">
+      <span class="pv-zoom" id="pvZoom">100%</span>
+      <span class="pv-tip">滾輪縮放・拖曳移動・雙擊還原</span>
+    </div>
+    <div class="preview-info" id="pvInfo"></div>
+  </div>
+</div>
+
+<script src="cards.js" onerror="window.CARD_DB=window.CARD_DB||{}"></script>
+<script src="app.js"></script>
+</body>
+</html>

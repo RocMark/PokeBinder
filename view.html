@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寶可夢卡冊 — 瀏覽</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="viewonly">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="ball"></span>
+    <h1>寶可夢卡冊</h1>
+    <span class="ro-badge">唯讀瀏覽</span>
+  </div>
+
+  <div class="binder-switch">
+    <select id="binderSelect" title="選擇卡冊"></select>
+  </div>
+
+  <div class="spacer"></div>
+
+  <label class="lang-pick">
+    語言
+    <select id="langSelect">
+      <option value="zh-TW">繁中優先</option>
+      <option value="ja">日文優先</option>
+    </select>
+  </label>
+</header>
+
+<main class="view-main">
+  <section class="stage">
+    <div class="pager">
+      <button id="btnPrev" class="btn round">‹</button>
+      <span id="pageLabel" class="page-label">—</span>
+      <button id="btnNext" class="btn round">›</button>
+
+      <span class="divider"></span>
+      <span id="pageName" class="page-name"></span>
+
+      <span class="spacer"></span>
+
+      <div class="zoom-ctl" title="Ctrl + 滾輪也可縮放">
+        <button id="btnZoomOut" class="btn round">−</button>
+        <input id="zoomRange" type="range" min="40" max="200" step="5" value="100">
+        <button id="btnZoomIn" class="btn round">＋</button>
+        <button id="btnZoomReset" class="btn"><span id="zoomLabel">100%</span></button>
+        <button id="btnZoomFit" class="btn">符合視窗</button>
+      </div>
+    </div>
+
+    <div id="spread" class="spread"></div>
+    <div class="flip-zone left" aria-hidden="true"><span>‹</span></div>
+    <div class="flip-zone right" aria-hidden="true"><span>›</span></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div id="preview" class="preview" hidden>
+  <div class="preview-box">
+    <div class="preview-img" id="pvStage">
+      <img id="pvImg" alt="" draggable="false">
+      <span class="pv-zoom" id="pvZoom">100%</span>
+      <span class="pv-tip">滾輪縮放・拖曳移動・雙擊還原</span>
+    </div>
+    <div class="preview-info" id="pvInfo"></div>
+  </div>
+</div>
+
+<script src="cards.js" onerror="window.CARD_DB=window.CARD_DB||{}"></script>
+<script src="view.js"></script>
+</body>
+</html>
