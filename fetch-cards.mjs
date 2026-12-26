@@ -121,7 +121,7 @@ function meta(c) {
     labels: c.labels,
     status: c.status,
     zh: c.zh || '',
-    pool: c.pool || 'main',
+    pool: c.pool || 'main',   // 'auto' 會在抓到稀有度後改寫
   };
 }
 
@@ -301,8 +301,13 @@ async function main() {
 
       const buf = await polite(frontUrl(hit.ver, hit.cid), { binary: true });
       await fs.writeFile(file, buf);
+      // pool=auto：依稀有度自動分流（SAR→高價卡池；AR/CSR/CHR/RRR→AR 卡池）
+      const autoPool = c.pool === 'auto'
+        ? (/^SAR$/i.test(hit.rarity) ? 'highValue'
+          : /^(AR|CSR|CHR|RRR)$/i.test(hit.rarity) ? 'arPool' : 'main')
+        : c.pool;
       db[c.code] = {
-        ...meta(c),
+        ...meta({ ...c, pool: autoPool }),
         name: hit.name,
         set: hit.ver,
         number: hit.num,

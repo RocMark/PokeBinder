@@ -3340,6 +3340,182 @@
       "addedAt": 1798307754926,
       "notFound": false,
       "reason": ""
+    },
+    "p-s08b-10333": {
+      "code": "p-s08b-10333",
+      "set": "S08B",
+      "srcVer": "s08b",
+      "number": "223",
+      "rarity": "CSR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ピカチュウVMAX",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-s08b-10343": {
+      "code": "p-s08b-10343",
+      "set": "S08B",
+      "srcVer": "s08b",
+      "number": "233",
+      "rarity": "CSR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ミミッキュV",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-s08b-10353": {
+      "code": "p-s08b-10353",
+      "set": "S08B",
+      "srcVer": "s08b",
+      "number": "243",
+      "rarity": "CSR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "クロバットV",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-s09a-10114": {
+      "code": "p-s09a-10114",
+      "set": "S09A",
+      "srcVer": "s09a",
+      "number": "069",
+      "rarity": "CHR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "シャンデラ",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-s10a-10126": {
+      "code": "p-s10a-10126",
+      "set": "S10A",
+      "srcVer": "s10a",
+      "number": "077",
+      "rarity": "CHR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "カビゴン",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10115": {
+      "code": "p-m06a-10115",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "115",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "アローラニャース",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10117": {
+      "code": "p-m06a-10117",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "117",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ガラルニャース",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10120": {
+      "code": "p-m06a-10120",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "120",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ニャース",
+      "zh": "",
+      "pool": "arPool",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10128": {
+      "code": "p-m06a-10128",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "128",
+      "rarity": "SAR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ミュウツーex",
+      "zh": "",
+      "pool": "gkphgxw",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10129": {
+      "code": "p-m06a-10129",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "129",
+      "rarity": "SAR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ミュウex",
+      "zh": "",
+      "pool": "gkphgxw",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
+    },
+    "p-m06a-10131": {
+      "code": "p-m06a-10131",
+      "set": "M06A",
+      "srcVer": "m06a",
+      "number": "131",
+      "rarity": "SAR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ゲンガーex",
+      "zh": "",
+      "pool": "gkphgxw",
+      "addedAt": 1798308475390,
+      "notFound": false,
+      "reason": ""
     }
   },
   "labels": [
@@ -3384,7 +3560,7 @@
       "id": "xf9nkrz",
       "name": "當前卡冊 (香川呆呆)",
       "layout": "2x2",
-      "cursor": 18,
+      "cursor": 6,
       "pages": [
         {
           "id": "yn40rj6",
@@ -3602,9 +3778,9 @@
             "w-sv11b-10241",
             "w-sv02a-10482",
             "w-sv11b-10254",
-            null,
-            null,
-            null,
+            "ar-s12a-10269",
+            "ar-s12a-10264",
+            "ar-sv01v-10082",
             "w-m03-10085",
             null,
             null
@@ -3612,12 +3788,12 @@
         },
         {
           "id": "625ilig",
-          "name": "第 2 頁",
+          "name": "Second Pick",
           "slots": [
             "w-sv06a-10076",
             "w-sv11w-10290",
-            "w-m06a-10104",
-            "w-m02a-10441",
+            null,
+            null,
             null,
             null,
             null,
@@ -3627,10 +3803,10 @@
         },
         {
           "id": "hso3jj2",
-          "name": "第 3 頁",
+          "name": "較貴的 AR",
           "slots": [
-            null,
-            null,
+            "ar-sv02a-10487",
+            "ar-sv02d-10079",
             null,
             null,
             null,
@@ -3642,10 +3818,10 @@
         },
         {
           "id": "qkk6pnq",
-          "name": "第 4 頁",
+          "name": "有便宜再補",
           "slots": [
-            null,
-            null,
+            "w-m06a-10104",
+            "w-m02a-10441",
             null,
             null,
             null,
@@ -3657,10 +3833,10 @@
         },
         {
           "id": "gxrim93",
-          "name": "第 5 頁",
+          "name": "未分類",
           "slots": [
             null,
-            null,
+            "ar-sv02d-10072",
             null,
             null,
             null,
@@ -5243,7 +5419,7 @@
       "zoom": 1
     }
   ],
-  "active": "xf9nkrz",
+  "active": "8c65kn8",
   "lang": "zh-TW",
   "zoom": 1,
   "seededP30": true,
@@ -5298,7 +5474,7 @@
   "pools": [
     {
       "id": "main",
-      "name": "主卡池"
+      "name": "已擁有卡池"
     },
     {
       "id": "group",
@@ -5314,7 +5490,11 @@
     },
     {
       "id": "arPool",
-      "name": "AR 卡池"
+      "name": "AR / CHR / CSR 卡池"
+    },
+    {
+      "id": "gkphgxw",
+      "name": "高價卡池"
     }
   ],
   "seededPools": true,

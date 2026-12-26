@@ -229,3 +229,15 @@ eev-sv8a-092,sv8a,092,,ja,ball,owned,月亮伊布,main
 eev-sv8a-002,sv8a,002,,ja,ball,owned,葉伊布,main
 eev-sv8a-040,sv8a,040,,ja,ball,owned,冰伊布,main
 eev-sv8a-068,sv8a,068,,ja,ball,owned,仙子伊布,main
+# --- 依稀有度自動分流（SAR→高價卡池；AR/CSR/CHR/RRR→AR 卡池）---
+p-s08b-10333,s08b,cid:10333,,ja,,wanted,,auto
+p-s08b-10343,s08b,cid:10343,,ja,,wanted,,auto
+p-s08b-10353,s08b,cid:10353,,ja,,wanted,,auto
+p-s09a-10114,s09a,cid:10114,,ja,,wanted,,auto
+p-s10a-10126,s10a,cid:10126,,ja,,wanted,,auto
+p-m06a-10115,m06a,cid:10115,,ja,,wanted,,auto
+p-m06a-10117,m06a,cid:10117,,ja,,wanted,,auto
+p-m06a-10120,m06a,cid:10120,,ja,,wanted,,auto
+p-m06a-10128,m06a,cid:10128,,ja,,wanted,,auto
+p-m06a-10129,m06a,cid:10129,,ja,,wanted,,auto
+p-m06a-10131,m06a,cid:10131,,ja,,wanted,,auto

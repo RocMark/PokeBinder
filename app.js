@@ -26,6 +26,7 @@ const DEFAULT_POOLS = [
   { id: 'p30',   name: '30th皮卡丘' },
   { id: 'oyama', name: '大山 OOYAMA' },
   { id: 'arPool', name: 'AR 卡池' },
+  { id: 'highValue', name: '高價卡池' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
@@ -230,6 +231,20 @@ function seedPools(s) {
     });
   }
   Object.values(s.cards).forEach(c => { if (!c.pool) c.pool = 'main'; });
+
+  // 同名卡池合併（例如內建的「高價卡池」與你自己建的同名）：留第一個，其餘的卡併過去
+  const seen = new Map();
+  const drop = [];
+  s.pools.forEach(p => {
+    const key = (p.name || '').trim();
+    if (seen.has(key)) drop.push({ from: p.id, to: seen.get(key) });
+    else seen.set(key, p.id);
+  });
+  if (drop.length) {
+    const map = Object.fromEntries(drop.map(d => [d.from, d.to]));
+    Object.values(s.cards).forEach(c => { if (map[c.pool]) c.pool = map[c.pool]; });
+    s.pools = s.pools.filter(p => !map[p.id]);
+  }
   return s;
 }
 
@@ -2137,7 +2152,7 @@ function parseCardLine(line) {
   if (!numbers.length) numbers.push('');
   const setDisp = zhTW ? `${setTok.toUpperCase()} F` : setTok.toUpperCase();
 
-  const wanted = $('#addAsWanted').checked;
+  const wanted = $('#addAsWanted').checked;   // 預設勾起＝想要
   return numbers.map(num => ({
     status: wanted ? 'wanted' : 'owned',
     code: `${setTok}${zhTW ? '-f' : ''}${num ? '-' + num : ''}`.toLowerCase(),
