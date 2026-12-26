@@ -251,9 +251,9 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-meta .pcopy:hover{color:var(--accent-2);border-color:var(--accent-2)}
 
-.btn.paste{border-color:#4a7a5f;color:#9ae6b4}
-.btn.paste:hover{background:rgba(95,191,106,.12)}
-.btn.paste.warn{border-color:var(--accent-2);color:var(--accent-2)}
+.page-meta .pcopy.paste{border-color:#4a7a5f;color:#9ae6b4}
+.page-meta .pcopy.paste:hover{background:rgba(95,191,106,.15);border-color:#9ae6b4}
+.page-meta .pcopy.paste.warn{border-color:var(--accent-2);color:var(--accent-2)}
 
 /* 小對話框（保留給未來用） */
 .dlg{

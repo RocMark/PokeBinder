@@ -395,7 +395,6 @@ function render() {
   renderPagerCtl();
   renderLabelBar();
   renderSpread();
-  renderClip();
   renderPool();
   renderPending();
   save();
@@ -602,8 +601,23 @@ function pageEl(page, index) {
   const copyBtn = document.createElement('button');
   copyBtn.className = 'pcopy';
   copyBtn.textContent = '⧉';
-  copyBtn.title = '複製這一頁（切到其他卡冊後按「貼上卡頁」）';
+  copyBtn.title = '複製這一頁（之後在任一卡頁按 ⤵ 匯入）';
   copyBtn.onclick = ev => { ev.stopPropagation(); copyPage(index); };
+
+  // 匯入剪貼的卡頁（有複製過才出現）
+  let pasteBtn = null;
+  if (pageClip) {
+    const cap = slotCount(binder().layout);
+    const over = pageClip.codes.length > cap;
+    pasteBtn = document.createElement('button');
+    pasteBtn.className = 'pcopy paste' + (over ? ' warn' : '');
+    pasteBtn.textContent = '⤵';
+    pasteBtn.title = `匯入剪貼的卡頁「${pageClip.name}」（${pageClip.codes.length} 張，來自 ${pageClip.from}）`
+      + (over ? `\n⚠ 本冊是 ${binder().layout}，只放得下 ${cap} 張` : '')
+      + '\n右鍵＝清掉剪貼內容';
+    pasteBtn.onclick = ev => { ev.stopPropagation(); pastePageInto(index); };
+    pasteBtn.oncontextmenu = ev => { ev.preventDefault(); ev.stopPropagation(); clearClip(); };
+  }
 
   // 搬動整頁（含頁名與卡片）到前／後一頁
   const move = el('span', 'pmove');
@@ -617,7 +631,9 @@ function pageEl(page, index) {
     move.appendChild(btn);
   });
 
-  meta.append(no, move, name, copyBtn, filled);
+  meta.append(no, move, name, copyBtn);
+  if (pasteBtn) meta.appendChild(pasteBtn);
+  meta.appendChild(filled);
   p.appendChild(meta);
 
   page.slots.forEach((code, i) => {
@@ -1254,41 +1270,37 @@ function copyPage(index) {
   if (!codes.length) return toast('這一頁是空的');
   pageClip = { name: page.name || `第 ${index + 1} 頁`, codes, from: b.name };
   localStorage.setItem(CLIP_KEY, JSON.stringify(pageClip));
-  renderClip();
+  render();
   toast(`已複製「${pageClip.name}」${codes.length} 張，切到其他卡冊按「貼上卡頁」`);
 }
 
-function renderClip() {
-  const btn = $('#btnPastePage'), clr = $('#btnClearClip');
-  if (!pageClip) { btn.hidden = clr.hidden = true; return; }
-  const cap = slotCount(binder().layout);
-  const over = pageClip.codes.length > cap;
-  btn.hidden = clr.hidden = false;
-  btn.textContent = `＋ 貼上卡頁「${pageClip.name}」(${pageClip.codes.length})`;
-  btn.title = `來源：${pageClip.from}` + (over ? `　⚠ 本冊是 ${binder().layout}，只放得下 ${cap} 張` : '');
-  btn.classList.toggle('warn', over);
-}
-
-$('#btnPastePage').onclick = () => {
+/* 把剪貼的卡頁匯入「這一頁」（直接填進這頁，不另開新頁） */
+function pastePageInto(index) {
   if (!pageClip) return;
   const b = binder();
+  const page = b.pages[index];
+  if (!page) return;
   const cap = slotCount(b.layout);
   const codes = pageClip.codes.filter(c => state.cards[c]).slice(0, cap);
+  const used = page.slots.filter(Boolean).length;
+  if (used && !confirm(`這一頁已經有 ${used} 張卡，匯入「${pageClip.name}」會覆蓋掉。確定？`)) return;
+
   // 同一本卡冊內不重複：先清掉這些卡在本冊的舊位置
   b.pages.forEach(p => p.slots.forEach((c, i) => { if (codes.includes(c)) p.slots[i] = null; }));
-  const np = newPage(b.layout, pageClip.name);
-  codes.forEach((c, i) => np.slots[i] = c);
-  b.pages.push(np);
-  b.cursor = Math.max(0, b.pages.length - (b.pages.length % 2 === 0 ? 2 : 1));
+  page.slots = new Array(cap).fill(null);
+  codes.forEach((c, i) => page.slots[i] = c);
+  if (!page.name || /^第 \d+ 頁$/.test(page.name)) page.name = pageClip.name;
   render();
-  toast(`已加入第 ${b.pages.length} 頁（${codes.length} 張）`);
-};
-$('#btnClearClip').onclick = () => {
+  const dropped = pageClip.codes.length - codes.length;
+  toast(`已匯入 ${codes.length} 張${dropped ? `，${dropped} 張放不下` : ''}`);
+}
+
+function clearClip() {
   pageClip = null;
   localStorage.removeItem(CLIP_KEY);
-  renderClip();
+  render();
   toast('已清掉剪貼的卡頁');
-};
+}
 
 /* 把第 index 頁往前／往後搬一格，跨頁顯示自動跟著移動 */
 function movePage(index, dir) {
