@@ -242,6 +242,35 @@ function liftCurrentBinder(s) {
   return s;
 }
 
+/* 一次性：在組圖卡冊加兩頁御三家（每一直行一條進化線） */
+function seedStarterPages(s) {
+  if (s.seededStarters) return s;
+  s.seededStarters = true;
+  const b = s.binders.find(x => x.name === '組圖卡冊');
+  if (!b) return s;
+
+  const pages = [
+    { name: '151 御三家', codes: ['sv2a-166', 'sv2a-168', 'sv2a-170',
+                                 'sv2a-167', 'sv2a-169', 'sv2a-171',
+                                 'sv2a-200', 'sv2a-201', 'sv2a-202'] },
+    { name: '朱紫御三家', codes: ['sv1a-075', 'sv1a-078', 'sv1a-081',
+                                 'sv1a-076', 'sv1a-079', 'sv1a-082',
+                                 'sv1a-096', 'sv1a-097', 'sv1a-098'] },
+  ];
+  pages.forEach(p => {
+    const codes = p.codes.filter(c => s.cards[c]);
+    if (!codes.length) return;
+    if (b.pages.some(x => x.name === p.name)) return;       // 已經有同名頁就不重複加
+    // 先找完全空白的頁來用，沒有才新增
+    let page = b.pages.find(x => x.slots.every(v => !v));
+    if (!page) { page = newPage(b.layout, p.name); b.pages.push(page); }
+    page.name = p.name;
+    page.slots = new Array(slotCount(b.layout)).fill(null);
+    codes.slice(0, page.slots.length).forEach((c, i) => page.slots[i] = c);
+  });
+  return s;
+}
+
 /* 一次性：把已知繪師填進卡片（組圖卡冊的前兩頁就是依繪師分的） */
 function seedArtists(s) {
   if (s.seededArtists2) return s;
@@ -310,14 +339,14 @@ function defaultState() {
   const cards = {};
   SEED_CARDS.forEach(c => cards[c.code] = { status: 'owned', ...c, labels: [...(c.labels || [])] });
   mergeDB(cards);
-  return seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
+  return seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(ensureLabels({
     cards,
     labels: SEED_LABELS.map(l => ({ ...l })),
     binders: [newBinder('我的卡冊', '3x3')],
     active: null,
     lang: 'zh-TW',
     zoom: 1,
-  })))))));
+  }))))))));
 }
 function load() {
   try {
@@ -355,7 +384,7 @@ function load() {
     s.removedLabels = s.removedLabels || [];
     mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
-    return seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s))))));
+    return seedStarterPages(seedPools(liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))))));
   } catch (e) {
     console.warn('load failed, reset', e);
     return defaultState();

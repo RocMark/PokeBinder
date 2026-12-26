@@ -144,3 +144,23 @@ s12a-206,s12a,206,AR,ja,,owned,草苗龜,group
 s12a-207,s12a,207,AR,ja,,owned,派拉斯,group
 s12a-208,s12a,208,AR,ja,,owned,土狼犬,group
 s12a-209,s12a,209,AR,ja,,owned,咩利羊,group
+# --- 151 御三家（SV2a）---
+sv2a-166,sv2a,166,AR,ja,,owned,妙蛙種子,group
+sv2a-167,sv2a,167,AR,ja,,owned,妙蛙草,group
+sv2a-200,sv2a,200,SAR,ja,,owned,妙蛙花ex,group
+sv2a-168,sv2a,168,AR,ja,,owned,小火龍,group
+sv2a-169,sv2a,169,AR,ja,,owned,火恐龍,group
+sv2a-201,sv2a,201,SAR,ja,,owned,噴火龍ex,group
+sv2a-170,sv2a,170,AR,ja,,owned,傑尼龜,group
+sv2a-171,sv2a,171,AR,ja,,owned,卡咪龜,group
+sv2a-202,sv2a,202,SAR,ja,,owned,水箭龜ex,group
+# --- 朱紫御三家（SV1a）---
+sv1a-075,sv1a,075,AR,ja,,owned,新葉喵,group
+sv1a-076,sv1a,076,AR,ja,,owned,蒂蕾喵,group
+sv1a-096,sv1a,096,SAR,ja,,owned,魔幻假面喵ex,group
+sv1a-078,sv1a,078,AR,ja,,owned,呆火鱷,group
+sv1a-079,sv1a,079,AR,ja,,owned,炙燙鱷,group
+sv1a-097,sv1a,097,SAR,ja,,owned,骨紋巨聲鱷ex,group
+sv1a-081,sv1a,081,AR,ja,,owned,潤水鴨,group
+sv1a-082,sv1a,082,AR,ja,,owned,湧躍鴨,group
+sv1a-098,sv1a,098,SAR,ja,,owned,狂歡浪舞鴨ex,group
