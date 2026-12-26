@@ -1,4 +1,4 @@
-// 由 fetch-cards.mjs / enrich-names.mjs 產生
+// 由 fetch-cards.mjs 產生
 window.CARD_DB = {
   "m2a-ar-psyduck": {
     "name": "コダック",
@@ -1515,9 +1515,7 @@ window.CARD_DB = {
   "sv1v-061": {
     "setDisp": "SV1V",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "貪心栗鼠",
     "name": "ホシガリス",
@@ -1535,9 +1533,7 @@ window.CARD_DB = {
   "sv1a-022": {
     "setDisp": "SV1A",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "鯉魚王",
     "name": "コイキング",
@@ -1555,9 +1551,7 @@ window.CARD_DB = {
   "sv2d-030": {
     "setDisp": "SV2D",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "噬沙堡爺",
     "name": "シロデスナ",
@@ -1575,9 +1569,7 @@ window.CARD_DB = {
   "sv3-006": {
     "setDisp": "SV3",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "三蜜蜂",
     "name": "ミツハニー",
@@ -1595,9 +1587,7 @@ window.CARD_DB = {
   "sv3-096": {
     "setDisp": "SV3",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "愛吃豚",
     "name": "グルトン",
@@ -1615,9 +1605,7 @@ window.CARD_DB = {
   "sv3a-022": {
     "setDisp": "SV3A",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "天蠍",
     "name": "グライガー",
@@ -1635,9 +1623,7 @@ window.CARD_DB = {
   "sv4k-017": {
     "setDisp": "SV4K",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "墨海馬",
     "name": "タッツー",
@@ -1655,9 +1641,7 @@ window.CARD_DB = {
   "sv4m-054": {
     "setDisp": "SV4M",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "青綿鳥",
     "name": "チルット",
@@ -1675,9 +1659,7 @@ window.CARD_DB = {
   "sv4a-085": {
     "setDisp": "SV4A",
     "lang": "ja",
-    "labels": [
-      "g2hyogonosuke"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "魔尼尼",
     "name": "マネネ",
@@ -1695,9 +1677,7 @@ window.CARD_DB = {
   "sv5k-057": {
     "setDisp": "SV5K",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "土龍節節",
     "name": "ノココッチ",
@@ -1715,9 +1695,7 @@ window.CARD_DB = {
   "sv5a-014": {
     "setDisp": "SV5A",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "煤炭龜",
     "name": "コータス",
@@ -1735,9 +1713,7 @@ window.CARD_DB = {
   "sv6-043": {
     "setDisp": "SV6",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "海電嬰",
     "name": "カイデン",
@@ -1755,9 +1731,7 @@ window.CARD_DB = {
   "sv6a-028": {
     "setDisp": "SV6A",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "大嘴蝠",
     "name": "ゴルバット",
@@ -1775,9 +1749,7 @@ window.CARD_DB = {
   "sv7-038": {
     "setDisp": "SV7",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "呆呆獸",
     "name": "ヤドン",
@@ -1795,9 +1767,7 @@ window.CARD_DB = {
   "sv7a-026": {
     "setDisp": "SV7A",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "超音波幼蟲",
     "name": "ビブラーバ",
@@ -1815,9 +1785,7 @@ window.CARD_DB = {
   "sv7a-031": {
     "setDisp": "SV7A",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "投擲猴",
     "name": "ナゲツケサル",
@@ -1835,9 +1803,7 @@ window.CARD_DB = {
   "sv8-027": {
     "setDisp": "SV8",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "海豹球",
     "name": "タマザラシ",
@@ -1855,9 +1821,7 @@ window.CARD_DB = {
   "sv8-046": {
     "setDisp": "SV8",
     "lang": "ja",
-    "labels": [
-      "g3teeziro"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "波克基古",
     "name": "トゲチック",
@@ -1875,9 +1839,7 @@ window.CARD_DB = {
   "sv10-084": {
     "setDisp": "SV10",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "傲骨燕",
     "name": "スバメ",
@@ -1895,9 +1857,7 @@ window.CARD_DB = {
   "sv9a-030": {
     "setDisp": "SV9A",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "泳圈鼬",
     "name": "ブイゼル",
@@ -1915,9 +1875,7 @@ window.CARD_DB = {
   "sv10-045": {
     "setDisp": "SV10",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "猴怪",
     "name": "マンキー",
@@ -1935,9 +1893,7 @@ window.CARD_DB = {
   "sv9-021": {
     "setDisp": "SV9",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "蓮葉童子",
     "name": "ハスボー",
@@ -1955,9 +1911,7 @@ window.CARD_DB = {
   "sv9-004": {
     "setDisp": "SV9",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "派拉斯",
     "name": "パラス",
@@ -1975,9 +1929,7 @@ window.CARD_DB = {
   "sv9a-013": {
     "setDisp": "SV9A",
     "lang": "ja",
-    "labels": [
-      "secretStairway"
-    ],
+    "labels": [],
     "status": "wanted",
     "zh": "小火馬",
     "name": "ポニータ",
@@ -2141,5 +2093,43 @@ window.CARD_DB = {
     "nameJa": "ゴンベ",
     "nameZhAuto": "小卡比獸",
     "typeAuto": "colorless"
+  },
+  "sv08-10116": {
+    "setDisp": "SV08",
+    "lang": "ja",
+    "labels": [
+      "collector"
+    ],
+    "status": "owned",
+    "zh": "",
+    "name": "アローラダグトリオ",
+    "set": "sv08",
+    "number": "116/106",
+    "rarity": "AR",
+    "img": "images/sv08-10116.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv08/10116.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv08/10116",
+    "nameEn": "Dugtrio",
+    "nameJa": "ダグトリオ",
+    "nameZhAuto": "三地鼠",
+    "typeAuto": "fighting"
+  },
+  "sv7a-f-10072": {
+    "setDisp": "SV7A F",
+    "lang": "zh-TW",
+    "labels": [],
+    "status": "owned",
+    "zh": "",
+    "name": "タタッコ",
+    "set": "sv07a",
+    "number": "072/064",
+    "rarity": "AR",
+    "img": "images/sv7a-f-10072.jpg",
+    "source": "https://card.yuyu-tei.jp/poc/front/sv07a/10072.jpg",
+    "page": "https://yuyu-tei.jp/sell/poc/card/sv07a/10072",
+    "nameEn": "Clobbopus",
+    "nameJa": "タタッコ",
+    "nameZhAuto": "拳拳蛸",
+    "typeAuto": "fighting"
   }
 };

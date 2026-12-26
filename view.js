@@ -51,8 +51,9 @@ function card(code) {
   };
 }
 function title(c) {
-  const primary = state.lang === 'ja' ? (c.ja || c.zh) : (c.zh || c.ja);
-  return primary || `${c.set} ${c.number}`.trim() || c.code;
+  const order = { 'zh-TW': ['zh', 'ja', 'en'], ja: ['ja', 'zh', 'en'], en: ['en', 'ja', 'zh'] };
+  const picked = (order[state.lang] || order['zh-TW']).map(k => c[k]).find(Boolean);
+  return picked || `${c.set} ${c.number}`.trim() || c.code;
 }
 const binder = () => state.binders.find(b => b.id === state.active) || state.binders[0];
 const slotCount = l => (l === '2x2' ? 4 : 9);
@@ -178,13 +179,6 @@ function cardEl(code) {
   tags.appendChild(lb);
   d.appendChild(tags);
 
-  const ty = typeOf(c.type);
-  if (ty) {
-    const pip = el('span', 'type-pip');
-    pip.style.background = ty.color;
-    pip.title = `屬性：${ty.name}`;
-    d.appendChild(pip);
-  }
   if (c.status === 'wanted') {
     const w = el('span', 'want-badge');
     w.textContent = '想要';

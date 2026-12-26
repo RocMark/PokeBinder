@@ -100,35 +100,37 @@ m6a-046,m6a,046,,ja,p30,wanted
 sv1-044,sv1,044,,ja,,owned,
 m6a-097,m6a,097,,ja,,owned,
 # --- 9 張第 2 組 HYOGONOSUKE（全部 wanted）---
-sv1v-061,sv1v,061,,ja,g2hyogonosuke,wanted,貪心栗鼠
-sv1a-022,sv1a,022,,ja,g2hyogonosuke,wanted,鯉魚王
-sv2d-030,sv2d,030,,ja,g2hyogonosuke,wanted,噬沙堡爺
-sv3-006,sv3,006,,ja,g2hyogonosuke,wanted,三蜜蜂
-sv3-096,sv3,096,,ja,g2hyogonosuke,wanted,愛吃豚
-sv3a-022,sv3a,022,,ja,g2hyogonosuke,wanted,天蠍
-sv4k-017,sv4k,017,,ja,g2hyogonosuke,wanted,墨海馬
-sv4m-054,sv4m,054,,ja,g2hyogonosuke,wanted,青綿鳥
-sv4a-085,sv4a,085,,ja,g2hyogonosuke,wanted,魔尼尼
+sv1v-061,sv1v,061,,ja,,wanted,貪心栗鼠
+sv1a-022,sv1a,022,,ja,,wanted,鯉魚王
+sv2d-030,sv2d,030,,ja,,wanted,噬沙堡爺
+sv3-006,sv3,006,,ja,,wanted,三蜜蜂
+sv3-096,sv3,096,,ja,,wanted,愛吃豚
+sv3a-022,sv3a,022,,ja,,wanted,天蠍
+sv4k-017,sv4k,017,,ja,,wanted,墨海馬
+sv4m-054,sv4m,054,,ja,,wanted,青綿鳥
+sv4a-085,sv4a,085,,ja,,wanted,魔尼尼
 # --- 9 張第 3 組 Teeziro（全部 wanted）---
-sv5k-057,sv5k,057,,ja,g3teeziro,wanted,土龍節節
-sv5a-014,sv5a,014,,ja,g3teeziro,wanted,煤炭龜
-sv6-043,sv6,043,,ja,g3teeziro,wanted,海電嬰
-sv6a-028,sv6a,028,,ja,g3teeziro,wanted,大嘴蝠
-sv7-038,sv7,038,,ja,g3teeziro,wanted,呆呆獸
-sv7a-026,sv7a,026,,ja,g3teeziro,wanted,超音波幼蟲
-sv7a-031,sv7a,031,,ja,g3teeziro,wanted,投擲猴
-sv8-027,sv8,027,,ja,g3teeziro,wanted,海豹球
-sv8-046,sv8,046,,ja,g3teeziro,wanted,波克基古
+sv5k-057,sv5k,057,,ja,,wanted,土龍節節
+sv5a-014,sv5a,014,,ja,,wanted,煤炭龜
+sv6-043,sv6,043,,ja,,wanted,海電嬰
+sv6a-028,sv6a,028,,ja,,wanted,大嘴蝠
+sv7-038,sv7,038,,ja,,wanted,呆呆獸
+sv7a-026,sv7a,026,,ja,,wanted,超音波幼蟲
+sv7a-031,sv7a,031,,ja,,wanted,投擲猴
+sv8-027,sv8,027,,ja,,wanted,海豹球
+sv8-046,sv8,046,,ja,,wanted,波克基古
 # --- 6 張 Secret Stairway（全部 wanted）---
-sv10-084,sv10,084,,ja,secretStairway,wanted,傲骨燕
-sv9a-030,sv9a,030,,ja,secretStairway,wanted,泳圈鼬
-sv10-045,sv10,045,,ja,secretStairway,wanted,猴怪
-sv9-021,sv9,021,,ja,secretStairway,wanted,蓮葉童子
-sv9-004,sv9,004,,ja,secretStairway,wanted,派拉斯
-sv9a-013,sv9a,013,,ja,secretStairway,wanted,小火馬
+sv10-084,sv10,084,,ja,,wanted,傲骨燕
+sv9a-030,sv9a,030,,ja,,wanted,泳圈鼬
+sv10-045,sv10,045,,ja,,wanted,猴怪
+sv9-021,sv9,021,,ja,,wanted,蓮葉童子
+sv9-004,sv9,004,,ja,,wanted,派拉斯
+sv9a-013,sv9a,013,,ja,,wanted,小火馬
 # --- 皮卡丘 V-UNION（4 片組成一張）---
 s8a-vu-025,s8a,025,RRR,ja,vunion,wanted,皮卡丘V-UNION 左上
 s8a-vu-026,s8a,026,RRR,ja,vunion,wanted,皮卡丘V-UNION 右上
 s8a-vu-027,s8a,027,RRR,ja,vunion,wanted,皮卡丘V-UNION 左下
 s8a-vu-028,s8a,028,RRR,ja,vunion,wanted,皮卡丘V-UNION 右下
 sm10a-10040,sm10a,cid:10040,,ja,,owned,
+sv08-10116,sv08,cid:10116,,ja,collector,owned,
+sv7a-f-10072,sv7a,cid:10072,,zh-TW,,owned,

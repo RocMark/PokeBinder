@@ -17,6 +17,7 @@ const SEED_LABELS = [
   { id: 'ar',        name: '異圖',      color: '#9b7bff' },
   { id: 'p30',       name: '30th皮卡丘', color: '#ffe066' },
   { id: 'vunion',    name: 'V-UNION',  color: '#ffb703' },
+  { id: 'collector', name: '收藏家組合', color: '#e0a3ff' },
   { id: 'notFound',  name: '找不到',    color: '#ff6b6b' },
 ];
 
@@ -52,12 +53,17 @@ const LABEL_ALIAS = {
 /* 舊存檔沒有的預設標籤補進去；cards 參照到的未知標籤也補一個 */
 function ensureLabels(s) {
   s.labels = s.labels || [];
-  SEED_LABELS.forEach(l => { if (!s.labels.some(x => x.id === l.id)) s.labels.push({ ...l }); });
+  const removed = new Set(s.removedLabels || []);
+  SEED_LABELS.forEach(l => {
+    if (!removed.has(l.id) && !s.labels.some(x => x.id === l.id)) s.labels.push({ ...l });
+  });
   const known = new Set(s.labels.map(l => l.id));
-  Object.values(s.cards || {}).forEach(c =>
+  Object.values(s.cards || {}).forEach(c => {
+    if (c.labels) c.labels = c.labels.filter(id => !removed.has(id));
     (c.labels || []).forEach(id => {
       if (!known.has(id)) { s.labels.push({ id, name: id, color: '#8e99ab' }); known.add(id); }
-    }));
+    });
+  });
   return s;
 }
 
@@ -120,8 +126,10 @@ function newBinder(name = '我的卡冊', layout = '3x3', pages = DEFAULT_PAGES)
 }
 /* cards.js（抓圖腳本產出）是卡池的來源：裡面有的卡自動進卡池，
  * 使用者在 UI 改過的欄位不會被覆蓋，只補沒有的欄位。*/
-function mergeDB(cards, deleted = []) {
+function mergeDB(cards, deleted = [], removedLabels = []) {
   const gone = new Set(deleted);
+  const noLabel = new Set(removedLabels);
+  const clean = ls => (ls || []).filter(x => !noLabel.has(x));
   Object.entries(DB).forEach(([code, d]) => {
     if (gone.has(code)) return;            // 使用者刪掉的卡不要再被 cards.js 塞回來
     if (!cards[code]) {
@@ -132,7 +140,7 @@ function mergeDB(cards, deleted = []) {
         number: (d.number || '').split('/')[0],
         rarity: d.rarity || '',
         lang: d.lang || 'ja',
-        labels: [...(d.labels || [])],
+        labels: clean(d.labels),
         status: d.status === 'wanted' ? 'wanted' : 'owned',
         ja: d.name || '',
         zh: d.zh || '',
@@ -148,7 +156,7 @@ function mergeDB(cards, deleted = []) {
       if (!c.zh) c.zh = d.zh || '';
       c.notFound = !!d.notFound;
       c.reason = d.reason || '';
-      if (!(c.labels || []).length && (d.labels || []).length) c.labels = [...d.labels];
+      if (!(c.labels || []).length && clean(d.labels).length) c.labels = clean(d.labels);
     }
   });
   return cards;
@@ -179,9 +187,10 @@ function seedP30Binder(s) {
 
 /* 一次性：徹底移除三個組圖標籤（頁面本身已經是分組，標籤多餘），卡片其他欄位不動 */
 function dropGroupLabels(s) {
-  if (s.groupLabelsGone) return s;
-  s.groupLabelsGone = true;
+  if (s.groupLabelsGone2) return s;
+  s.groupLabelsGone2 = true;
   const ids = ['g2hyogonosuke', 'g3teeziro', 'secretStairway'];
+  s.removedLabels = [...new Set([...(s.removedLabels || []), ...ids])];   // 擋 cards.js 回填
   s.labels = (s.labels || []).filter(l => !ids.includes(l.id));
   Object.values(s.cards || {}).forEach(c => {
     if (c.labels) c.labels = c.labels.filter(x => !ids.includes(x));
@@ -308,7 +317,8 @@ function load() {
       Object.entries(s.cards).forEach(([code, c]) => { if (c.binder === undefined) c.binder = owner[code] || ''; });
     }
     s.deleted = s.deleted || [];
-    mergeDB(s.cards, s.deleted);
+    s.removedLabels = s.removedLabels || [];
+    mergeDB(s.cards, s.deleted, s.removedLabels);
     ensureLabels(s);
     return liftCurrentBinder(dropGroupLabels(seedArtists(seedGroupBinder(seedP30Binder(s)))));
   } catch (e) {
@@ -345,10 +355,11 @@ function card(code) {
     rarity: base.rarity || f.rarity || '',
   };
 }
+/* 顯示用卡名：依語言設定挑主要語言，沒有就往後遞補 */
 function title(c) {
-  const zh = c.zh, ja = c.ja;
-  const primary = state.lang === 'zh-TW' ? (zh || ja) : (ja || zh);
-  return primary || `${c.set} ${c.number}`.trim() || c.code;
+  const order = { 'zh-TW': ['zh', 'ja', 'en'], ja: ['ja', 'zh', 'en'], en: ['en', 'ja', 'zh'] };
+  const picked = (order[state.lang] || order['zh-TW']).map(k => c[k]).find(Boolean);
+  return picked || `${c.set} ${c.number}`.trim() || c.code;
 }
 
 /* ---------- 已放置 / 卡池 ----------
@@ -658,13 +669,6 @@ function cardEl(code, origin) {
   tags.appendChild(lb);
   d.appendChild(tags);
 
-  const ty = typeOf(c.type);
-  if (ty) {
-    const p = el('span', 'type-pip');
-    p.style.background = ty.color;
-    p.title = `屬性：${ty.name}`;
-    d.appendChild(p);
-  }
   if (c.notFound) {
     const nf = el('span', 'nf-badge');
     nf.textContent = '找不到';
@@ -1487,6 +1491,7 @@ $('#btnNewLabel').onclick = () => {
 function deleteLabel(id) {
   const l = labelOf(id);
   if (!l || !confirm(`刪除標籤「${l.name}」？`)) return;
+  state.removedLabels = [...new Set([...(state.removedLabels || []), id])];   // 不讓 cards.js 回填
   state.labels = state.labels.filter(x => x.id !== id);
   Object.values(state.cards).forEach(c => c.labels = (c.labels || []).filter(x => x !== id));
   filters.label.delete(id);
