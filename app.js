@@ -390,7 +390,43 @@ function load() {
     return defaultState();
   }
 }
-function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function save() {
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+  syncToFile();
+}
+
+/* 若是透過 server.cjs 開的（http://localhost…），改動自動寫回 data/binder.json，
+ * 讓唯讀頁 view.html 與 git 裡的快照跟著更新。用 file:// 開則略過。*/
+let syncTimer = null, syncWarned = false;
+function syncToFile() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    try {
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setSyncBadge('已同步到 data/binder.json', true);
+    } catch (e) {
+      if (!syncWarned) {
+        syncWarned = true;
+        toast('自動存檔失敗（沒跑 server.cjs？）改用「匯出 JSON」');
+      }
+      setSyncBadge('未同步', false);
+    }
+  }, 800);
+}
+function setSyncBadge(text, ok) {
+  const b = $('#syncBadge');
+  if (!b) return;
+  b.hidden = false;
+  b.textContent = ok ? '✓ 已存檔' : '⚠ 未存檔';
+  b.title = text;
+  b.classList.toggle('bad', !ok);
+}
 
 /* 這四個在 load() 期間就會被呼叫 → 必須用 function 宣告（有 hoisting），
  * 寫成 const 箭頭函式會踩 TDZ：Cannot access 'uid' before initialization */

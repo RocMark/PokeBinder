@@ -94,6 +94,24 @@ sm10a-10040,sm10a,cid:10040,,ja,,owned,
 - slug 打錯時遊遊亭會 fallback 成別的 set 頁，腳本偵測得到，會把卡標成「找不到」而不是抓錯圖。
 - 日版沒有單獨 `SV1`，分成 `sv01s`（朱ex）與 `sv01v`（紫ex）。繁中 Asia set（`AS5a`）無日版對應。
 
+## 本機跑（建議：改動會自動存檔）
+
+```bash
+cd pokemon-binder
+node server.cjs          # http://localhost:4173
+```
+
+| 網址 | 說明 |
+|---|---|
+| `http://localhost:4173/index.html` | 編輯頁，改動 0.8 秒後自動寫回 `data/binder.json` |
+| `http://localhost:4173/view.html` | 唯讀頁，讀的就是那份 `data/binder.json` |
+
+- 編輯頁左上角有同步徽章：`✓ 已存檔` 代表寫檔成功，`⚠ 未存檔` 代表 server 沒跑
+- 寫檔前會先備份成 `data/binder.prev.json`
+- server 只聽 `127.0.0.1`，不對外
+- 直接用 `file://` 開 `index.html` 仍可編輯（資料只存瀏覽器 localStorage），但不會寫檔，也開不了 `view.html`
+- 兩頁之間可直接切換：編輯頁「🔗 唯讀頁」／唯讀頁「✎ 編輯頁」
+
 ## 發佈到 GitHub Pages
 
 ### 前置條件
@@ -119,9 +137,17 @@ sm10a-10040,sm10a,cid:10040,,ja,,owned,
 
 ### 更新唯讀頁的內容
 
-`view.html` 讀的是 `data/binder.json` 快照，不會自動跟著你本機的編輯跑。要更新：
+用 `node server.cjs` 開的話，編輯時就會自動寫回 `data/binder.json`，推上去即可：
 
-1. 編輯頁右上按 **匯出 JSON** → 下載 `binder-export.json`
+```bash
+git add data/binder.json
+git commit -m "chore: 更新卡冊快照"
+git push
+```
+
+沒跑 server（用 `file://` 開）時要手動：
+
+1. 編輯頁漢堡選單 → **匯出 JSON** → 下載 `binder-export.json`
 2. 改名成 `binder.json`，蓋掉 `data/binder.json`
 3. 推上去：
 

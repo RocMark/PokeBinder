@@ -616,6 +616,13 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .page-meta .ptitle:focus{outline:none;border-bottom-color:var(--accent-2)}
 
+.sync-badge{
+  background:rgba(95,191,106,.15);border:1px solid #5fbf6a;color:#b7f0bf;
+  border-radius:999px;padding:1px 8px;font-size:11px;white-space:nowrap;
+}
+.sync-badge.bad{background:rgba(255,107,107,.15);border-color:#ff6b6b;color:#ffc9c2}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+
 /* ---------- 卡池瀏覽模式 ---------- */
 .gallery{width:100%;padding:4px}
 .gallery-grid{
