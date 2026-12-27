@@ -5,3 +5,5 @@ node_modules/
 server.log
 data/binder.prev.json
 .cache/pw-cardrush/
+*.out
+.pool-moves.json

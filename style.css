@@ -402,6 +402,16 @@ body.resizing{cursor:col-resize;user-select:none}
   padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.7);
   max-width:min(900px,92vw);max-height:88vh;
 }
+/* 右上角 ✕：窄螢幕用它取代底下的「關閉」文字鈕 */
+.pv-close-x{
+  position:absolute;top:8px;right:8px;z-index:3;display:none;
+  width:34px;height:34px;line-height:1;font-size:17px;
+  background:rgba(20,24,32,.88);color:var(--text);
+  border:1px solid var(--line);border-radius:50%;
+  cursor:pointer;padding:0;
+}
+.pv-close-x:active{background:rgba(40,46,58,.95)}
+
 .preview-img{
   position:relative;overflow:hidden;border-radius:10px;
   width:min(400px,44vw);height:min(560px,78vh);
@@ -512,6 +522,16 @@ body.resizing{cursor:col-resize;user-select:none}
 .tab.placed-toggle.on{color:#7fd1b9;border-color:#7fd1b9;background:rgba(127,209,185,.12)}
 .wantchk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;margin-top:6px}
 
+/* 側邊欄常駐標籤列 */
+.label-bar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.label-bar .chip{cursor:pointer}
+.label-bar .chip.empty{opacity:.42}
+.label-bar .all-chip{
+  border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+  font-size:11px;color:var(--muted);cursor:pointer;
+}
+.label-bar .all-chip.on{color:var(--accent-2);border-color:var(--accent-2);background:rgba(255,203,5,.08)}
+
 /* ---------- 想要清單卡 ---------- */
 .card.wanted{border-style:dashed;border-color:#5a6478}
 .card.wanted img{filter:grayscale(.85) brightness(.8)}
@@ -526,6 +546,13 @@ body.resizing{cursor:col-resize;user-select:none}
   background:#1d3a63;border:1px solid #4fa3ff;color:#bfe0ff;
 }
 .card.wanted .lang-badge{top:16px}
+
+/* 關掉遮蓋：灰階與斜紋拿掉，只留虛線框與「缺」徽章 */
+body.no-want-mask .card.wanted img{filter:none}
+body.no-want-mask .card.wanted::after{display:none}
+
+.tab.mask-toggle{flex:0 0 auto;padding:4px 7px;color:#9aa3b8;border-color:#39415a}
+.tab.mask-toggle.on{color:#bfe0ff;border-color:#4fa3ff;background:rgba(79,163,255,.12)}
 
 /* ---------- 找不到的卡 ---------- */
 .card.notfound{
@@ -756,11 +783,21 @@ body.narrow .zoom-ctl input[type=range]{flex:1;width:auto}
 body.narrow .flip-zone{width:64px;top:96px}
 body.narrow .flip-zone span{width:42px;height:42px;font-size:30px}
 body.narrow .spread{padding:10px}
+
+/* 手機捲動模式：所有頁面直向排成一條 */
+.mobile-only{display:none}
+body.narrow .mobile-only{display:inline-block}
+.scroll-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.spread > .scroll-col{margin:auto;zoom:var(--z,1)}
+body.scroll-mode.narrow .flip-zone{display:none}
 body.narrow .page{--cw:92px}
 body.narrow .page[data-layout="2x2"]{--cw:132px}
 body.narrow /* 大圖預覽改直向，資訊在下 */
   .preview{padding:10px}
-body.narrow .preview-box{flex-direction:column;gap:10px;max-height:94vh;overflow-y:auto;padding:12px}
+body.narrow .preview-box{position:relative;flex-direction:column;gap:10px;max-height:94vh;overflow-y:auto;padding:12px}
+/* sticky + align-self：資訊往下捲時 ✕ 仍黏在右上 */
+body.narrow .pv-close-x{display:block;position:sticky;top:0;align-self:flex-end;margin:-4px -4px -34px 0}
+body.narrow #pvClose2{display:none}
 body.narrow .preview-img{width:min(78vw,340px);height:auto;aspect-ratio:63/88}
 body.narrow .preview-info{max-width:100%;min-width:0;max-height:none;overflow:visible}
 body.narrow .preview-btns .btn{flex:1 1 auto}

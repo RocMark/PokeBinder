@@ -87,9 +87,10 @@
       <div class="tabs" id="poolTabs">
         <button class="tab on" data-tab="all">全部 <span class="count" data-c="all">0</span></button>
         <button class="tab" data-tab="owned">已有 <span class="count" data-c="owned">0</span></button>
-        <button class="tab" data-tab="wanted">想要 <span class="count" data-c="wanted">0</span></button>
+        <button class="tab" data-tab="wanted">缺 <span class="count" data-c="wanted">0</span></button>
         <button class="tab" data-tab="recent" title="最近加進卡池的卡，新的排前面">最近 <span class="count" data-c="recent">0</span></button>
         <button id="btnShowPlaced" class="tab placed-toggle" title="預設隱藏已放進本冊的卡">已放入 <span class="count" id="placedCount">0</span></button>
+        <button id="btnWantMask" class="tab mask-toggle" title="「缺」的卡預設灰階＋斜紋遮蓋，點這裡關掉遮蓋看原圖">缺卡遮蓋</button>
       </div>
       <input id="poolSearch" type="search"
              placeholder="搜尋或新增：sv11W F 014 ball"
@@ -98,6 +99,8 @@
     </div>
 
     <div class="facets">
+      <!-- 標籤直接排出來點，不必開下拉 -->
+      <div id="labelBar" class="chips label-bar"></div>
       <div class="facet-row">
         <div class="dd" data-facet="label">
           <button class="dd-btn">標籤 <span class="dd-n"></span><i>▾</i></button>
@@ -144,6 +147,8 @@
       </span>
       <span id="pageLabel" class="page-label">—</span>
 
+      <button id="btnScrollMode" class="btn mobile-only" title="手機：左右滑翻頁 ⟷ 上下捲動一路到底">↕ 捲動</button>
+
       <span class="divider"></span>
       <button id="btnAddPage" class="btn round" title="新增一頁">＋</button>
       <button id="btnDelPage" class="btn round danger" title="刪除本頁">🗑</button>
@@ -170,6 +175,7 @@
 
 <div id="preview" class="preview" hidden>
   <div class="preview-box">
+    <button id="pvCloseX" class="pv-close-x" type="button" title="關閉" aria-label="關閉">✕</button>
     <div class="preview-left">
       <div class="preview-img" id="pvStage">
         <img id="pvImg" alt="" draggable="false">

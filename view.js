@@ -195,7 +195,7 @@ function cardEl(code) {
 
   if (c.status === 'wanted') {
     const w = el('span', 'want-badge');
-    w.textContent = '想要';
+    w.textContent = '缺';
     d.appendChild(w);
   }
   if (c.labels && c.labels.length) {
@@ -307,7 +307,7 @@ function openPreview(code) {
     <h4>資訊</h4>
     ${row('set / 卡號', `${c.set} ${c.number}`.trim() || '—')}
     ${row('卡面語言', c.lang === 'zh-TW' ? '繁中版' : '日版')}
-    ${row('狀態', c.notFound ? '找不到' : (c.status === 'wanted' ? '想要' : '已有'))}
+    ${row('狀態', c.notFound ? '找不到' : (c.status === 'wanted' ? '缺' : '已有'))}
     <div class="row"><span>已放進</span><b>${inBinders.length
       ? inBinders.map(b => `<span class="in-binder">${esc(b.name)}</span>`).join(' ') : '尚未放入任何卡冊'}</b></div>
     <div class="chips" id="pvChips"></div>

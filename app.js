@@ -29,13 +29,16 @@ const DEFAULT_POOLS = [
   { id: 'highValue', name: '高價卡池' },
   { id: 'wantPool', name: '想要的卡池' },
   { id: 'normalPool', name: '普卡卡池' },
+  { id: 'triage', name: '待整理卡池' },
 ];
 const ZOOM_MIN = 0.4, ZOOM_MAX = 2;
 const DB = window.CARD_DB || {};   // cards.js 注入：{ code: {ja, img, set, number, rarity, ...} }
 
 /* ---------- 預設標籤（zh-TW） ---------- */
 const SEED_LABELS = [
-  { id: 'ball',      name: '球閃',      color: '#ffcb05' },
+  { id: 'ball',       name: '普通球閃',  color: '#ffcb05' },
+  { id: 'ballMaster', name: '大師球閃',  color: '#b06bff' },
+  { id: 'mirror',     name: '鏡閃',      color: '#7fd1b9' },
   { id: 'pokemonGo', name: '寶可夢GO',  color: '#4fa3ff' },
   { id: 'ar',        name: '異圖',      color: '#9b7bff' },
   { id: 'p30',       name: '30th皮卡丘', color: '#ffe066' },
@@ -64,7 +67,12 @@ const typeOf = id => TYPES.find(t => t.id === id);
 
 /* 文字 → 標籤 id（新增代碼時自動套用） */
 const LABEL_ALIAS = {
-  ball: 'ball', 球閃: 'ball', 'ball閃': 'ball',
+  /* 只寫「球閃」一律當普通球（モンスターボール柄）；大師球要明寫 */
+  ball: 'ball', 球閃: 'ball', 'ball閃': 'ball', 普通球閃: 'ball',
+  monsterball: 'ball', モンスターボール: 'ball', 普通球: 'ball',
+  ballmaster: 'ballMaster', masterball: 'ballMaster', 大師球閃: 'ballMaster',
+  大師球: 'ballMaster', マスターボール: 'ballMaster',
+  mirror: 'mirror', 鏡閃: 'mirror', ミラー: 'mirror', 'mirror仕様': 'mirror',
   pokemongo: 'pokemonGo', pokemon_go: 'pokemonGo', go: 'pokemonGo', 寶可夢go: 'pokemonGo',
   ar: 'ar', 異圖: 'ar',
   p30: 'p30', '30th': 'p30', '30thpikachu': 'p30', '30th皮卡丘': 'p30', '30picachu': 'p30',
@@ -77,6 +85,9 @@ const LABEL_ALIAS = {
 function ensureLabels(s) {
   s.labels = s.labels || [];
   const removed = new Set(s.removedLabels || []);
+  // 舊存檔的「球閃」改名為「普通球閃」（大師球閃／鏡閃是另外兩個標籤）
+  const oldBall = s.labels.find(l => l.id === 'ball' && l.name === '球閃');
+  if (oldBall) oldBall.name = '普通球閃';
   SEED_LABELS.forEach(l => {
     if (!removed.has(l.id) && !s.labels.some(x => x.id === l.id)) s.labels.push({ ...l });
   });
@@ -136,6 +147,14 @@ let curPool = localStorage.getItem('pkmn-cur-pool') || 'all';   // 'all' 或 poo
 const RECENT_LIMIT = 40;      // 「最近」分頁最多列幾張
 /* 放進本冊的卡預設從卡池隱藏；按「已放入」可以把它們叫回來 */
 let showPlaced = localStorage.getItem('pkmn-show-placed') === '1';
+/* 「缺」的卡遮蓋（灰階＋斜紋）：預設關閉，要看遮蓋自己按按鈕開 */
+let wantMask = localStorage.getItem('pkmn-want-mask') === '1';
+
+function applyWantMask() {
+  document.body.classList.toggle('no-want-mask', !wantMask);
+  const b = document.getElementById('btnWantMask');
+  if (b) b.classList.toggle('on', wantMask);
+}
 let groupBy = 'none';         // none | set | label | status | lang | rarity
 let collapsed = new Set();
 
@@ -749,8 +768,39 @@ function renderBinderSelect() {
 
 function renderPagerCtl() { /* 尺寸切換已移除；新卡冊建立時決定 2x2 或 3x3 */ }
 
+/* 側邊欄常駐標籤列：一顆一顆點（只看／隱藏／取消），外加「全部」清掉標籤篩選 */
+function renderLabelChipBar() {
+  const bar = $('#labelBar');
+  if (!bar) return;
+  bar.innerHTML = '';
+
+  const all = el('span', 'chip all-chip' + (filters.label.size ? ' off' : ' on'));
+  all.textContent = `全部（${state.labels.length}）`;
+  all.title = filters.label.size ? '清掉標籤篩選，看全部' : '目前就是全部';
+  all.onclick = () => { filters.label.clear(); renderLabelBar(); renderPool(); };
+  bar.appendChild(all);
+
+  // 每個標籤標出這個卡池裡有幾張，0 張的淡出但仍可點
+  const inPool = Object.keys(state.cards)
+    .filter(c => curPool === 'all' || (state.cards[c].pool || 'main') === curPool);
+  const n = {};
+  inPool.forEach(c => (state.cards[c].labels || []).forEach(id => n[id] = (n[id] || 0) + 1));
+
+  state.labels.forEach(l => {
+    const s3 = filters.label.get(l.id) || 0;
+    const c = chip({ ...l, name: `${l.name}${n[l.id] ? '（' + n[l.id] + '）' : ''}` }, s3);
+    if (!n[l.id]) c.classList.add('empty');
+    c.title = s3 === 1 ? '目前：只看這個標籤　再點＝隱藏'
+            : s3 === -1 ? '目前：隱藏這個標籤　再點＝取消'
+            : '點一下＝只看這個標籤';
+    c.onclick = () => { cycleFilter('label', l.id); renderLabelBar(); renderPool(); };
+    bar.appendChild(c);
+  });
+}
+
 function renderLabelBar() {
-  // 標籤
+  renderLabelChipBar();
+  // 標籤（下拉裡那份，留著做新增／刪除標籤）
   fillChips($('#labelFilter'), 'label', state.labels, l => {
     const x = el('span', 'x');
     x.textContent = '×';
@@ -770,11 +820,18 @@ function renderLabelBar() {
   bf.value = keepBf;
   bf.onchange = renderPool;
 
-  // 屬性、稀有度：單選下拉
+  // 屬性、稀有度：單選下拉。稀有度只列「目前選定卡池」裡真的有的
   fillSelect($('#typeSelect'), 'type', '屬性：全部', TYPES.map(t => [t.id, t.name]));
-  const rs = [...new Set(Object.keys(state.cards).map(c => card(c).rarity).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b));
-  fillSelect($('#raritySelect'), 'rarity', '稀有度：全部', rs.map(r => [r, r]));
+  const inPool = Object.keys(state.cards)
+    .filter(c => curPool === 'all' || (state.cards[c].pool || 'main') === curPool);
+  const counts = {};
+  inPool.forEach(c => { const r = card(c).rarity; if (r) counts[r] = (counts[r] || 0) + 1; });
+  // 已選的稀有度就算這池沒有也留著，不然下拉會跟實際套用的篩選對不上
+  const picked = [...filters.rarity.keys()];
+  picked.forEach(r => { if (!(r in counts)) counts[r] = 0; });
+  const rs = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+  fillSelect($('#raritySelect'), 'rarity', '稀有度：全部',
+    rs.map(r => [r, counts[r] ? `${r}（${counts[r]}）` : `${r}（這池沒有）`]));
   renderFilterSummary();
 }
 
@@ -928,17 +985,29 @@ function renderGallery() {
   spread.appendChild(wrap);
 }
 
+/* 預覽模式下空白頁不顯示；編輯模式照舊顯示全部 */
+function pageIsEmpty(p) { return !p.slots.some(Boolean); }
+function viewPages(b) {
+  if (!previewMode) return b.pages;
+  const kept = b.pages.filter(p => !pageIsEmpty(p));
+  return kept.length ? kept : b.pages;   // 整本都空就別把畫面清光
+}
+function origPageIndex(b, p) { return b.pages.indexOf(p); }
+
 function renderSpread() {
   if (galleryMode) return renderGallery();
   const b = binder();
-  const total = b.pages.length;
-  const step = pageStep();
+  const pages = viewPages(b);
+  const total = pages.length;
+  const step = scrollMode && isNarrow() ? 1 : pageStep();
   if (b.cursor >= total) b.cursor = Math.max(0, total - step);
   if (step === 2 && b.cursor % 2 === 1) b.cursor -= 1;
 
-  const left = b.pages[b.cursor];
-  const right = step === 2 ? b.pages[b.cursor + 1] : null;
-  $('#pageLabel').textContent = total ? `/ 共 ${total} 頁` : '尚無頁面';
+  const left = pages[b.cursor];
+  const right = step === 2 ? pages[b.cursor + 1] : null;
+  $('#pageLabel').textContent = total
+    ? (previewMode && total < b.pages.length ? `/ 共 ${total} 頁（略過 ${b.pages.length - total} 空頁）` : `/ 共 ${total} 頁`)
+    : '尚無頁面';
 
   // 卡頁下拉：顯示目前跨頁的名稱，可直接跳頁
   renderPageJump(b);
@@ -948,14 +1017,37 @@ function renderSpread() {
     spread.innerHTML = '<p class="hint">這本卡冊沒有頁面，按上方「＋ 2×2 頁 / ＋ 3×3 頁」新增。</p>';
     return;
   }
+
+  // 手機捲動模式：所有頁面直向排成一條，一路捲到最後一頁
+  if (scrollMode && isNarrow()) {
+    const col = el('div', 'scroll-col');
+    pages.forEach(p => col.appendChild(pageEl(p, origPageIndex(b, p))));
+    spread.appendChild(col);
+    applyZoom();
+    return;
+  }
+
   const body = el('div', 'binder-body' + (step === 1 ? ' single' : ''));
-  if (left) body.appendChild(pageEl(left, b.cursor));
+  if (left) body.appendChild(pageEl(left, origPageIndex(b, left)));
   if (step === 2) {
     body.appendChild(ringsEl());
-    body.appendChild(right ? pageEl(right, b.cursor + 1) : ghostPage());
+    body.appendChild(right ? pageEl(right, origPageIndex(b, right)) : ghostPage());
   }
   spread.appendChild(body);
   applyZoom();
+}
+
+/* ---------- 手機：左右滑翻頁 ⟷ 上下捲動一路到底 ---------- */
+let scrollMode = localStorage.getItem('pkmn-scroll-mode') === '1';
+function applyScrollMode() {
+  document.body.classList.toggle('scroll-mode', scrollMode);
+  const b = $('#btnScrollMode');
+  if (!b) return;
+  b.textContent = scrollMode ? '⇄ 翻頁' : '↕ 捲動';
+  b.title = scrollMode
+    ? '目前：上下捲動看完整本。點一下改回左右滑翻頁'
+    : '目前：左右滑翻頁。點一下改成上下捲動一路看到最後一頁';
+  b.classList.toggle('primary', scrollMode);
 }
 
 /* ---------- 預覽模式：藏掉卡池與編輯工具，只留卡冊 ---------- */
@@ -973,6 +1065,16 @@ function setPreviewMode(on) {
   requestAnimationFrame(zoomToFit);      // 版面寬度變了，重新套符合視窗
 }
 $('#btnPreviewMode').onclick = () => setPreviewMode(!previewMode);
+
+$('#btnScrollMode').onclick = () => {
+  scrollMode = !scrollMode;
+  localStorage.setItem('pkmn-scroll-mode', scrollMode ? '1' : '0');
+  binder().cursor = 0;
+  applyScrollMode();
+  render();
+  requestAnimationFrame(zoomToFit);
+  toast(scrollMode ? '上下捲動看完整本' : '左右滑翻頁');
+};
 
 document.querySelectorAll('.seg-btn').forEach(b => {
   b.onclick = () => {
@@ -1052,6 +1154,16 @@ function fitIfUnset() {
 }
 /* 把跨頁縮到剛好塞進視窗 */
 function zoomToFit() {
+  // 捲動模式：高度由整條決定，只能依單頁寬度算「符合視窗」
+  const col = spread.querySelector('.scroll-col');
+  if (col) {
+    const page = col.querySelector('.page');
+    if (!page) return;
+    const z0 = curZoom();
+    const w = page.getBoundingClientRect().width / z0;
+    if (w) setZoom((spread.clientWidth - 24) / w);
+    return;
+  }
   const body = spread.querySelector('.binder-body');
   if (!body) return;
   const z = curZoom();
@@ -1068,17 +1180,18 @@ const pageLabelOf = (p, i) => {
 };
 function renderPageJump(b) {
   const btn = $('#pjBtn'), panel = $('#pjPanel');
-  const cur = b.pages[b.cursor];
-  btn.innerHTML = `${esc(cur ? pageLabelOf(cur, b.cursor) : '—')}<i>▾</i>`;
+  const list = viewPages(b);                 // 預覽模式只列非空頁
+  const cur = list[b.cursor];
+  btn.innerHTML = `${esc(cur ? pageLabelOf(cur, origPageIndex(b, cur)) : '—')}<i>▾</i>`;
 
   panel.innerHTML = '';
-  b.pages.forEach((p, i) => {
+  list.forEach((p, i) => {
     const row = el('div', 'pj-row' + (i === b.cursor ? ' cur' : ''));
-    row.draggable = true;
+    row.draggable = !previewMode;            // 預覽模式不給拖曳排序（索引會對不上原始頁序）
     row.dataset.i = i;
     row.innerHTML =
       `<span class="pj-grip" title="拖曳調整順序">⠿</span>` +
-      `<span class="pj-name">${esc(pageLabelOf(p, i))}</span>` +
+      `<span class="pj-name">${esc(pageLabelOf(p, origPageIndex(b, p)))}</span>` +
       `<span class="pj-n">${p.slots.filter(Boolean).length}/${p.slots.length}</span>`;
 
     row.onclick = ev => {
@@ -1261,7 +1374,7 @@ function cardEl(code, origin) {
     d.appendChild(nf);
   } else if (c.status === 'wanted') {
     const w = el('span', 'want-badge');
-    w.textContent = '想要';
+    w.textContent = '缺';
     d.appendChild(w);
   }
 
@@ -1334,6 +1447,7 @@ function renderPool() {
   const placedNow = placedIn(binder());
   $('#placedCount').textContent = placedNow.size;
   $('#btnShowPlaced').classList.toggle('on', showPlaced);
+  $('#btnWantMask').classList.toggle('on', wantMask);
 
   const codes = filteredPoolCodes(placedNow);
   poolEl.innerHTML = '';
@@ -1365,7 +1479,7 @@ function groupCodes(codes) {
   codes.forEach(code => {
     const c = card(code);
     if (groupBy === 'set') push(c.set || '未分類', code);
-    else if (groupBy === 'status') push(c.status === 'wanted' ? '想要' : '已有', code);
+    else if (groupBy === 'status') push(c.status === 'wanted' ? '缺' : '已有', code);
     else if (groupBy === 'lang') push(c.lang === 'zh-TW' ? '繁中版' : '日版', code);
     else if (groupBy === 'rarity') push(c.rarity || '無稀有度', code);
     else if (groupBy === 'type') push((typeOf(c.type) || {}).name || '未設屬性', code);
@@ -1513,7 +1627,7 @@ function openPreview(code) {
     </div>
 
     <div class="preview-btns top">
-      <button id="pvWant" class="btn">${c.status === 'wanted' ? '✓ 標為已入手' : '☆ 加進想要'}</button>
+      <button id="pvWant" class="btn">${c.status === 'wanted' ? '✓ 標為已入手' : '☆ 標為缺'}</button>
       <button id="pvDup" class="btn" title="同一張卡的另一個版本（不同稀有度／球閃等），共用同一張圖">⧉ 複製一張</button>
       <button id="pvRemove" class="btn danger" ${inBinders.length ? '' : 'hidden'}
         title="把這張卡從卡冊格子上拿掉（卡片仍留在卡池，不會刪除）">⤴ 移出卡冊格子</button>
@@ -1535,7 +1649,7 @@ function openPreview(code) {
     <h4>資訊</h4>
     ${row('set / 卡號', `${c.set} ${c.number}`.trim() || '—')}
     ${row('卡面語言', c.lang === 'zh-TW' ? '繁中版' : '日版')}
-    ${row('狀態', c.notFound ? '找不到' : (c.status === 'wanted' ? '想要' : '已有'))}
+    ${row('狀態', c.notFound ? '找不到' : (c.status === 'wanted' ? '缺' : '已有'))}
     <div class="row"><span>已放進</span><b>${inBinders.length
       ? inBinders.map(b => `<span class="in-binder">${esc(b.name)}</span>`).join(' ')
       : '尚未放入任何卡冊'}</b></div>
@@ -1687,6 +1801,7 @@ function bindersWith(code) {
 function closePreview() { $('#preview').hidden = true; pvCode = null; }
 
 $('#preview').addEventListener('click', ev => { if (ev.target === $('#preview')) closePreview(); });
+$('#pvCloseX').onclick = closePreview;   // 窄螢幕右上角 ✕
 window.addEventListener('keydown', ev => {
   if (ev.key !== 'Escape') return;
   if (!$('#preview').hidden) closePreview();     // 先關大圖
@@ -1984,9 +2099,10 @@ window.addEventListener('keydown', ev => {
 
 /* ---------- 翻頁（按鈕 / 左右滑 / 方向鍵） ---------- */
 function flip(dir) {
+  if (scrollMode && isNarrow()) return false;   // 捲動模式不翻頁
   const b = binder();
   const next = b.cursor + dir * pageStep();
-  if (next < 0 || next >= b.pages.length) return false;
+  if (next < 0 || next >= viewPages(b).length) return false;
 
   // 翻頁動畫：一次翻兩頁，所以複製整個跨頁疊在原位再轉走
   const src = spread.querySelector('.binder-body');
@@ -2404,6 +2520,13 @@ $('#btnShowPlaced').onclick = () => {
   toast(showPlaced ? '顯示已放入本冊的卡' : '已放入的卡從卡池隱藏');
 };
 
+$('#btnWantMask').onclick = () => {
+  wantMask = !wantMask;
+  localStorage.setItem('pkmn-want-mask', wantMask ? '1' : '0');
+  applyWantMask();
+  toast(wantMask ? '「缺」的卡加上灰階遮蓋' : '已移除「缺」的卡遮蓋，顯示原圖');
+};
+
 /* ---------- 匯出 / 匯入 ---------- */
 $('#btnExport').onclick = () =>
   download('binder-export.json', JSON.stringify(state, null, 2), 'application/json');
@@ -2488,6 +2611,8 @@ $('#btnReloadSnapshot').onclick = async () => {
   applyPreviewMode();
   applyGalleryMode();
   applyLayoutMode();
+  applyWantMask();
+  applyScrollMode();
   render();
   // 開啟時預設套用「符合視窗」；圖片載入後尺寸才穩，所以延後一拍再算
   requestAnimationFrame(() => requestAnimationFrame(fitIfUnset));
