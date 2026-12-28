@@ -1322,6 +1322,13 @@ function pageEl(page, index) {
   return p;
 }
 
+/* 球閃卡的鍍膜遮罩：普通球 → 彩虹，大師球 → 紫粉（CSS 畫，不動圖檔） */
+function ballFx(d, c) {
+  const ids = c.labels || [];
+  if (ids.includes('ball')) d.classList.add('fx-ball');
+  if (ids.includes('ballMaster')) d.classList.add('fx-ball', 'fx-ball-master');
+}
+
 function cardEl(code, origin) {
   const c = card(code);
   const d = el('div', 'card');
@@ -1330,6 +1337,7 @@ function cardEl(code, origin) {
   if (selected === code) d.classList.add('sel');
   if (c.status === 'wanted') d.classList.add('wanted');
   if (c.notFound) d.classList.add('notfound');
+  ballFx(d, c);
   if (origin.from === 'pool' && inCurrentBinder(code)) {
     d.classList.add('placed');
     const b = el('span', 'placed-badge');

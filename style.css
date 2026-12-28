@@ -388,6 +388,46 @@ body.resizing{cursor:col-resize;user-select:none}
 }
 .pool .card{aspect-ratio:var(--card-ratio);height:auto}
 
+/* ---------- 球閃鍍膜（labels: ball / ballMaster） ---------- */
+/* 寶可夢球圖樣當 mask，底下鋪彩虹漸層，用 screen 疊在卡圖上模擬反光箔 */
+.card.fx-ball{
+  --ball-tile:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2026%2026'%3E%3Cg%20fill='none'%20stroke='%23fff'%20stroke-width='1.5'%3E%3Ccircle%20cx='6.5'%20cy='6.5'%20r='4.6'/%3E%3Ccircle%20cx='6.5'%20cy='6.5'%20r='1.5'/%3E%3Cpath%20d='M1.9%206.5h3.1M8%206.5h3.1'/%3E%3Ccircle%20cx='19.5'%20cy='19.5'%20r='4.6'/%3E%3Ccircle%20cx='19.5'%20cy='19.5'%20r='1.5'/%3E%3Cpath%20d='M14.9%2019.5h3.1M21%2019.5h3.1'/%3E%3C/g%3E%3C/svg%3E");
+  --ball-sheen:linear-gradient(115deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,238,160,.75) 16%,
+    rgba(130,255,225,.62) 33%,
+    rgba(170,185,255,.70) 50%,
+    rgba(255,170,225,.62) 67%,
+    rgba(255,255,255,0) 86%);
+}
+.card.fx-ball::before{
+  content:"";
+  position:absolute;inset:0;z-index:1;
+  pointer-events:none;
+  background:var(--ball-sheen), rgba(255,255,255,.2);
+  background-size:280% 280%, auto;
+  background-position:0% 50%, 0 0;
+  -webkit-mask-image:var(--ball-tile);
+  mask-image:var(--ball-tile);
+  -webkit-mask-size:26px 26px;
+  mask-size:26px 26px;
+  mix-blend-mode:screen;
+  opacity:.6;
+  transition:background-position .5s ease, opacity .2s ease;
+}
+.card.fx-ball:hover::before{background-position:100% 50%, 0 0;opacity:.88}
+
+/* 大師球：紫粉色系 */
+.card.fx-ball-master{
+  --ball-sheen:linear-gradient(115deg,
+    rgba(255,255,255,0) 0%,
+    rgba(206,150,255,.78) 16%,
+    rgba(255,150,220,.66) 36%,
+    rgba(160,140,255,.74) 56%,
+    rgba(230,180,255,.60) 72%,
+    rgba(255,255,255,0) 88%);
+}
+
 /* ---------- toast ---------- */
 /* ---------- 長按放大預覽 ---------- */
 .preview{
