@@ -527,3 +527,26 @@ t-s08b-202,s08b,202,,ja,,wanted,岩狗狗,arPool
 t-s08b-185,s08b,185,,ja,,wanted,暴雪王,arPool
 t-m02a-032-b,m02a,コダック(エネルギーマーク柄/ミラー仕様),,ja,mirror,wanted,可達鴨,triage
 t-s06a-041-b,s06a,041,RRR,ja,,wanted,仙子伊布VMAX,triage
+t-sv01a-083,sv01a,083,AR,ja,,wanted,夢妖魔,arPool
+# --- 2026-12-27 新增已擁有 ---
+sv2a-f-061,sv2a,061,,zh-TW,ball,owned
+sv2p-f-029,sv2p,029,,zh-TW,,owned
+sv11b-f-089,sv11b,089,,zh-TW,,owned
+as6b-f-199,sm11b,cid:10055,,zh-TW,,owned,小慈怪
+sv11w-f-030,sv11w,030,,zh-TW,,owned
+sv2a-f-138,sv2a,138,,zh-TW,,owned
+sv6-f-024,sv6,024,,zh-TW,,owned
+m3-f-087,m3,087,,zh-TW,,owned
+sv10-f-110,sv10,110,,zh-TW,,owned
+sv8a-f-040,sv8a,040,,zh-TW,,owned
+sv8a-f-068,sv8a,068,,zh-TW,,owned
+s12a-f-180,s12a,180,,zh-TW,,owned
+s12a-f-175,s12a,175,,zh-TW,,owned
+sv4k-f-075,sv4k,075,,zh-TW,,owned
+sv9-111,sv9,111,AR,ja,,owned,嗡蝠
+t-sv11w-087,sv11w,087,AR,ja,,wanted,蟲寶包,arPool
+t-sv11w-089,sv11w,089,AR,ja,,wanted,保母蟲,arPool
+# --- 2026-12-28 新增想要 ---
+sv11b-f-020,sv11b,020,,zh-TW,,wanted
+sv11b-f-021,sv11b,021,,zh-TW,,wanted
+m4-112,m4,112,,ja,,owned

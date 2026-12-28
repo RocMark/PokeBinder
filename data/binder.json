@@ -72,56 +72,6 @@
       "binder": "",
       "pool": "main"
     },
-    "sm9a-021": {
-      "status": "owned",
-      "code": "sm9a-021",
-      "set": "SM9a",
-      "srcVer": "sm9a",
-      "number": "021",
-      "rarity": "C",
-      "lang": "ja",
-      "ja": "ウパー",
-      "zh": "",
-      "labels": [],
-      "notFound": false,
-      "reason": "",
-      "binder": "cavqtpx",
-      "pool": "main"
-    },
-    "m2f-015": {
-      "status": "owned",
-      "code": "m2f-015",
-      "set": "M2F",
-      "srcVer": "m2",
-      "number": "015",
-      "rarity": "C",
-      "lang": "zh-TW",
-      "ja": "ダルマッカ",
-      "zh": "",
-      "labels": [],
-      "notFound": false,
-      "reason": "",
-      "binder": "cavqtpx",
-      "pool": "main"
-    },
-    "sv4k-001": {
-      "status": "wanted",
-      "code": "sv4k-001",
-      "set": "SV4K",
-      "srcVer": "sv4k",
-      "number": "001",
-      "rarity": "C",
-      "lang": "ja",
-      "ja": "ヤナップ",
-      "zh": "",
-      "labels": [
-        "ball"
-      ],
-      "notFound": false,
-      "reason": "",
-      "binder": "nyyxlli",
-      "pool": "main"
-    },
     "sv11w-f-014": {
       "status": "owned",
       "code": "sv11w-f-014",
@@ -262,38 +212,6 @@
       "binder": "",
       "pool": "main"
     },
-    "m6a-061": {
-      "code": "m6a-061",
-      "set": "M6A",
-      "srcVer": "m06a",
-      "number": "061",
-      "rarity": "-",
-      "lang": "ja",
-      "labels": [],
-      "status": "owned",
-      "ja": "フワンテ",
-      "zh": "",
-      "notFound": false,
-      "reason": "",
-      "binder": "",
-      "pool": "main"
-    },
-    "m2a-f-020": {
-      "code": "m2a-f-020",
-      "set": "M2A F",
-      "srcVer": "m02a",
-      "number": "020",
-      "rarity": "-",
-      "lang": "zh-TW",
-      "labels": [],
-      "status": "owned",
-      "ja": "エンテイ(R仕様)",
-      "zh": "",
-      "notFound": false,
-      "reason": "",
-      "binder": "",
-      "pool": "main"
-    },
     "sv10-078": {
       "code": "sv10-078",
       "set": "SV10",
@@ -332,22 +250,6 @@
       "srcVer": "m06a",
       "number": "117",
       "rarity": "AR",
-      "lang": "ja",
-      "labels": [],
-      "status": "owned",
-      "ja": "ガラルニャース",
-      "zh": "",
-      "notFound": false,
-      "reason": "",
-      "binder": "",
-      "pool": "main"
-    },
-    "m6a-080": {
-      "code": "m6a-080",
-      "set": "M6A",
-      "srcVer": "m06a",
-      "number": "080",
-      "rarity": "-",
       "lang": "ja",
       "labels": [],
       "status": "owned",
@@ -463,7 +365,9 @@
       "number": "087",
       "rarity": "-",
       "lang": "ja",
-      "labels": [],
+      "labels": [
+        "ball"
+      ],
       "status": "owned",
       "ja": "チヲハウハネ",
       "zh": "",
@@ -1870,40 +1774,6 @@
       "reason": "",
       "pool": "main"
     },
-    "sv11w-f-014-c": {
-      "status": "owned",
-      "code": "sv11w-f-014-c",
-      "set": "SV11W F",
-      "srcVer": "sv11w",
-      "number": "014",
-      "rarity": "C",
-      "lang": "zh-TW",
-      "ja": "バオップ",
-      "zh": "",
-      "labels": [],
-      "notFound": false,
-      "reason": "",
-      "binder": "nyyxlli",
-      "imgFrom": "sv11w-f-014",
-      "pool": "main"
-    },
-    "sv4k-001-wanted": {
-      "status": "owned",
-      "code": "sv4k-001-wanted",
-      "set": "SV4K",
-      "srcVer": "sv4k",
-      "number": "001",
-      "rarity": "C",
-      "lang": "ja",
-      "ja": "ヤナップ",
-      "zh": "",
-      "labels": [],
-      "notFound": false,
-      "reason": "",
-      "binder": "nyyxlli",
-      "imgFrom": "sv4k-001",
-      "pool": "main"
-    },
     "sv4k-001-wanted-2": {
       "status": "wanted",
       "code": "sv4k-001-wanted-2",
@@ -2981,7 +2851,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ヤナップ",
       "zh": "",
       "pool": "arPool",
@@ -3109,7 +2979,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "エレキブル",
       "zh": "",
       "pool": "arPool",
@@ -3143,7 +3013,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "イーブイ",
       "zh": "伊布",
       "pool": "main",
@@ -3179,7 +3049,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "サンダース(R仕様)",
       "zh": "雷伊布",
       "pool": "main",
@@ -3197,7 +3067,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "ブースター(R仕様)",
       "zh": "火伊布",
       "pool": "main",
@@ -3215,7 +3085,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "エーフィ",
       "zh": "太陽伊布",
       "pool": "main",
@@ -3233,7 +3103,7 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "ブラッキー",
       "zh": "月亮伊布",
       "pool": "main",
@@ -3251,45 +3121,9 @@
       "labels": [
         "ball"
       ],
-      "status": "owned",
+      "status": "wanted",
       "ja": "リーフィア",
       "zh": "葉伊布",
-      "pool": "main",
-      "addedAt": 1798307754926,
-      "notFound": false,
-      "reason": ""
-    },
-    "eev-sv8a-040": {
-      "code": "eev-sv8a-040",
-      "set": "SV8A",
-      "srcVer": "sv08a",
-      "number": "040",
-      "rarity": "-",
-      "lang": "ja",
-      "labels": [
-        "ball"
-      ],
-      "status": "owned",
-      "ja": "グレイシア",
-      "zh": "冰伊布",
-      "pool": "main",
-      "addedAt": 1798307754926,
-      "notFound": false,
-      "reason": ""
-    },
-    "eev-sv8a-068": {
-      "code": "eev-sv8a-068",
-      "set": "SV8A",
-      "srcVer": "sv08a",
-      "number": "068",
-      "rarity": "-",
-      "lang": "ja",
-      "labels": [
-        "ball"
-      ],
-      "status": "owned",
-      "ja": "ニンフィア",
-      "zh": "仙子伊布",
       "pool": "main",
       "addedAt": 1798307754926,
       "notFound": false,
@@ -3582,24 +3416,6 @@
       "addedAt": 1798309080889,
       "notFound": false,
       "reason": ""
-    },
-    "sv4k-001-ball": {
-      "status": "owned",
-      "code": "sv4k-001-ball",
-      "set": "SV4K",
-      "srcVer": "sv4k",
-      "number": "001",
-      "rarity": "C",
-      "lang": "ja",
-      "ja": "ヤナップ",
-      "zh": "",
-      "labels": [],
-      "notFound": false,
-      "reason": "",
-      "binder": "nyyxlli",
-      "pool": "main",
-      "addedAt": 1798309354555,
-      "imgFrom": "sv4k-001"
     },
     "n-xy05ts-10012": {
       "code": "n-xy05ts-10012",
@@ -4875,7 +4691,7 @@
       "rarity": "CHR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "コイル",
       "zh": "",
       "pool": "arPool",
@@ -6304,7 +6120,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "スナバァ",
       "zh": "沙丘娃",
       "pool": "arPool",
@@ -6320,7 +6136,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ブーバーン",
       "zh": "鴨嘴炎獸",
       "pool": "arPool",
@@ -6608,7 +6424,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ガルーラ",
       "zh": "袋獸",
       "pool": "arPool",
@@ -6818,7 +6634,7 @@
       "rarity": "AR",
       "lang": "ja",
       "labels": [],
-      "status": "wanted",
+      "status": "owned",
       "ja": "ヤドラン",
       "zh": "呆殼獸",
       "pool": "arPool",
@@ -7099,6 +6915,314 @@
       "addedAt": 1798330155107,
       "notFound": false,
       "reason": ""
+    },
+    "t-sv01a-083": {
+      "code": "t-sv01a-083",
+      "set": "SV01A",
+      "srcVer": "sv01a",
+      "number": "083",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ムウマージ",
+      "zh": "夢妖魔",
+      "pool": "arPool",
+      "addedAt": 1798331792593,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv2a-f-061": {
+      "code": "sv2a-f-061",
+      "set": "SV2A F",
+      "srcVer": "sv02a",
+      "number": "061",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "ニョロゾ",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv2p-f-029": {
+      "code": "sv2p-f-029",
+      "set": "SV2P F",
+      "srcVer": "sv02p",
+      "number": "029",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ヤドン",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv11b-f-089": {
+      "code": "sv11b-f-089",
+      "set": "SV11B F",
+      "srcVer": "sv11b",
+      "number": "089",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ヤナップ",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "as6b-f-199": {
+      "code": "as6b-f-199",
+      "set": "SM11B F",
+      "srcVer": "sm11b",
+      "number": "055",
+      "rarity": "CHR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "コイル",
+      "zh": "小慈怪",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv11w-f-030": {
+      "code": "sv11w-f-030",
+      "set": "SV11W F",
+      "srcVer": "sv11w",
+      "number": "030",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "labels": [
+        "ball"
+      ],
+      "status": "owned",
+      "ja": "バチュル",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv2a-f-138": {
+      "code": "sv2a-f-138",
+      "set": "SV2A F",
+      "srcVer": "sv02a",
+      "number": "138",
+      "rarity": "U",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "オムナイト",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv6-f-024": {
+      "code": "sv6-f-024",
+      "set": "SV6 F",
+      "srcVer": "sv06",
+      "number": "024",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ニョロゾ",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "m3-f-087": {
+      "code": "m3-f-087",
+      "set": "M3 F",
+      "srcVer": "m03",
+      "number": "087",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ニャスパー",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv10-f-110": {
+      "code": "sv10-f-110",
+      "set": "SV10 F",
+      "srcVer": "sv10",
+      "number": "110",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ガルーラ",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8a-f-040": {
+      "code": "sv8a-f-040",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "040",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "グレイシア",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv8a-f-068": {
+      "code": "sv8a-f-068",
+      "set": "SV8A F",
+      "srcVer": "sv08a",
+      "number": "068",
+      "rarity": "-",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ニンフィア",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-f-180": {
+      "code": "s12a-f-180",
+      "set": "S12A F",
+      "srcVer": "s12a",
+      "number": "180",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "エレキブル",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "s12a-f-175": {
+      "code": "s12a-f-175",
+      "set": "S12A F",
+      "srcVer": "s12a",
+      "number": "175",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ブーバーン",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv4k-f-075": {
+      "code": "sv4k-f-075",
+      "set": "SV4K F",
+      "srcVer": "sv04k",
+      "number": "075",
+      "rarity": "AR",
+      "lang": "zh-TW",
+      "labels": [],
+      "status": "owned",
+      "ja": "ダストダス",
+      "zh": "",
+      "pool": "main",
+      "addedAt": 1798371212019,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv9-111": {
+      "code": "sv9-111",
+      "set": "SV9",
+      "srcVer": "sv09",
+      "number": "111",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "owned",
+      "ja": "オンバット",
+      "zh": "嗡蝠",
+      "pool": "main",
+      "addedAt": 1798372710165,
+      "notFound": false,
+      "reason": ""
+    },
+    "t-sv11w-087": {
+      "code": "t-sv11w-087",
+      "set": "SV11W",
+      "srcVer": "sv11w",
+      "number": "087",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "クルミル",
+      "zh": "蟲寶包",
+      "pool": "arPool",
+      "addedAt": 1798376925659,
+      "notFound": false,
+      "reason": ""
+    },
+    "t-sv11w-089": {
+      "code": "t-sv11w-089",
+      "set": "SV11W",
+      "srcVer": "sv11w",
+      "number": "089",
+      "rarity": "AR",
+      "lang": "ja",
+      "labels": [],
+      "status": "wanted",
+      "ja": "ハハコモリ",
+      "zh": "保母蟲",
+      "pool": "arPool",
+      "addedAt": 1798376925659,
+      "notFound": false,
+      "reason": ""
+    },
+    "sv11b-f-020": {
+      "status": "wanted",
+      "code": "sv11b-f-020",
+      "set": "SV11B F",
+      "srcVer": "sv11b",
+      "number": "020",
+      "rarity": "C",
+      "lang": "zh-TW",
+      "ja": "ヒヤップ",
+      "zh": "",
+      "labels": [],
+      "addedAt": 1798465387735,
+      "pool": "main",
+      "notFound": false,
+      "reason": ""
     }
   },
   "labels": [
@@ -7159,7 +7283,7 @@
           "id": "81sx0je",
           "name": "Top Pick",
           "slots": [
-            "w-sv11b-10241",
+            null,
             "w-sv02a-10482",
             "w-sv11b-10254",
             "t-sv01v-087",
@@ -7189,7 +7313,7 @@
           "id": "cblpeyc",
           "name": "次要",
           "slots": [
-            "sv4k-001",
+            null,
             "t-sv02a-10321",
             "t-m02a-032",
             null,
@@ -7206,11 +7330,11 @@
           "slots": [
             "sv8af-eev-002",
             "sv8af-eev-021",
-            "sv8a-f-030",
-            "sv8af-eev-040",
+            null,
+            null,
             "sv8af-eev-051",
             "sv8af-eev-062",
-            "sv8af-eev-068",
+            null,
             "sv8af-eev-092",
             "sv8af-eev-125"
           ]
@@ -7265,7 +7389,7 @@
           "name": "等到貨",
           "slots": [
             null,
-            "ar-s12a-10269",
+            null,
             null,
             null,
             null,
@@ -7462,7 +7586,7 @@
       "id": "xf9nkrz",
       "name": "香川呆呆卡冊",
       "layout": "2x2",
-      "cursor": 0,
+      "cursor": 18,
       "pages": [
         {
           "id": "yn40rj6",
@@ -7478,18 +7602,18 @@
           "id": "eu3j2g6",
           "name": "第 2 頁",
           "slots": [
-            "sm9a-021",
-            "m2f-015",
-            "sv4k-001",
-            "sv11w-f-014-c"
+            "sv2a-f-061",
+            "sv2p-f-029",
+            "sv11b-f-089",
+            "sv4k-001-wanted-2"
           ]
         },
         {
           "id": "40u8k2x",
           "name": "第 3 頁",
           "slots": [
+            "sv11b-f-020",
             null,
-            "sv11b-f-005",
             "sv11w-f-014",
             "sv11w-f-015"
           ]
@@ -7499,8 +7623,8 @@
           "name": "第 4 頁",
           "slots": [
             "sm10a-10040",
-            "s10b-f-020",
             "sv11w-f-060",
+            "sv2a-f-138",
             "sv11w-f-061"
           ]
         },
@@ -7510,8 +7634,8 @@
           "slots": [
             "s8-f-014",
             "s9a-f-069",
-            "m6a-061",
-            "m2a-f-020"
+            "sv6-f-024",
+            null
           ]
         },
         {
@@ -7520,7 +7644,7 @@
           "slots": [
             "sv10-078",
             "m6a-120",
-            "m6a-080",
+            "m3-f-087",
             "m6a-117"
           ]
         },
@@ -7529,8 +7653,8 @@
           "name": "第 7 頁",
           "slots": [
             "s4a-f-109",
-            null,
-            null,
+            "sv9-111",
+            "as6b-f-199",
             null
           ]
         },
@@ -7540,7 +7664,7 @@
           "slots": [
             "m7-f-089",
             "sv10-f-109",
-            null,
+            "sv10-f-110",
             "s11a-f-073"
           ]
         },
@@ -7548,20 +7672,20 @@
           "id": "shhbaei",
           "name": "第 9 頁",
           "slots": [
-            null,
-            null,
-            null,
-            "sv8a-f-030"
+            "eev-sv8a-002",
+            "sv8a-f-040",
+            "sv8a-f-068",
+            "eev-sv8a-030"
           ]
         },
         {
           "id": "1p4m1q6",
           "name": "第 10 頁",
           "slots": [
-            "sv2d-f-075",
-            "sv8a-087",
-            "m4-059",
-            "m4-092"
+            "eev-sv8a-051",
+            "eev-sv8a-021",
+            "eev-sv8a-062",
+            "eev-sv8a-092"
           ]
         },
         {
@@ -7571,7 +7695,7 @@
             "sv2d-052",
             "m6-f-088",
             "s12a-f-189",
-            null
+            "t-s12a-184"
           ]
         },
         {
@@ -7580,8 +7704,8 @@
           "slots": [
             null,
             "s12a-f-199",
-            null,
-            null
+            "s12a-f-180",
+            "s12a-f-175"
           ]
         },
         {
@@ -7591,7 +7715,7 @@
             "m4-088",
             "m4-029",
             "m4-111",
-            null
+            "sv11w-f-030"
           ]
         },
         {
@@ -7630,8 +7754,8 @@
           "slots": [
             "sv5m-f-072",
             "sv10-f-100",
-            null,
-            null
+            "t-sv11w-138",
+            "sv4k-f-075"
           ]
         },
         {
@@ -7646,12 +7770,12 @@
         },
         {
           "id": "7xd24wt",
-          "name": "第 19 頁",
+          "name": "第 10 頁",
           "slots": [
-            null,
-            null,
-            null,
-            null
+            "sv2d-f-075",
+            "sv8a-087",
+            "m4-059",
+            "m4-092"
           ]
         },
         {
@@ -7660,24 +7784,24 @@
           "slots": [
             null,
             null,
-            "m6a-097",
-            null
+            "t-s12-079",
+            "m6a-097"
           ]
         }
       ],
-      "zoom": 1.12
+      "zoom": 1.48
     },
     {
       "id": "8c65kn8",
       "name": "AR 卡冊",
       "layout": "3x3",
-      "cursor": 14,
+      "cursor": 2,
       "pages": [
         {
           "id": "hjzcy5w",
           "name": "Top Wanted",
           "slots": [
-            "w-sv11b-10241",
+            null,
             "w-sv02a-10482",
             "w-sv11b-10254",
             null,
@@ -7918,7 +8042,7 @@
           "name": "其他",
           "slots": [
             "t-sv07a-067",
-            "ar-s12a-10269",
+            null,
             "t-sv05a-072",
             "t-sv10-110",
             null,
@@ -7988,11 +8112,11 @@
           "slots": [
             "sv8af-eev-002",
             "sv8af-eev-021",
-            "sv8a-f-030",
-            "sv8af-eev-040",
+            null,
+            null,
             "sv8af-eev-051",
             "sv8af-eev-062",
-            "sv8af-eev-068",
+            null,
             "sv8af-eev-092",
             "sv8af-eev-125"
           ]
@@ -8004,7 +8128,7 @@
             "sv11w-f-014",
             "sv11w-f-015",
             null,
-            "sv4k-001-wanted-2",
+            null,
             "sv11b-f-005",
             null,
             "sv11w-f-060",
@@ -8364,8 +8488,8 @@
           "id": "eb6mowq",
           "name": "已擁有",
           "slots": [
-            "sm9a-021",
-            "m2f-015",
+            null,
+            null,
             "t-sv01a-10044",
             null,
             null,
@@ -9630,9 +9754,9 @@
       "zoom": 1.1
     }
   ],
-  "active": "8c65kn8",
+  "active": "xf9nkrz",
   "lang": "zh-TW",
-  "zoom": 1.32,
+  "zoom": 1.48,
   "seededP30": true,
   "seededP30v2": true,
   "poolSplit": true,
@@ -9722,7 +9846,18 @@
     "p-s08b-10333",
     "t-xy05ts-10071",
     "m4-089-1",
-    "t-sv07-110"
+    "t-sv07-110",
+    "eev-sv8a-040",
+    "eev-sv8a-068",
+    "m2a-f-020",
+    "m6a-080",
+    "sv4k-001",
+    "sv4k-001-wanted",
+    "sv4k-001-ball",
+    "sv11w-f-014-c",
+    "sm9a-021",
+    "m6a-061",
+    "m2f-015"
   ],
   "groupLabelsGone": true,
   "liftedCurrent": true,
