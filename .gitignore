@@ -7,3 +7,4 @@ data/binder.prev.json
 .cache/pw-cardrush/
 *.out
 .pool-moves.json
+.binder-history/
