@@ -17,7 +17,7 @@
 
   <div class="binder-switch">
     <select id="binderSelect" title="選擇卡冊"></select>
-    <a class="btn" href="index.html" title="回到可編輯的卡冊">✎ 編輯頁</a>
+    <a class="btn" id="lnkEdit" href="index.html" title="回到可編輯的卡冊" hidden>✎ 編輯頁</a>
   </div>
 
   <div class="spacer"></div>
@@ -71,6 +71,15 @@
 </div>
 
 <script src="cards.js" onerror="window.CARD_DB=window.CARD_DB||{}"></script>
+<script>
+/* 編輯頁只有本機跑得動（要 server.cjs 才寫得回 data/binder.json），
+ * 所以連結只在 localhost 顯示。 */
+(function () {
+  var h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '')
+    document.getElementById('lnkEdit').hidden = false;
+})();
+</script>
 <script src="view.js"></script>
 </body>
 </html>

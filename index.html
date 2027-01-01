@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>寶可夢卡冊 Binder</title>
+<script>
+/* 編輯頁只在本機開。非 localhost（GitHub Pages 等）一律轉去唯讀的 view.html，
+ * 免得在那邊編輯 —— 那些改動只會留在該瀏覽器的 localStorage，永遠回不到 repo，
+ * 還會蓋掉線上版該顯示的快照。必須在 app.js 之前跑，才不會先寫進 localStorage。 */
+(function () {
+  var h = location.hostname;
+  if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '') return;
+  location.replace('view.html' + location.search + location.hash);
+})();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
